@@ -1,0 +1,79 @@
+# Atlas Vetorial
+
+Trabalho de Cálculo II (Engenharia da Computação). O professor entregou o Atlas Vetorial 3.0, um laboratório interativo de cálculo vetorial que roda num único arquivo HTML, e pediu que cada equipe o melhorasse em nove dias. Este repositório guarda a nossa versão.
+
+O primeiro commit é a edição-base exatamente como recebemos. Tudo o que vier depois é trabalho da equipe, e o histórico de commits mostra o que mudou e quando.
+
+## Situação atual
+
+Nada foi implementado ainda. O repositório tem a edição-base, este README e o ambiente conferido: o `build.py` regenera o HTML idêntico ao original e os 7 testes do núcleo passam.
+
+## O que é o laboratório
+
+Abrindo `Atlas_Vetorial_Projeto_v3.html` no navegador, aparecem 14 módulos que já funcionam: campos, curvas, integral escalar, integrais de linha, campos conservativos, potencial elétrico, divergente, rotacional, fluxo material, superfícies, fluxo e área, Green, Stokes e Gauss. Não precisa de internet nem de instalar nada.
+
+O código fica em `src/` e é dividido em arquivos CSS e JS que o `build.py` junta, na ordem, para gerar o HTML. Os scripts são clássicos e compartilham variáveis globais, então a ordem de inclusão importa. O `DESENVOLVIMENTO.md` do professor explica cada arquivo e o ponto de extensão `atlasProjeto.register`.
+
+## O que vamos fazer
+
+O enunciado (`ROTEIRO_DE_ENTREGA.md`) pede melhorias reais em nove atividades, reaproveitando os módulos existentes em vez de escrever um programa novo:
+
+| # | Atividade | Ideia central |
+|---|---|---|
+| 1 | Campos parametrizados em ℝ² | Controles de a, b e raio; disco transportado pelo fluxo com área numérica comparada à analítica |
+| 2 | Campos espaciais e eixo de rotação | Cena 3D com F = (ax−by, bx+ay, cz) e ω×r; esfera material e volume ao longo do tempo |
+| 3 | Integrais de linha e trabalho | Duas parametrizações da mesma circunferência; inversão de orientação; integrando e integral acumulada sincronizados |
+| 4 | Potenciais, caminhos e singularidades | Fλ conservativo ou não conforme λ; vórtice G no plano perfurado com laços móveis |
+| 5 | Divergente, rotacional e limite local | Parâmetro de cisalhamento s; fluxo e circulação por área em discos cada vez menores, com gráfico do erro |
+| 6 | Superfícies, referenciais e fluxo | Retalho X(u,v) com Δu, Δv; disco de normal arbitrária mostrando n, ν e T |
+| 7 | Green | As duas formas do teorema lado a lado; anel com singularidade e fronteiras separadas |
+| 8 | Stokes | Atividade central: disco, hemisfério e paraboloide com a mesma borda, normal livre, circulação e fluxo do rotacional calculados em separado |
+| 9 | Gauss | Esfera e casca esférica, normais da cavidade, fluxo interno e externo; campo r/‖r‖³ |
+
+O enunciado também exige:
+
+- melhorias de interface e navegação, e dois exemplos nossos (um no plano, outro no espaço);
+- pelo menos dois casos de validação por atividade, com algum parâmetro fora dos pré-definidos, comparando resultado analítico e numérico com tolerância declarada;
+- nos teoremas (Green, Stokes, Gauss), os dois lados da igualdade calculados de forma independente. O valor analítico não pode ser copiado para o campo do valor numérico;
+- casos de orientação invertida, raio indo a zero e singularidade tratados e sinalizados.
+
+## Como vamos trabalhar
+
+- Editar só `src/` e rodar `python build.py` para gerar o HTML. O HTML gerado não é editado à mão.
+- Código de cada atividade em `src/js/atividades/NN-*.js`, isolado em IIFE. O que for comum a várias atividades (integração numérica em curva, disco orientado, controles de tempo) vai para arquivos próprios em `src/js/`.
+- Testes novos em `tests/`, rodando com `node`.
+- Commits pequenos, cada um ligado a uma atividade.
+- Uso de IA registrado no relatório, como o enunciado pede. Cada integrante precisa saber explicar e alterar o que entregou.
+
+## Cronograma
+
+| Dias | Etapa |
+|---|---|
+| 1–2 | Cálculos à mão de cada atividade e leitura do código existente |
+| 3–6 | Desenvolvimento |
+| 7–8 | Integração e testes |
+| 9 | Entrega |
+
+## Rodar
+
+Para usar, abra `Atlas_Vetorial_Projeto_v3.html` num navegador recente.
+
+Para desenvolver, edite os arquivos em `src/` e gere o HTML de novo:
+
+```
+python build.py
+```
+
+Para rodar os testes do núcleo (precisa de Node.js):
+
+```
+node tests/core.test.cjs
+```
+
+## Entrega
+
+HTML funcional, código-fonte, instruções de execução, relatório curto, tabela de testes e a contribuição de cada integrante.
+
+## Créditos
+
+A edição-base do Atlas Vetorial e o enunciado são do professor da disciplina. As alterações a partir do segundo commit são da equipe.
