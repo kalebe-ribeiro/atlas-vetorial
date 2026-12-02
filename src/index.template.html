@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Atlas Vetorial | Projeto de Cálculo II — edição 3</title>
+<style>@@INCLUDE:css/01-base.css@@</style>
+<style>@@INCLUDE:css/02-indice-legado.css@@</style><style>@@INCLUDE:css/06-projeto.css@@</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="brand-icon">∮</div><div><strong>Atlas Vetorial</strong><small>Cálculo II · Edição de desenvolvimento 3.0</small></div></div><div class="header-right"><span class="pill">2D + 3D · sem bibliotecas externas</span><button class="minor-btn" id="lessonExample" type="button">Abrir exemplo da aula ↗</button></div></header><div id="projectBar"><button aria-pressed="true" id="projectHomeBtn" type="button">Roteiro do projeto</button><button aria-pressed="false" id="projectLabBtn" type="button">Abrir laboratório</button><span class="project-breadcrumb" id="projectBreadcrumb"></span></div>
+
+
+<details id="projectIndex"><summary>Índice dos 14 módulos · pesquisar e navegar</summary><div class="v23-search"><label for="v23Search">Encontrar módulo</label><input aria-label="Filtrar módulos" id="v23Search" placeholder="Ex.: Green, gradiente, integrais…" type="search"/><button class="minor-btn" id="v23ClearSearch" type="button">Limpar</button><small aria-live="polite" id="v23SearchCount">14 módulos</small></div><nav aria-label="Módulos" id="mainNav">
+<span class="v17-navgroup">I · Curvas, campos e trabalho</span>
+<button class="nav-btn active" data-tab="fields" type="button"><span class="num">01</span>Campos vetoriais</button>
+<button class="nav-btn" data-tab="curves" type="button"><span class="num">02</span>Curvas e reparametrizações</button>
+<button class="nav-btn" data-tab="scalarCurtain" type="button"><span class="num" style="background:#5a3753;color:#ffdeaa">03</span>Integral escalar · área</button>
+<button class="nav-btn" data-tab="integrals" type="button"><span class="num">04</span>Integrais de linha</button>
+<button class="nav-btn" data-tab="conservative" type="button"><span class="num analysis-new">05</span>Campos conservativos</button>
+<button class="nav-btn" data-tab="electric" type="button"><span class="num" style="background:#7b542f;color:#fff0cc">06</span>Potencial elétrico e rotacional</button>
+<span class="v17-navgroup">II · Operadores diferenciais</span>
+<button class="nav-btn" data-tab="divergence" type="button"><span class="num analysis-new">07</span>Divergente</button>
+<button class="nav-btn" data-tab="curl" type="button"><span class="num analysis-new">08</span>Rotacional</button>
+<button class="nav-btn" data-tab="material" type="button"><span class="num" style="background:#16584f;color:#adfce7">09</span>Fluxo e deformação</button>
+<span class="v17-navgroup">III · Superfícies e fluxo</span>
+<button class="nav-btn" data-tab="surfaces" type="button"><span class="num">10</span>Superfícies</button>
+<button class="nav-btn" data-tab="surfaceIntegrals" type="button"><span class="num new">11</span>Integrais de superfície</button>
+<span class="v17-navgroup">IV · Teoremas de integração</span>
+<button class="nav-btn" data-tab="green" type="button"><span class="num new">12</span>Teorema de Green</button>
+<button class="nav-btn" data-tab="stokes" type="button"><span class="num new">13</span>Teorema de Stokes</button>
+<button class="nav-btn" data-tab="gauss" type="button"><span class="num new">14</span>Teorema de Gauss</button>
+</nav></details><details id="projectGuides"><summary>Roteiros de aula existentes (opcional)</summary><section aria-label="Roteiros guiados para aulas" class="guided-toolbar" id="guidedToolbar">
+<div class="guided-heading"><span class="guided-spark">✦</span><div><strong>Roteiros de aula</strong><small>Demonstrações matemáticas passo a passo</small></div></div>
+<select aria-label="Selecione um roteiro didático" id="guidedLesson"><option value="">Escolher experiência...</option><option value="divergence">Fontes, sumidouros e divergente</option><option value="curl">Rotacional e circulação</option><option value="conservative">Potenciais e independência de caminhos</option></select>
+<div class="guided-controls"><button class="minor-btn" id="guidedPrev" type="button">← Anterior</button><span class="guided-counter" id="guidedCounter">Selecione um roteiro</span><button class="primary-btn" id="guidedNext" type="button">Próxima →</button><button class="minor-btn" id="guidedPlayback" type="button">❚❚ Pausar</button></div>
+<p class="guided-explanation" id="guidedExplanation">Escolha um roteiro para que o laboratório configure os campos e proponha comparações sucessivas.</p>
+</section></details><section id="projectHome" aria-label="Roteiro do projeto"><div class="project-hero"><div><div class="project-eyebrow">Cálculo II · Engenharia da Computação</div><h1>Nove atividades. Um laboratório.</h1><p>Duas equipes, nove dias, mesma edição-base. Investigue, desenvolva e valide as experiências de cálculo vetorial.</p><button class="project-action" id="projectStart" type="button">Explorar laboratório →</button></div><div class="project-progress"><small>Progresso declarado pela equipe</small><b id="projectCount"></b><progress id="projectProgress" max="9" value="0" aria-label="Atividades marcadas como concluídas"></progress><small>Não é certificação automática nem nota.</small></div></div><div class="p3-work"><aside class="p3-sidebar"><label for="p3Filter">Filtrar atividades</label><select id="p3Filter"><option value="all">Todas</option><option value="todo">A investigar</option><option value="doing">Em desenvolvimento</option><option value="tested">Testadas pela equipe</option></select><div id="p3Tasks"></div></aside><main id="p3Detail" class="p3-detail" aria-label="Atividade selecionada"></main></div><section class="project-log"><h2>Diário e evidências da equipe</h2><label for="p3Team">Identificação da equipe</label><input id="p3Team" type="text" maxlength="100" placeholder="Equipe e integrantes"><label for="projectNotes">Notas gerais, decisões e limitações</label><textarea id="projectNotes" placeholder="Registre decisões de arquitetura, testes e integração..."></textarea><small id="projectStorage"></small><div class="project-actions"><button class="project-action" id="projectExport" type="button">Exportar diário JSON</button><button class="project-action" id="p3CSV" type="button">Exportar testes CSV</button><button class="project-action" id="projectImport" type="button">Importar diário</button><input id="projectFile" type="file" accept=".json,application/json" hidden><span id="projectMessage" role="status"></span></div></section></section><section id="projectContext" hidden><strong id="projectModuleTitle"></strong><small id="projectModuleTasks"></small><div class="project-links" id="projectRelated"></div></section>
+<div class="workspace">
+<aside class="panel side" id="controls">
+<div class="section-head"><span class="symbol">⚙</span><h2 id="controlsTitle">Configuração do campo</h2></div>
+<p class="sub" id="controlsDesc">Escolha um campo clássico ou digite suas componentes.</p>
+<div id="panelFields">
+<div class="group"><div class="group-title">Dimensão</div><div class="segment"><button class="active" data-dim="2" type="button">ℝ² · plano</button><button data-dim="3" type="button">ℝ³ · espaço</button></div></div>
+<div class="group"><div class="group-title">Campos clássicos</div><select id="fieldPreset"></select></div>
+<div class="group"><div class="group-title">Componentes de F</div><div class="component"><b>P</b><input aria-label="Componente P" id="fieldX" spellcheck="false" type="text" value="-y"/></div><div class="component"><b>Q</b><input aria-label="Componente Q" id="fieldY" spellcheck="false" type="text" value="x"/></div><div class="component" id="fieldZRow"><b>R</b><input aria-label="Componente R" id="fieldZ" spellcheck="false" type="text" value="0"/></div><div class="help">Variáveis: x, y, z. Use * para multiplicar, ^ para potência e funções como sin, cos, sqrt e exp.</div></div>
+<div class="v10-lab"><div class="group-title">∇φ · Campo gradiente </div>
+<label class="checkrow"><input id="v10UseGradient" type="checkbox"/>Definir F = ∇φ a partir do potencial</label>
+<label class="field-label" for="v10Phi">Potencial φ(x,y,z)</label><input aria-label="Potencial do campo gradiente" id="v10Phi" spellcheck="false" value="x^2+y^2"/>
+<label class="checkrow"><input checked="" id="v10GradientLevels" type="checkbox"/>Curvas de nível e setas ortogonais em ℝ²</label>
+<div class="v10-examples" id="v10GradientExamples"><button data-v10-grad="radial2" type="button">φ = x² + y²</button><button data-v10-grad="saddle2" type="button">φ = x² − y²</button><button data-v10-grad="xy2" type="button">φ = xy</button><button data-v10-grad="harm2" type="button">φ = exp(x) cos(y)</button><button data-v10-grad="radial3" type="button">φ = x²+y²+z²</button><button data-v10-grad="mixed3" type="button">φ = xy+xz+yz</button></div>
+<div class="help">Com a opção ativada, os vetores são calculados por derivadas centrais de φ. Pode editar φ livremente; o campo gradiente também é usado nas integrais.</div></div>
+<div class="group"><div class="group-title">Exibição</div><div class="field-label">Densidade de vetores <span id="densityValue">9 × 9</span></div><input id="density" max="13" min="5" step="2" type="range" value="9"/><label class="checkrow"><input id="showHeat" type="checkbox"/>Colorir o plano por ‖F‖</label><label class="checkrow"><input checked="" id="showStream" type="checkbox"/>Mostrar linhas de fluxo (2D/3D)</label><label class="checkrow"><input checked="" id="showVectors" type="checkbox"/>Exibir vetores</label><label class="checkrow"><input checked="" id="animateFlow" type="checkbox"/>Animar fluxo para indicar o sentido</label><div class="field-label">Velocidade da animação <span id="flowSpeedLabel">100%</span></div><input id="flowSpeed" max="220" min="30" step="10" type="range" value="100"/><div class="field-label">Partículas por linha <span id="flowParticleLabel">2</span></div><input id="flowParticles" max="4" min="1" step="1" type="range" value="2"/><label class="checkrow"><input checked="" id="showSenseArrows" type="checkbox"/>Marcar o sentido nas linhas</label><label class="checkrow"><input checked="" id="showProbe" type="checkbox"/>Mostrar leitura local do campo (R²)</label><div class="help">As partículas percorrem as linhas de fluxo no sentido dado por \(\mathbf F\). Em R³, as trajetórias são desenhadas em feixes espaciais mais leves para preservar o desempenho.</div></div>
+<div class="group"><div class="group-title">Experimento de partículas</div>
+<label class="checkrow"><input id="continuousEmission" type="checkbox"/>Emitir partículas continuamente pelas sementes</label>
+<label class="field-label">Taxa de emissão <span id="emissionRateLabel">5 por segundo</span></label><input id="emissionRate" max="15" min="1" step="1" type="range" value="5"/>
+<label class="field-label">Comprimento do rastro <span id="particleTrailLabel">55 pontos</span></label><input id="particleTrail" max="150" min="10" step="5" type="range" value="55"/>
+<div class="button-row"><button class="primary-btn" id="flowPause" type="button">❚❚ Pausar fluxo</button><button class="minor-btn" id="flowStep" type="button">Próximo quadro</button></div><div class="help">As partículas são transportadas numericamente segundo a equação x′(t)=F(x(t)); os pontos luminosos nas linhas automáticas servem para indicar seu sentido.</div></div>
+<div class="group"><div class="group-title">Meus campos salvos</div><input aria-label="Nome do campo salvo" id="savedFieldName" maxlength="60" placeholder="Nome do experimento" type="text"/><select aria-label="Campos salvos" id="savedFieldSelect"><option value="">Nenhum campo salvo</option></select><div class="button-row"><button class="minor-btn" id="saveField" type="button">Salvar campo</button><button class="minor-btn" id="loadField" type="button">Carregar</button><button class="minor-btn" id="deleteField" type="button">Excluir</button></div><div class="help" id="savedFieldStatus">Os campos são salvos neste navegador, quando permitido.</div></div>
+<div class="group"><div class="group-title">Interação por clique em ℝ²</div><select id="fieldClickMode"><option value="seed">Adicionar semente de linha de fluxo</option><option value="particle">Soltar partícula</option><option value="both">Semente + partícula</option><option value="none">Sem ação ao clicar</option></select><div class="button-row"><button class="minor-btn" id="clearStreamSeeds" type="button">Limpar sementes</button><button class="minor-btn" id="clearParticles" type="button">Limpar partículas</button></div>
+<div class="field-label">Sementes no espaço · coordenadas</div><div class="three"><input aria-label="Coordenada x da semente" id="seedX" step="0.2" type="number" value="1"/><input aria-label="Coordenada y da semente" id="seedY" step="0.2" type="number" value="0"/><input aria-label="Coordenada z da semente" id="seedZ" step="0.2" type="number" value="0"/></div><div class="button-row"><button class="minor-btn" id="addManualSeed" type="button">+ Adicionar semente</button><button class="minor-btn" id="spawnManualParticle" type="button">Soltar partícula</button></div>
+<div class="help">No plano, clique para escolher a posição. Em ℝ³, use x, y, z acima para definir uma semente tridimensional.</div><div class="help">No modo semente, um clique cria uma linha de fluxo destacada. No modo partícula, solta uma partícula que obedece x′=F(x). Em ℝ³, escolha a semente numericamente.</div></div>
+<div class="sep"></div><div class="help">Arraste o gráfico para deslocar a vista em ℝ² ou girar em ℝ³. Use a roda do mouse ou os botões + / − para zoom.</div>
+</div>
+<div class="hide" id="panelCurves">
+<div class="group"><div class="group-title">Curva parametrizada</div><select id="curvePreset"></select></div>
+<div class="group"><div class="group-title">Coordenadas de γ(t)</div><div class="component"><b>x</b><input id="curveX" spellcheck="false" type="text"/></div><div class="component"><b>y</b><input id="curveY" spellcheck="false" type="text"/></div><div class="component"><b>z</b><input id="curveZ" spellcheck="false" type="text"/></div><div class="two"><div><label class="field-label">t inicial</label><input id="tMin" type="text"/></div><div><label class="field-label">t final</label><input id="tMax" type="text"/></div></div><p class="help" id="piecewiseHelp">A curva pode estar no plano ou no espaço.</p></div>
+<div class="group"><div class="group-title">Reparametrização t = φ(s)</div><select id="curveReparam"><option value="identity">Afim crescente · mesma orientação</option><option value="square">Quadrática · velocidade variável</option><option value="smooth">Cúbica suave · velocidade variável</option><option value="reverse">Afim decrescente · orientação inversa</option></select><label class="checkrow"><input checked="" id="showTangents" type="checkbox"/>Mostrar tangentes nos pontos móveis</label></div>
+<div class="button-row"><button class="primary-btn" id="animateBtn" type="button">▶ Animar percurso</button><button class="minor-btn" id="resetProgress" type="button">Reiniciar</button></div>
+<div class="explore-strip"><strong>Explorador de curva</strong><label class="checkrow"><input checked="" id="curveSeek" type="checkbox"/>Clicar perto da curva posiciona o parâmetro</label><p>Compare velocidade, curvatura e o comprimento parcial. Em cantos, a curvatura clássica não está definida.</p></div>
+<div class="v9-editor" id="v9CurveBox">
+<div class="v9-title">✦ Editor geométrico de curvas <span class="v9-status" id="v9CurveStatus">DESATIVADO</span></div>
+<label class="checkrow"><input id="v9CurveEnabled" type="checkbox"/>Editar uma curva diretamente no gráfico</label>
+<div class="v9-actions">
+<button id="v9CurveFromCurrent" type="button">Aproximar curva atual</button>
+<button id="v9CurveNew" type="button">Nova curva aberta</button>
+<button id="v9CurveCircle" type="button">Novo laço fechado</button>
+</div>
+<label class="checkrow"><input id="v9CurveClosed" type="checkbox"/>Fechar suavemente o traçado</label>
+<label class="checkrow"><input id="v9CurveAddMode" type="checkbox"/>Inserir pontos clicando no plano</label>
+<div class="v9-actions">
+<button id="v9CurveRemove" type="button">Excluir ponto selecionado</button>
+<button id="v9CurveUndo" type="button">↶ Desfazer</button>
+<button id="v9CurveRedo" type="button">↷ Refazer</button>
+</div>
+<div class="v9-tiny" id="v9CurveDetails">Curvas editadas usam interpolação cúbica suave.</div>
+<div class="v9-actions"><button class="v9-primary" id="v9CurveToIntegral" type="button">Calcular integral desta curva (módulo 04)</button></div>
+<p class="v9-note">Arraste os pontos amarelos para deformar a curva. O traçado usa interpolação cúbica de Catmull–Rom; pode diferir da expressão que foi aproximada. Pontos em ℝ²; curvas espaciais analíticas continuam no modo original.</p>
+</div>
+</div>
+<div class="hide" id="panelSurfaces">
+<div class="group"><div class="group-title">Superfície parametrizada</div><select id="surfacePreset"></select></div>
+<div class="group"><div class="group-title">Coordenadas de X(u,v)</div><div class="component"><b>x</b><input id="surfaceX" spellcheck="false" type="text"/></div><div class="component"><b>y</b><input id="surfaceY" spellcheck="false" type="text"/></div><div class="component"><b>z</b><input id="surfaceZ" spellcheck="false" type="text"/></div><div class="two"><div><label class="field-label">u inicial</label><input id="uMin" type="text"/></div><div><label class="field-label">u final</label><input id="uMax" type="text"/></div><div><label class="field-label">v inicial</label><input id="vMin" type="text"/></div><div><label class="field-label">v final</label><input id="vMax" type="text"/></div></div></div>
+<div class="group"><div class="group-title">Nova parametrização</div><select id="surfaceReparam"><option value="identity">Identidade</option><option value="square">Quadrática em u</option><option value="swap">Trocar direções paramétricas</option><option value="reverse">Inverter o sentido de u</option><option value="smooth">Cúbica suave em u</option></select><label class="checkrow"><input checked="" id="surfaceMeshOriginal" type="checkbox"/>Malha original (ciano)</label><label class="checkrow"><input checked="" id="surfaceMeshNew" type="checkbox"/>Malha reparametrizada (laranja)</label><label class="checkrow"><input checked="" id="showNormals" type="checkbox"/>Normal no ponto selecionado</label></div>
+<div class="v10-lab"><div class="group-title">Janela paramétrica sobre o gráfico</div><div class="help">Arraste o ponto amarelo no pequeno domínio (u,v) dentro do gráfico ou clique diretamente em um ponto da superfície. Os dois parâmetros, as tangentes e o elemento de área são atualizados juntos.</div><label class="checkrow"><input checked="" id="v10SurfaceParamOverlay" type="checkbox"/>Mostrar janela dos parâmetros no gráfico</label><label class="checkrow"><input checked="" id="v10SurfacePatch" type="checkbox"/>Destacar retângulo paramétrico local dS</label></div>
+<div class="explore-strip" id="surfaceProbePanel"><strong>Referencial local e elemento de área</strong><label class="checkrow"><input checked="" id="surfaceFrame" type="checkbox"/>Exibir Xₛ, Xₜ, normal e pequeno paralelogramo</label><div class="explore-progress"><span>t</span><input aria-label="Segunda coordenada paramétrica" id="surfaceProbeV" max="95" min="5" type="range" value="37"/><b id="surfaceProbeVLabel">0,37</b></div><p>O controle inferior do gráfico ajusta s. Arraste t para percorrer a outra direção paramétrica.</p></div>
+<div class="v9-editor" id="v9SurfaceBox">
+<div class="v9-title">◈ Editor geométrico de superfícies <span class="v9-status" id="v9SurfaceStatus">DESATIVADO</span></div>
+<label class="checkrow"><input id="v9SurfaceEnabled" type="checkbox"/>Ativar malha de controle 4 × 4</label>
+<div class="v9-actions">
+<button id="v9SurfaceFromCurrent" type="button">Aproximar superfície atual</button>
+<button id="v9SurfacePlane" type="button">Novo plano</button>
+<button id="v9SurfaceHill" type="button">Monte</button>
+<button id="v9SurfaceSaddle" type="button">Sela</button>
+</div>
+<label class="field-label" for="v9SurfacePoint">Ponto de controle selecionado</label>
+<select id="v9SurfacePoint"></select>
+<label class="field-label" for="v9SurfaceHeight">Altura z <span id="v9SurfaceHeightLabel">0,00</span></label>
+<input id="v9SurfaceHeight" max="6" min="-6" step="0.02" type="range" value="0"/>
+<label class="checkrow"><input checked="" id="v9SurfaceShowNet" type="checkbox"/>Exibir pontos e rede de controle</label>
+<div class="v9-actions">
+<button id="v9SurfaceUndo" type="button">↶ Desfazer</button>
+<button id="v9SurfaceRedo" type="button">↷ Refazer</button>
+</div>
+<div class="v9-tiny" id="v9SurfaceDetails">Malha 4 × 4 de pontos interpolados.</div>
+<div class="v9-actions"><button class="v9-primary" id="v9SurfaceToIntegral" type="button">Calcular área e fluxo (módulo 11)</button></div>
+<p class="v9-note">Arraste verticalmente os pontos amarelos na vista 3D para alterar sua altura; gire a vista fora das alças. A superfície é interpolada por cúbicas e passa pelos 16 pontos de controle. A edição pode produzir pontos não regulares; compare sempre a normal e a área.</p>
+</div>
+</div>
+<div class="hide" id="panelIntegrals">
+<div class="v9-banner off" id="v9IntegralCurveNotice">A integral usa a curva analítica do seletor. Para desenhar uma curva, abra o módulo 02 e ative o editor geométrico.</div>
+<div class="v10-lab"><div class="group-title">Exemplos resolvidos · integrais de linha</div><div class="v10-examples" id="v10LineExamples"><button data-v10-line="segments" type="button">Dois segmentos · trabalho 17/3 e ∫ y ds = √5</button><button data-v10-line="circleMass" type="button">Circunferência · ∫ 1 ds = 4π</button><button data-v10-line="circleDensity" type="button">Circunferência · ∫ (x²+y²) ds = 16π</button><button data-v10-line="circleWork" type="button">Rotação · ∮ F·dr = 8π</button><button data-v10-line="lineScalar" type="button">Segmento · ∫ (x+y) ds</button><button data-v10-line="parabola" type="button">Parábola · densidade variável</button><button data-v10-line="gradient" type="button">Gradiente · trabalho independente</button><button data-v10-line="helix" type="button">Hélice · integral espacial</button></div><button class="v10-action" id="v10GoCurtain" type="button">Ver interpretação como área da cortina →</button></div>
+<div class="group"><div class="group-title">Escolha a curva e o campo</div><select id="integralCurvePreset"></select><label class="field-label">Campo vetorial F</label><select id="integralFieldPreset"></select><label class="field-label">Função escalar f(x,y,z)</label><input id="scalarExpr" spellcheck="false" type="text" value="x^2+y^2"/></div>
+<div class="group"><div class="group-title">Comparar orientação e velocidade</div><select id="integralReparam"><option value="identity">Afim crescente</option><option value="square">Quadrática crescente</option><option value="smooth">Cúbica crescente</option><option value="reverse">Orientação invertida</option></select></div>
+<div class="group"><div class="group-title">Visualização simultânea</div><label class="checkrow"><input checked="" id="showScalarInt" type="checkbox"/>Integral escalar ∫ f ds</label><label class="checkrow"><input checked="" id="showVectorInt" type="checkbox"/>Integral de campo ∫ F · dr</label></div>
+<div class="button-row"><button class="primary-btn" id="computeBtn" type="button">↻ Recalcular integrais</button><button class="minor-btn" id="v8LineLesson" type="button">Exemplo dos dois segmentos</button></div><div class="sep"></div><div class="help">As integrais são calculadas numericamente por quadratura de Simpson. O módulo respeita a orientação, inclusive quando φ é decrescente, e divide curvas por trechos nos pontos de quebra conhecidos.</div>
+</div>
+<div class="hide" id="panelScalarCurtain">
+<div class="section-head"><span class="symbol">∫</span><h2>Integral escalar · área de cortina</h2></div>
+<div class="theorem-banner"><strong>Significado geométrico</strong> · Para uma curva plana γ e f ≥ 0, o gráfico vertical construído sobre γ tem área ∫γ f ds.</div>
+<div class="v10-lab"><div class="group-title">Exemplos interativos</div><div class="v10-examples" id="v10CurtainExamples"><button data-v10-curtain="circleOne" type="button">Círculo r=2 · f=1</button><button data-v10-curtain="circleFour" type="button">Círculo r=2 · f=x²+y²</button><button data-v10-curtain="lineSlope" type="button">Segmento · f=x+y</button><button data-v10-curtain="parabola" type="button">Parábola · f=1+x²</button><button data-v10-curtain="signed" type="button">Sinal positivo e negativo · f=x</button><button data-v10-curtain="zigzag" type="button">Dois segmentos · f=y · 1º trecho nulo</button><button data-v10-curtain="ellipse" type="button">Elipse · f=1+y²</button><button data-v10-curtain="constantNeg" type="button">Círculo · f=−1</button></div></div>
+<div class="group"><div class="group-title">Curva plana γ</div><select id="v10CurtainCurve"></select><p class="help">Também aceita a curva construída no editor geométrico (módulo 02).</p></div>
+<div class="group"><div class="group-title">Altura f(x,y) da cortina</div><input aria-label="Densidade escalar da cortina" id="v10CurtainExpr" spellcheck="false" value="1"/><p class="help">Use * para multiplicação, ^ para potências. Os valores de f podem ser negativos: a cortina desce abaixo de z=0.</p></div>
+<div class="group"><div class="group-title">Visualização</div><label class="checkrow"><input checked="" id="v10CurtainFill" type="checkbox"/>Mostrar a cortina vertical</label><label class="checkrow"><input checked="" id="v10CurtainColumns" type="checkbox"/>Segmentos verticais de amostragem</label><label class="checkrow"><input checked="" id="v10CurtainTop" type="checkbox"/>Destacar curva superior e base</label><div class="field-label">Altura visual <span id="v10CurtainScaleVal">100%</span></div><input id="v10CurtainScale" max="200" min="20" step="10" type="range" value="100"/><p class="help">A escala visual altera apenas a representação 3D, nunca o valor da integral.</p></div>
+<div class="group"><div class="group-title">Reparametrização</div><select id="v10CurtainReparam"><option value="identity">Afim crescente</option><option value="square">Quadrática crescente</option><option value="smooth">Cúbica suave</option><option value="reverse">Inverter orientação</option></select></div>
+<div class="analysis-note">Duas grandezas diferentes: ∫γ f ds = área com sinal (se f muda de sinal); área geométrica da cortina = ∫γ |f| ds. A igualdade com área geométrica exige curva plana, f ≥ 0 e superfície regular sem sobreposições com multiplicidade.</div>
+</div>
+<div class="hide" id="panelSurfaceIntegrals">
+<button class="v19-launch" data-v19-open="surface" type="button">Laboratório 3D unificado<small>Superfícies 3D, área e fluxo</small></button>
+<div class="v9-banner off" id="v9IntegralSurfaceNotice">A superfície atual é definida por expressões. No módulo 10, você pode construir uma superfície editável e utilizá-la aqui.</div>
+<div class="theorem-banner"><strong>Integrais sobre superfícies</strong> · Compare área ponderada e fluxo orientado, inclusive sob reparametrizações.</div>
+<div class="v10-lab"><div class="group-title">Exemplos · área, massa e fluxo</div><div class="v10-examples" id="v10SurfaceExamples"><button data-v10-surf="plane" type="button">Plano 4×4 · g=1</button><button data-v10-surf="planeDensity" type="button">Plano · g=1+x²+y²</button><button data-v10-surf="sphereArea" type="button">Esfera r=2 · área 16π</button><button data-v10-surf="sphereFlux" type="button">Esfera · fluxo radial</button><button data-v10-surf="cylinder" type="button">Cilindro lateral · área 12π</button><button data-v10-surf="saddle" type="button">Sela · densidade variável</button><button data-v10-surf="paraboloid" type="button">Paraboloide · área ponderada</button><button data-v10-surf="torus" type="button">Toro · área e fluxo</button></div><div class="help">O módulo calcula integrais escalares e fluxo com a mesma parametrização. Compare o efeito da orientação sobre cada uma.</div></div>
+<div class="group"><div class="group-title">Superfície Σ</div><select id="surfaceIntPreset"></select><div class="button-row"><button class="minor-btn" id="editSurface" type="button">Editar X(u,v) no módulo 10</button></div></div>
+<div class="group"><div class="group-title">Função escalar g</div><input id="surfIntScalar" spellcheck="false" type="text" value="1"/><div class="help">Exemplo: x^2+y^2+z^2. Expressões dependem de x, y e z.</div></div>
+<div class="group"><div class="group-title">Campo vetorial F</div><select id="surfaceIntFieldPreset"></select><div class="button-row"><button class="minor-btn" id="editField" type="button">Editar componentes no módulo 01</button></div></div>
+<div class="group"><div class="group-title">Reparametrização</div><select id="surfaceIntReparam"><option value="identity">Identidade · orientação original</option><option value="reverse">Inverter u · orientação oposta</option><option value="swap">Trocar u,v · orientação oposta</option><option value="square">Quadrática em u</option><option value="smooth">Cúbica em u</option></select></div>
+<div class="group"><div class="group-title">Visualização e comparação</div><label class="checkrow"><input checked="" id="surfIntShowScalar" type="checkbox"/>∬Σ g dS · escalar</label><label class="checkrow"><input checked="" id="surfIntShowFlux" type="checkbox"/>∬Σ F·n dS · fluxo</label><label class="checkrow"><input checked="" id="surfIntShowNormals" type="checkbox"/>Mostrar normal</label><label class="checkrow"><input checked="" id="surfIntShowField" type="checkbox"/>Mostrar F sobre Σ</label><label class="checkrow"><input checked="" id="v10SurfHeat" type="checkbox"/>Colorir a superfície pelo integrando local</label><select id="v10SurfHeatMode"><option value="scalar">Densidade escalar g(X)‖Xᵤ×Xᵥ‖</option><option value="flux">Fluxo assinado F(X)·(Xᵤ×Xᵥ)</option></select><label class="checkrow"><input checked="" id="v10SurfaceIntegralPatch" type="checkbox"/>Destacar elemento de área no ponto (u,v)</label></div>
+<div class="hint-note">O fluxo é orientado por Xᵤ × Xᵥ. Uma superfície com parametrização singular ou que a recobre repetidamente exige cuidado na interpretação.</div>
+</div>
+<div class="hide" id="panelGreen">
+<button class="v17-launch" data-v17-region="green" type="button">▦ Editor de regiões · Green<small>Construa, subdivida, oriente e anime o cancelamento</small></button>
+<div class="theorem-banner"><strong>Green</strong> · A circulação na fronteira corresponde à integral do rotacional escalar no interior.</div>
+<div aria-label="Laboratório de cancelamento — Green" class="v13-lab" id="v13LabGreen">
+<h3>◈ Por que as fronteiras internas desaparecem?</h3>
+<p class="v13-sub">Duas células vizinhas percorrem a mesma aresta com orientações contrárias. Na forma de fluxo, usam normais externas opostas.</p>
+<label class="field-label" for="v13GreenMode">Forma do teorema</label><select id="v13GreenMode"><option value="circulation">Green: circulação e rotacional</option><option value="flux">Green: fluxo e divergente (forma dual)</option></select><div class="v13-compare"><button id="v13GreenExampleCurl" type="button">↻ Rotação · circulação</button><button id="v13GreenExampleFlux" type="button">↗ Fonte · fluxo</button></div>
+<div class="v13-row"><label for="v13GreenN">Subdivisões por eixo</label><strong id="v13GreenNLabel">3</strong></div>
+<input id="v13GreenN" max="8" min="2" step="1" type="range" value="3"/>
+<div class="v13-row"><label for="v13GreenProgress">Quantas células entraram na soma?</label><strong id="v13GreenProgressLabel">2 células</strong></div>
+<input id="v13GreenProgress" max="1000" min="0" step="1" type="range" value="222"/>
+<div class="v13-buttons"><button data-v13="Green" data-v13-step="one" type="button">1 célula</button><button data-v13="Green" data-v13-step="two" type="button">2 vizinhas</button><button data-v13="Green" data-v13-step="half" type="button">Metade</button><button data-v13="Green" data-v13-step="all" type="button">Região inteira</button><button class="v13-primary" id="v13GreenPlay" type="button">▶ Construir passo a passo</button><button id="v13GreenNextPair" type="button">Destacar outro par ↻</button></div>
+<label class="v13-check"><input id="v13GreenBig" type="checkbox"/>Ampliar este diagrama no gráfico principal</label>
+<canvas aria-label="Representação do cancelamento em Green; clique para escolher outro par de contribuições internas" class="v13-canvas" id="v13GreenCanvas"></canvas>
+<div class="v13-legend"><span><i class="v13-dot" style="background:#6bdbd5"></i>Células ativas</span><span><i class="v13-dot" style="background:#ffbd7c"></i>Fronteira restante</span><span><i class="v13-dot" style="background:#d7a8ff"></i>Par interno cancelado</span></div>
+<div class="v13-metrics" id="v13GreenMetrics"></div>
+<div aria-live="polite" class="v13-equation" id="v13GreenEquation"></div>
+<p class="v13-note" id="v13GreenNote"></p>
+</div>
+<div class="group"><div class="group-title">Varredura matemática animada</div>
+<label class="checkrow"><input checked="" id="v12ShowGreenSweep" type="checkbox"/>Colorir a parte do interior percorrida</label>
+<label class="checkrow"><input checked="" id="v12GreenGlyphs" type="checkbox"/>Mostrar pequenos indicadores de rotacional</label>
+<label class="checkrow"><input checked="" id="v12GreenPartial" type="checkbox"/>Mostrar integrais parciais (sem supor igualdade)</label>
+<label class="field-label">Velocidade da varredura <span id="v12GreenSpeedLabel">100%</span></label>
+<input id="v12GreenSpeed" max="300" min="25" step="25" type="range" value="100"/>
+<div class="v12-row"><button class="minor-btn" id="v12GreenRestart" type="button">▶ Varredura desde o início</button><button class="minor-btn" id="v12GreenFinish" type="button">Mostrar integral completa</button></div>
+<p class="v12-note">O interior é revelado por setores ou faixas; a borda é percorrida separadamente. As integrais sobre subconjuntos <strong>não precisam coincidir</strong>, pois Green e Stokes relacionam a borda <strong>completa</strong> com a região completa, e não arcos com setores isolados.</p>
+</div>
+<div class="group"><div class="group-title">Região plana D</div><select id="greenRegion"><option value="disk">Disco centrado na origem</option><option value="ellipse">Elipse</option><option value="rectangle">Retângulo</option></select></div>
+<div class="group" id="greenRadiusRow"><label class="field-label">Raio R</label><input id="greenR" max="8" min="0.1" step="0.1" type="number" value="2"/></div>
+<div class="group hide" id="greenAxesRow"><div class="two"><div><label class="field-label">Semieixo a</label><input id="greenA" max="8" min="0.1" step="0.1" type="number" value="2"/></div><div><label class="field-label">Semieixo b</label><input id="greenB" max="8" min="0.1" step="0.1" type="number" value="1.2"/></div></div></div>
+<div class="group"><div class="group-title">Campo vetorial F=(P,Q)</div><select id="greenPreset"><option value="rotation">Rotação · (−y/2,x/2)</option><option value="full">Rotação · (−y,x)</option><option value="gradient">Gradiente · (2x,2y)</option><option value="poly">Polinomial · (−y³,x³)</option><option value="custom">Personalizado</option></select><div class="component"><b>P</b><input id="greenP" type="text" value="-y/2"/></div><div class="component"><b>Q</b><input id="greenQ" type="text" value="x/2"/></div></div>
+<div class="group"><div class="group-title">Orientação da borda</div><select id="greenOrientation"><option value="positive">Anti-horária · positiva</option><option value="negative">Horária · negativa</option></select><label class="checkrow"><input checked="" id="greenShowField" type="checkbox"/>Mostrar vetores do campo sobre D</label></div><div class="explore-strip"><strong>Editar região e visualizar o operador</strong><label class="checkrow"><input checked="" id="greenDragBoundary" type="checkbox"/>Arrastar alças laranjas da borda</label><label class="checkrow"><input checked="" id="greenOperatorHeat" type="checkbox"/>Mapa de cores de ∂Q/∂x−∂P/∂y</label><div class="button-row"><button class="minor-btn" id="greenExample" type="button">Exemplo: disco e rotação</button><button class="minor-btn" id="greenReverse" type="button">Inverter sentido</button></div></div>
+</div>
+<div class="hide" id="panelStokes">
+<button class="v19-launch" data-v19-open="stokes" type="button">Laboratório 3D unificado<small>Superfícies 3D, borda e rotacional</small></button>
+<button class="v17-launch" data-v17-region="stokes" type="button">▦ Editor de regiões · Stokes<small>Construa, subdivida, oriente e anime o cancelamento</small></button>
+<div class="theorem-banner"><strong>Stokes</strong> · Compare circulação na curva de borda e fluxo do rotacional através da superfície.</div>
+<div aria-label="Laboratório de cancelamento — Stokes" class="v13-lab" id="v13LabStokes">
+<h3>◈ Por que as fronteiras internas desaparecem?</h3>
+<p class="v13-sub">Arestas internas de pequenos retalhos de superfície têm percursos contrários. A malha didática é um <b>quadrado inclinado</b>, distinto da superfície circular mostrada no gráfico principal.</p>
+<div class="v13-row"><label for="v13StokesN">Subdivisões por eixo</label><strong id="v13StokesNLabel">3</strong></div>
+<input id="v13StokesN" max="8" min="2" step="1" type="range" value="3"/>
+<div class="v13-row"><label for="v13StokesProgress">Quantas células entraram na soma?</label><strong id="v13StokesProgressLabel">2 células</strong></div>
+<input id="v13StokesProgress" max="1000" min="0" step="1" type="range" value="222"/>
+<div class="v13-buttons"><button data-v13="Stokes" data-v13-step="one" type="button">1 célula</button><button data-v13="Stokes" data-v13-step="two" type="button">2 vizinhas</button><button data-v13="Stokes" data-v13-step="half" type="button">Metade</button><button data-v13="Stokes" data-v13-step="all" type="button">Região inteira</button><button class="v13-primary" id="v13StokesPlay" type="button">▶ Construir passo a passo</button><button id="v13StokesNextPair" type="button">Destacar outro par ↻</button></div>
+<label class="v13-check"><input id="v13StokesBig" type="checkbox"/>Ampliar este diagrama no gráfico principal</label>
+<canvas aria-label="Representação do cancelamento em Stokes; clique para escolher outro par de contribuições internas" class="v13-canvas" id="v13StokesCanvas"></canvas>
+<div class="v13-legend"><span><i class="v13-dot" style="background:#6bdbd5"></i>Células ativas</span><span><i class="v13-dot" style="background:#ffbd7c"></i>Fronteira restante</span><span><i class="v13-dot" style="background:#d7a8ff"></i>Par interno cancelado</span></div>
+<div class="v13-metrics" id="v13StokesMetrics"></div>
+<div aria-live="polite" class="v13-equation" id="v13StokesEquation"></div>
+<p class="v13-note" id="v13StokesNote"></p>
+</div>
+<div class="group"><div class="group-title">Varredura matemática animada</div>
+<label class="checkrow"><input checked="" id="v12ShowStokesSweep" type="checkbox"/>Colorir a parte do interior percorrida</label>
+<label class="checkrow"><input checked="" id="v12StokesGlyphs" type="checkbox"/>Mostrar pequenos indicadores de rotacional</label>
+<label class="checkrow"><input checked="" id="v12StokesPartial" type="checkbox"/>Mostrar integrais parciais (sem supor igualdade)</label>
+<label class="field-label">Velocidade da varredura <span id="v12StokesSpeedLabel">100%</span></label>
+<input id="v12StokesSpeed" max="300" min="25" step="25" type="range" value="100"/>
+<div class="v12-row"><button class="minor-btn" id="v12StokesRestart" type="button">▶ Varredura desde o início</button><button class="minor-btn" id="v12StokesFinish" type="button">Mostrar integral completa</button></div>
+<p class="v12-note">A superfície orientada é revelada por setores; acompanhe o fluxo local do rotacional. As integrais sobre subconjuntos <strong>não precisam coincidir</strong>, pois Green e Stokes relacionam a borda <strong>completa</strong> com a região completa, e não arcos com setores isolados.</p>
+</div>
+<div class="group"><div class="group-title">Superfície aberta Σ</div><select id="stokesSurface"><option value="disk">Disco plano horizontal</option><option value="tilted">Disco em plano inclinado</option><option value="cap">Calota paraboloidal</option><option value="hemisphere">Hemisfério superior</option></select><div class="two"><div><label class="field-label">Raio R</label><input id="stokesR" max="8" min="0.1" step="0.1" type="number" value="1.5"/></div><div><label class="field-label">Altura h</label><input id="stokesH" max="8" min="-8" step="0.1" type="number" value="0"/></div><div><label class="field-label">Inclinação α</label><input id="stokesA" max="8" min="-8" step="0.1" type="number" value="0.5"/></div><div><label class="field-label">Inclinação β</label><input id="stokesB" max="8" min="-8" step="0.1" type="number" value="0.2"/></div><div><label class="field-label">Elevação k (calota)</label><input id="stokesK" max="8" min="-8" step="0.1" type="number" value="1"/></div></div></div>
+<div class="group"><div class="group-title">Campo vetorial F=(P,Q,R)</div><select id="stokesPreset"><option value="rotation">Rotação · (−y/2,x/2,0)</option><option value="full">Rotação · (−y,x,0)</option><option value="constant">Vertical · (0,0,1)</option><option value="gradient">Gradiente · (2x,2y,2z)</option><option value="other">Outro rotacional · (z,0,−x)</option><option value="custom">Personalizado</option></select><div class="component"><b>P</b><input id="stokesP" type="text" value="-y/2"/></div><div class="component"><b>Q</b><input id="stokesQ" type="text" value="x/2"/></div><div class="component"><b>R</b><input id="stokesS" type="text" value="0"/></div></div>
+<div class="group"><div class="group-title">Orientação</div><select id="stokesOrientation"><option value="positive">Normal dada pela parametrização</option><option value="negative">Normal invertida · borda invertida</option></select><label class="checkrow"><input checked="" id="stokesShowNormals" type="checkbox"/>Exibir normais orientadas</label><label class="checkrow"><input id="stokesShowField" type="checkbox"/>Exibir vetores F na superfície</label></div>
+<div class="hint-note">O hemisfério tem fronteira no plano z=0. No disco e na calota, a borda é z=h; no plano inclinado é z=h+αx+βy. No hemisfério, z=0 (h não é utilizado).</div>
+<div class="explore-strip"><strong>Normal local e orientação</strong><div class="explore-progress"><span>s</span><input id="stokesProbeS" max="95" min="10" type="range" value="55"/><b id="stokesProbeSLabel">0,55</b></div><div class="explore-progress"><span>t</span><input id="stokesProbeT" max="100" min="0" type="range" value="14"/><b id="stokesProbeTLabel">0,14</b></div><div class="button-row"><button class="minor-btn" id="stokesExample" type="button">Disco rotacional</button><button class="minor-btn" id="stokesReverse" type="button">Inverter normal</button></div></div>
+</div>
+<div class="hide" id="panelGauss">
+<button class="v19-launch" data-v19-open="gauss" type="button">Laboratório 3D unificado<small>Sólidos curvos, cortes e fluxo</small></button>
+<button class="v17-launch" data-v17-region="gauss" type="button">▦ Editor de regiões · Gauss<small>Construa, subdivida, oriente e anime o cancelamento</small></button>
+<div class="theorem-banner"><strong>Gauss–Ostrogradsky</strong> · O fluxo por toda a superfície fechada equivale à integral tripla do divergente.</div>
+<div aria-label="Laboratório de cancelamento — Gauss" class="v13-lab" id="v13LabGauss">
+<h3>◈ Por que as fronteiras internas desaparecem?</h3>
+<p class="v13-sub">Duas caixas vizinhas compartilham uma face: a normal que sai de uma aponta para dentro da outra. O exemplo didático usa um cubo, independentemente do sólido principal.</p>
+<div class="v13-row"><label for="v13GaussN">Subdivisões por eixo</label><strong id="v13GaussNLabel">3</strong></div>
+<input id="v13GaussN" max="6" min="2" step="1" type="range" value="3"/>
+<div class="v13-row"><label for="v13GaussProgress">Quantas células entraram na soma?</label><strong id="v13GaussProgressLabel">2 células</strong></div>
+<input id="v13GaussProgress" max="1000" min="0" step="1" type="range" value="74"/>
+<div class="v13-buttons"><button data-v13="Gauss" data-v13-step="one" type="button">1 célula</button><button data-v13="Gauss" data-v13-step="two" type="button">2 vizinhas</button><button data-v13="Gauss" data-v13-step="half" type="button">Metade</button><button data-v13="Gauss" data-v13-step="all" type="button">Região inteira</button><button class="v13-primary" id="v13GaussPlay" type="button">▶ Construir passo a passo</button><button id="v13GaussNextPair" type="button">Destacar outro par ↻</button></div>
+<label class="v13-check"><input id="v13GaussBig" type="checkbox"/>Ampliar este diagrama no gráfico principal</label>
+<canvas aria-label="Representação do cancelamento em Gauss; clique para escolher outro par de contribuições internas" class="v13-canvas" id="v13GaussCanvas"></canvas>
+<div class="v13-legend"><span><i class="v13-dot" style="background:#6bdbd5"></i>Células ativas</span><span><i class="v13-dot" style="background:#ffbd7c"></i>Fronteira restante</span><span><i class="v13-dot" style="background:#d7a8ff"></i>Par interno cancelado</span></div>
+<div class="v13-metrics" id="v13GaussMetrics"></div>
+<div aria-live="polite" class="v13-equation" id="v13GaussEquation"></div>
+<p class="v13-note" id="v13GaussNote"></p>
+</div>
+<div class="group"><div class="group-title">Sólido V</div><select id="gaussSolid"><option value="sphere">Bola de raio R</option><option value="cylinder">Cilindro com tampas</option><option value="box">Paralelepípedo centrado</option></select><div class="two"><div><label class="field-label">Raio / semilargura R</label><input id="gaussR" max="8" min="0.1" step="0.1" type="number" value="1.5"/></div><div><label class="field-label">Altura H</label><input id="gaussH" max="8" min="0.1" step="0.1" type="number" value="2"/></div></div></div>
+<div class="group"><div class="group-title">Campo F=(P,Q,R)</div><select id="gaussPreset"><option value="radial">Radial · (x,y,z)</option><option value="constant">Constante · (0,0,1)</option><option value="rotation">Rotacional · (−y,x,0)</option><option value="cubic">Cúbico · (x³,y³,z³)</option><option value="custom">Personalizado</option></select><div class="component"><b>P</b><input id="gaussP" type="text" value="x"/></div><div class="component"><b>Q</b><input id="gaussQ" type="text" value="y"/></div><div class="component"><b>R</b><input id="gaussS" type="text" value="z"/></div></div>
+<div class="group"><div class="group-title">Orientação de ∂V</div><select id="gaussOrientation"><option value="outward">Exterior · positiva</option><option value="inward">Interior · sinal trocado</option></select><label class="checkrow"><input checked="" id="gaussShowNormals" type="checkbox"/>Exibir normais da fronteira</label><label class="checkrow"><input id="gaussShowField" type="checkbox"/>Exibir campo no interior</label></div>
+<div class="hint-note">No modo com normal interna, o valor mostrado para a integral do divergente recebe um sinal negativo para permitir comparar a mesma orientação. O volume geométrico não muda.</div>
+<div class="explore-strip"><strong>Explorar fluxo local</strong><label class="checkrow"><input checked="" id="gaussShowProbe" type="checkbox"/>Mostrar ponto e normal com fluxo F·n</label><div class="explore-progress"><span>posição</span><input id="gaussProbe" max="95" min="5" type="range" value="35"/><b id="gaussProbeLabel">0,35</b></div><div class="button-row"><button class="minor-btn" id="gaussExample" type="button">Esfera radial</button><button class="minor-btn" id="gaussReverse" type="button">Inverter normal</button></div></div>
+</div>
+<div class="hide" id="panelAnalysisCommon">
+<div class="theorem-banner"><strong>Laboratório diferencial</strong> · Compare o campo original, suas derivadas e as interpretações geométricas.</div>
+<div class="group"><div class="group-title">Dimensão do campo</div><div class="segment"><button class="active" data-analysis-dim="2" type="button">ℝ² · plano</button><button data-analysis-dim="3" type="button">ℝ³ · espaço</button></div></div>
+<div class="group"><div class="group-title">Exemplos de campos</div><select aria-label="Exemplo para operadores diferenciais" id="analysisPreset"></select></div>
+<div class="group"><div class="group-title">Componentes editáveis · F</div>
+<div class="component"><b>P</b><input aria-label="Componente P do campo" id="analysisP" spellcheck="false" type="text" value="2*x"/></div>
+<div class="component"><b>Q</b><input aria-label="Componente Q do campo" id="analysisQ" spellcheck="false" type="text" value="2*y"/></div>
+<div class="component hide" id="analysisZRow"><b>R</b><input aria-label="Componente R do campo" id="analysisR" spellcheck="false" type="text" value="0"/></div>
+<p class="help">Digite 2*x, x^2, sin(y), exp(x), 1/(x^2+y^2) etc. A multiplicação precisa do símbolo *.</p>
+<div class="button-row"><button class="minor-btn" id="analysisImportField" type="button">↳ Usar campo do módulo 01</button></div><label class="checkrow"><input id="v23AnalysisGradient" type="checkbox"/>Definir F = ∇φ</label><div class="hide" id="v23AnalysisPotentialBox"><label class="field-label" for="v23AnalysisPotential">Potencial φ(x,y,z)</label><input id="v23AnalysisPotential" spellcheck="false" value="x^2+y^2"/><p class="help">O campo é calculado diretamente a partir do potencial; as componentes de referência ficam desativadas.</p></div>
+</div>
+<div class="group"><div class="group-title">Ponto de análise · p</div><div class="three">
+<div><label class="field-label" for="analysisX">x</label><input id="analysisX" step="0.1" type="number" value="1"/></div>
+<div><label class="field-label" for="analysisY">y</label><input id="analysisY" step="0.1" type="number" value="0.7"/></div>
+<div class="hide" id="analysisZBox"><label class="field-label" for="analysisZ">z</label><input id="analysisZ" step="0.1" type="number" value="0.5"/></div>
+</div><p class="help">No espaço, z também define o plano central das amostras.</p></div>
+<div class="group"><div class="group-title">Visualização compartilhada</div>
+<label class="checkrow"><input checked="" id="analysisHeat" type="checkbox"/>Mapa de cores do operador</label>
+<label class="checkrow"><input checked="" id="analysisVectors" type="checkbox"/>Vetores do campo F</label>
+<label class="field-label" for="analysisDensity">Densidade das setas <span id="analysisDensityVal">7</span></label>
+<input id="analysisDensity" max="11" min="5" step="2" type="range" value="7"/>
+<div class="analysis-legend" style="margin-top:12px"><span>−</span><div class="analysis-gradient"></div><span>+</span></div>
+<label class="checkrow"><input checked="" id="analysisClickPoint" type="checkbox"/>Em ℝ², clicar na tela reposiciona o ponto p</label>
+</div>
+<div class="sep"></div>
+<div class="group hide" id="v12LocalControls"><div class="group-title">Experimento dinâmico · derivada do fluxo</div>
+<label class="checkrow"><input checked="" id="v12AnimateLocal" type="checkbox"/>Reproduzir deformação local</label>
+<label class="field-label">Ritmo da animação <span id="v12LocalSpeedLabel">100%</span></label><input id="v12LocalSpeed" max="250" min="20" step="10" type="range" value="100"/>
+<label class="field-label">Tempo manual <span id="v12LocalTimeLabel">0,00</span></label><input id="v12LocalTime" max="1000" min="0" step="10" type="range" value="0"/>
+<div class="v12-row"><button class="minor-btn" id="v12ResetLocal" type="button">↺ Reiniciar experimento</button><button class="minor-btn" id="v12LocalPlayPause" type="button">❚❚ Pausar</button></div>
+<p class="v12-note">A deformação mostra a linearização <strong>DF(p)</strong> em um referencial que acompanha o centro. Não deve ser confundida com o transporte exato de uma região grande por um campo não linear.</p>
+</div>
+</div>
+<div class="hide" id="panelDivergence">
+<div class="section-head"><span class="symbol">∇·</span><h2>Divergente · fluxo local</h2></div>
+<p class="sub">Explore expansão ou contração do fluxo em torno de um ponto.</p>
+<div class="group"><div class="group-title">Vizinhança de p</div><label class="field-label" for="analysisRadius">Semilado da caixa <span id="analysisRadiusVal">0,40</span></label><input id="analysisRadius" max="1.25" min="0.15" step="0.05" type="range" value="0.4"/>
+<label class="checkrow"><input checked="" id="analysisNormals" type="checkbox"/>Mostrar normais externas</label>
+<label class="checkrow"><input checked="" id="divergenceDidactic" type="checkbox"/>Modo didático animado · nuvem local</label><label class="checkrow"><input checked="" id="v10FluxFaces" type="checkbox"/>Mostrar fluxo normal e sinais nas faces</label><label class="checkrow"><input checked="" id="v10JacobianPatch" type="checkbox"/>Deformação linear local pelo jacobiano</label><label class="field-label" for="v10JacobianTime">Intensidade da deformação <b id="v10JacTimeLabel">0,25</b></label><input id="v10JacobianTime" max="0.5" min="0.05" step="0.05" type="range" value="0.25"/>
+</div>
+<div class="analysis-note">O fluxo dividido pela área/volume aproxima o divergente em p quando a caixa é suficientemente pequena. Para caixas finitas, ele representa a média do divergente no interior.</div>
+</div>
+<div class="hide" id="panelCurl">
+<div class="section-head"><span class="symbol">∇×</span><h2>Rotacional · circulação local</h2></div>
+<p class="sub">Compare a circulação em uma circunferência com o rotacional normal ao disco.</p>
+<div class="group"><div class="group-title">Disco de teste · orientação +k</div><label class="field-label" for="curlRadius">Raio do disco <span id="curlRadiusVal">0,60</span></label><input id="curlRadius" max="1.4" min="0.2" step="0.05" type="range" value="0.6"/>
+<label class="checkrow"><input checked="" id="analysisCurlVectors" type="checkbox"/>Em ℝ³, exibir vetores do rotacional</label>
+<label class="checkrow"><input checked="" id="curlDidactic" type="checkbox"/>Modo didático animado · roda de rotação</label><label class="checkrow"><input checked="" id="v10CurlTangent" type="checkbox"/>Mostrar circulação tangencial em ∂D</label><label class="checkrow"><input id="v10CurlReverse" type="checkbox"/>Inverter orientação da fronteira e normal</label><label class="checkrow"><input checked="" id="v10CurlJacobian" type="checkbox"/>Destacar parte de rotação do jacobiano</label>
+</div>
+<div class="analysis-note">No plano, rot F = ∂Q/∂x − ∂P/∂y é um escalar. Em ℝ³, rot F tem três componentes; a circunferência desenhada no plano z constante detecta a componente z.</div>
+</div>
+<div class="hide" id="panelConservative">
+<button class="v17-launch" id="v17PathsLaunch" type="button">↝ Editor de caminhos e trabalho<small>Arraste pontos, compare integrais acumuladas e potenciais</small></button>
+<div class="section-head"><span class="symbol">∇φ</span><h2>Campos conservativos</h2></div>
+<p class="sub">Teste uma função potencial e compare o trabalho em dois trajetos.</p>
+<div class="group"><div class="group-title">Potencial candidato φ(x,y,z)</div><input aria-label="Função potencial candidata" id="analysisPhi" spellcheck="false" type="text" value="x^2+y^2"/><div class="help">Deixe vazio caso não haja potencial conhecido. Em um campo conservativo, F = ∇φ.</div></div>
+<div class="group"><div class="group-title">Ponto A · partida</div><div class="three"><input aria-label="A x" id="pathAx" step="0.1" type="number" value="-1.5"/><input aria-label="A y" id="pathAy" step="0.1" type="number" value="-1"/><input aria-label="A z" id="pathAz" step="0.1" type="number" value="0"/></div></div>
+<div class="group"><div class="group-title">Ponto B · chegada</div><div class="three"><input aria-label="B x" id="pathBx" step="0.1" type="number" value="1.6"/><input aria-label="B y" id="pathBy" step="0.1" type="number" value="1.4"/><input aria-label="B z" id="pathBz" step="0.1" type="number" value="0"/></div></div>
+<div class="group"><div class="group-title">Ponto intermediário C</div><div class="three"><input aria-label="C x" id="pathCx" step="0.1" type="number" value="-1.7"/><input aria-label="C y" id="pathCy" step="0.1" type="number" value="1.5"/><input aria-label="C z" id="pathCz" step="0.1" type="number" value="0"/></div><p class="help">Trajeto 1: A → B. Trajeto 2: A → C → B. Em ℝ², a coordenada z é ignorada.</p></div>
+<label class="checkrow"><input checked="" id="analysisContours" type="checkbox"/>Exibir curvas de nível do potencial em ℝ²</label>
+<label class="checkrow"><input checked="" id="conservativeDidactic" type="checkbox"/>Modo didático animado · partículas nos dois trajetos</label>
+<label class="checkrow"><input checked="" id="v8DragPaths" type="checkbox"/>Arrastar A, B e C diretamente no gráfico (ℝ²)</label>
+<div class="button-row"><button class="minor-btn" id="analysisResetPaths" type="button">↺ Restaurar caminhos</button></div>
+<div class="analysis-note">Rotacional numericamente nulo é evidência local, não uma prova. Para concluir conservatividade por rot F = 0, é necessário conhecer o domínio (por exemplo, simplesmente conexo) e as hipóteses de regularidade.</div>
+</div>
+<div class="hide elec-controls" id="panelElectric">
+<div class="section-head"><span class="symbol">⚡</span><h2>Potencial elétrico e rotacional</h2></div>
+<p class="sub">Compare um campo conservativo com campos de circulação não nula. Edite cargas, caminhos e círculos diretamente na figura.</p>
+<div class="group">
+<div class="group-title">Campo em estudo</div>
+<select aria-label="Campo elétrico ou campo de comparação" id="elecScenario">
+<option value="point">Carga positiva · potencial de Coulomb</option>
+<option value="negative">Carga negativa · potencial de Coulomb</option>
+<option value="dipole">Dipolo elétrico · cargas opostas</option>
+<option value="uniform">Campo elétrico uniforme</option>
+<option value="rotation">Comparação · rotação com rotacional ≠ 0</option>
+<option value="vortex">Contraexemplo · vórtice no plano perfurado</option>
+</select>
+<div class="elec-slider-label"><label for="elecStrength">Intensidade |q|, E₀ ou ω</label><b id="elecStrengthText">1,00</b></div>
+<input id="elecStrength" max="3" min="0.25" step="0.25" type="range" value="1"/>
+<div id="elecDipoleSection"><div class="elec-slider-label"><label for="elecSep">Separação entre as cargas</label><b id="elecSepText">2,00</b></div>
+<input id="elecSep" max="3" min="0.75" step="0.25" type="range" value="2"/></div>
+<div class="help">Unidades normalizadas: k = 1. As cargas são pontuais em z=0; o plano é um corte do campo eletrostático tridimensional. Não são fontes de eletrostática bidimensional.</div>
+</div>
+<div class="group">
+<div class="group-title">Elementos que aparecem no gráfico</div>
+<label class="checkrow"><input checked="" id="elecShowArrows" type="checkbox"/>Campo vetorial E ou F</label>
+<label class="checkrow"><input checked="" id="elecShowLevels" type="checkbox"/>Equipotenciais V = constante (quando existirem)</label>
+<label class="checkrow"><input checked="" id="elecShowPaths" type="checkbox"/>Dois caminhos A→B e A→C→B</label>
+<label class="checkrow"><input checked="" id="elecShowLoop" type="checkbox"/>Circulação em um círculo de teste</label>
+<label class="checkrow"><input checked="" id="elecShowProbe" type="checkbox"/>Pequeno círculo e rotacional local</label>
+<label class="checkrow"><input checked="" id="elecAnimate" type="checkbox"/>Animar o sentido de percurso e circulação</label>
+</div>
+<div class="group">
+<div class="group-title">Edição com o mouse</div>
+<select aria-label="Ação ao clicar no gráfico" id="elecClickTool">
+<option value="nearest">Arrastar o ponto ou carga mais próximos</option>
+<option value="A">Posicionar A por clique</option>
+<option value="B">Posicionar B por clique</option>
+<option value="C">Posicionar C por clique</option>
+<option value="loop">Definir o centro da circulação</option>
+<option value="probe">Definir o ponto de análise p</option>
+</select>
+<div class="elec-slider-label"><label for="elecLoopRadius">Raio do laço maior</label><b id="elecLoopRadiusText">1,45</b></div><input id="elecLoopRadius" max="2.8" min="0.3" step="0.05" type="range" value="1.45"/>
+<div class="elec-slider-label"><label for="elecLocalRadius">Raio do círculo local</label><b id="elecLocalRadiusText">0,35</b></div><input id="elecLocalRadius" max="1" min="0.1" step="0.05" type="range" value="0.35"/>
+<div class="elec-slider-label"><label for="elecTestCharge">Carga de prova q₀</label><b id="elecTestChargeText">+1,00</b></div><input id="elecTestCharge" max="3" min="-3" step="0.5" type="range" value="1"/>
+<button class="minor-btn" id="elecResetPoints" type="button">↺ Restaurar pontos e posições</button>
+</div>
+<div class="group">
+<div class="group-title">Roteiro didático guiado</div>
+<div class="elec-lesson" id="elecLessonText"><strong>1. Campo eletrostático</strong>Observe a perpendicularidade entre campo elétrico e equipotenciais.</div>
+<div class="button-row"><button class="minor-btn" id="elecPrev" type="button">← Anterior</button><button class="primary-btn" id="elecNext" type="button">Próxima etapa →</button></div>
+<div class="help" id="elecLessonCounter">Etapa 1 de 4</div>
+</div>
+<div class="group">
+<div class="group-title">Comparar com módulos existentes</div>
+<div class="button-row"><button class="minor-btn" id="elecGoConservative" type="button">Abrir em conservativos</button><button class="minor-btn" id="elecGoCurl" type="button">Abrir em rotacional</button></div>
+</div>
+<div class="analysis-note">O campo eletrostático obedece a E = −∇V no domínio sem cargas. Logo rot E = 0 onde V é C². A recíproca exige hipóteses topológicas sobre o domínio; o vórtice ilustra essa diferença.</div>
+</div>
+<div class="hide" id="panelMaterial">
+<div class="theorem-banner"><strong>Laboratório de fluxo material</strong> · Acompanhe uma região transportada por x′ = F(x). Área, jacobiano e rotação evoluem juntos.</div>
+<div class="group"><div class="group-title">Campos modelo</div>
+<select aria-label="Exemplos de fluxos materiais" id="materialPreset">
+<option value="spiral">Espiral que expande · divergente e rotacional</option>
+<option value="source">Fonte radial · expansão</option>
+<option value="sink">Sumidouro · contração</option>
+<option value="rotation">Rotação pura · área invariável</option>
+<option value="saddle">Sela · estiramento sem mudança de área</option>
+<option value="shear">Cisalhamento · deformação sem mudança de área</option>
+<option value="translation">Translação uniforme · região rígida</option>
+<option value="nonlinear">Não linear · jacobiano variável</option>
+<option value="custom">Campo personalizado (ℝ²)</option>
+</select>
+<div class="component"><b>P</b><input aria-label="Primeira componente do campo material" id="materialP" spellcheck="false" type="text"/></div>
+<div class="component"><b>Q</b><input aria-label="Segunda componente do campo material" id="materialQ" spellcheck="false" type="text"/></div>
+<div class="button-row"><button class="minor-btn" id="materialImportField" type="button">↳ Importar campo 2D do módulo 01</button></div>
+<div class="help">Variáveis x e y; use * para multiplicar. Campos singulares podem interromper as trajetórias.</div>
+</div>
+<div class="group"><div class="group-title">Região material inicial</div>
+<select id="materialShape"><option value="circle">Disco circular</option><option value="ellipse">Elipse</option><option value="square">Retângulo</option></select>
+<div class="two"><div><label class="field-label" for="materialX">Centro x₀</label><input id="materialX" max="3" min="-3" step="0.1" type="number" value="0.5"/></div>
+<div><label class="field-label" for="materialY">Centro y₀</label><input id="materialY" max="3" min="-3" step="0.1" type="number" value="0.3"/></div></div>
+<div class="two"><div><label class="field-label" for="materialRx">Semieixo horizontal</label><input id="materialRx" max="1.1" min="0.15" step="0.05" type="range" value="0.55"/><span class="help" id="materialRxVal">0,55</span></div>
+<div id="materialRyWrap"><label class="field-label" for="materialRy">Semieixo vertical</label><input id="materialRy" max="1.1" min="0.15" step="0.05" type="range" value="0.4"/><span class="help" id="materialRyVal">0,40</span></div></div>
+<label class="checkrow"><input checked="" id="materialDragCenter" type="checkbox"/>Clique ou arraste o centro da região no gráfico</label>
+</div>
+<div class="group"><div class="group-title">Controle do tempo</div>
+<div class="field-label">Tempo de evolução <span id="materialTimeVal">0,00 s</span></div>
+<input aria-label="Tempo do fluxo" id="materialTime" max="320" min="0" step="1" type="range" value="0"/>
+<div class="button-row"><button class="primary-btn" id="materialPlay" type="button">▶ Reproduzir</button><button class="minor-btn" id="materialReset" type="button">↺ Reiniciar</button><button class="minor-btn" id="materialStep" type="button">+0,10 s</button></div>
+<label class="field-label">Velocidade de reprodução <span id="materialSpeedVal">1,0×</span></label><input id="materialSpeed" max="2.5" min="0.25" step="0.25" type="range" value="1"/>
+</div>
+<div class="group"><div class="group-title">O que visualizar</div>
+<label class="checkrow"><input checked="" id="materialShowOriginal" type="checkbox"/>Região inicial e posição inicial</label>
+<label class="checkrow"><input checked="" id="materialShowVectors" type="checkbox"/>Setas do campo vetorial</label>
+<label class="checkrow"><input checked="" id="materialShowTracers" type="checkbox"/>Partículas transportadas e trajetória central</label>
+<label class="checkrow"><input checked="" id="materialShowLocal" type="checkbox"/>Pequeno círculo sob a ação do jacobiano DΦₜ</label>
+<label class="checkrow"><input checked="" id="materialShowAxes" type="checkbox"/>Direções transformadas de e₁ e e₂</label>
+</div>
+<div class="analysis-note">A área finita é comparada à <strong>média de det DΦₜ</strong> na região inicial, não apenas a det DΦₜ no centro. O disco local descreve uma aproximação infinitesimal. Arraste o centro da região ou clique no gráfico para movê-la.</div>
+</div>
+</aside>
+<section class="panel viz"><div class="viz-top"><div class="viz-title"><span class="live-dot"></span><span id="viewTitle">Visualização do campo vetorial</span></div><div class="viz-tools"><button aria-label="Reduzir zoom" class="small-tool" id="zoomOut" type="button">−</button><button aria-label="Aumentar zoom" class="small-tool" id="zoomIn" type="button">+</button><button class="small-tool" id="resetView" type="button">↺ Vista</button><button aria-pressed="false" class="small-tool" id="teacherToggle" title="Ocultar controles para projeção" type="button">⛶ Modo aula</button><button class="small-tool" id="exportCanvasPng" title="Exportar gráfico para usar em slides" type="button">PNG ↓</button></div></div>
+<div class="canvas-wrap" id="canvasWrap"><canvas id="mainCanvas"></canvas><div aria-label="Janela interativa dos parâmetros da superfície" class="v10-parameter hide" id="v10ParamPanel"><strong>Domínio dos parâmetros · (u,v)</strong><canvas aria-label="Clique ou arraste para variar u e v" class="v10-domain" height="126" id="v10ParamCanvas" width="180"></canvas><label><span>u</span><input id="v10ParamU" max="1000" min="0" type="range" value="250"/><b id="v10ParamUVal">0</b></label><label><span>v</span><input id="v10ParamV" max="1000" min="0" type="range" value="370"/><b id="v10ParamVVal">0</b></label><div class="v10-small" id="v10ParamReadout">Arraste o ponto amarelo no domínio.</div></div><div class="canvas-label" id="modeLabel">ℝ² · Campo vetorial</div><div aria-live="off" class="flow-status" id="flowStatus" style="display:none">Fluxo ativo</div><div aria-live="off" class="flow-status" id="materialStatus" style="display:none;top:46px;background:#103a39ed;border-color:#417972">Fluxo material</div></div>
+<div class="progress-figure" id="progressRow"><label for="progressSlider" id="progressTitle">Posição no percurso</label><input id="progressSlider" max="1000" min="0" type="range" value="250"/><b id="progressLabel">25,0%</b></div>
+<div class="legend" id="legend"><span><i style="background:var(--cyan)"></i>Campo</span><span><i style="background:var(--orange)"></i>Intensidade</span><span id="fieldProbe" style="display:none"><i style="background:var(--purple)"></i>Leitura local</span><span class="hint">Arrastar · girar/mover   |   scroll · zoom</span></div>
+<div class="bottom-integration" id="curveDiagnostics"><div class="mini-plots"><div class="mini-chart"><strong>Rapidez ‖dγ/ds‖ · parametrizações</strong><canvas id="curveSpeedPlot"></canvas></div><div class="mini-chart"><strong>Curvatura geométrica κ · independente da rapidez</strong><canvas id="curveCurvaturePlot"></canvas></div></div><div class="legend2">Ciano: parâmetro afim; laranja: escolhido. Em pontos angulosos, κ não existe.</div></div>
+<div class="bottom-integration" id="theoremCharts"><div class="mini-plots"><div class="mini-chart"><strong id="theoremChartBoundaryLabel">Integrando ao longo da borda</strong><canvas id="theoremBoundaryPlot"></canvas></div><div class="mini-chart"><strong id="theoremChartOperatorLabel">Operador diferencial · amostra espacial</strong><canvas id="theoremOperatorPlot"></canvas></div></div><div class="legend2" id="theoremChartHint">Gráficos de seções amostrais: não representam sozinhos a integral da região.</div></div>
+<div class="bottom-integration" id="materialCharts"><div class="mini-plots">
+<div class="mini-chart"><strong>Área relativa e jacobiano · região × centro × média</strong><canvas aria-label="Gráfico temporal da área e do jacobiano" id="materialAreaChart"></canvas></div>
+<div class="mini-chart"><strong>Divergente e rotacional ao longo do centro</strong><canvas aria-label="Gráfico temporal de divergente e rotacional" id="materialOperatorsChart"></canvas></div>
+</div><div class="help" style="margin-top:8px">Ciano: área da região; laranja: det DΦₜ no centro; verde: média amostral de det DΦₜ. As curvas podem diferir para regiões finitas em campos não lineares.</div></div>
+<div class="bottom-integration" id="v10CurtainCharts"><div class="mini-plots"><div class="mini-chart"><strong>Altura sobre a curva · f(γ(t))</strong><canvas id="v10CurtainHeightPlot"></canvas></div><div class="mini-chart"><strong>Acumulação assinada ∫₀ᵗ f(γ)‖γ′‖ dt</strong><canvas id="v10CurtainAccumPlot"></canvas></div></div><div class="legend2">Ciano: contribuição positiva; laranja: contribuição negativa. A figura 3D retrata a cortina vertical.</div></div>
+<div class="bottom-integration" id="elecCharts"><div class="mini-plots">
+<div class="mini-chart"><strong>Potencial elétrico V ao longo de dois caminhos</strong><canvas aria-label="Potencial nas trajetórias" id="elecPotentialPlot"></canvas></div>
+<div class="mini-chart"><strong>Trabalho acumulado por unidade de carga</strong><canvas aria-label="Trabalho em função do percurso" id="elecWorkPlot"></canvas></div>
+</div><div class="legend2">Ciano: trajetória A→B. Laranja: trajetória A→C→B. Nos campos sem potencial global, apenas o gráfico do trabalho é aplicável.</div></div>
+<div class="bottom-integration" id="integrandSection"><div class="mini-plots"><div class="mini-chart"><strong>Integrando escalar · f(γ)‖γ′‖</strong><canvas id="scalarPlot"></canvas></div><div class="mini-chart"><strong>Integrando vetorial · F(γ) · γ′</strong><canvas id="vectorPlot"></canvas></div></div><div class="legend2"><span><i class="color-dot" style="background:var(--cyan)"></i>Parametrização original</span><span><i class="color-dot" style="background:var(--orange)"></i>Reparametrização, com s ∈ [0,1]</span></div></div>
+<section class="project-extensions" id="projectExtensionHost"></section></section>
+<aside class="panel right"><div class="section-head"><span class="symbol">∑</span><h2>Exploração matemática</h2></div><p class="sub">Expressões, propriedades e valores calculados.</p><div class="err" id="errorBox" role="status"></div><div id="mathContent"></div></aside>
+</div><div class="footer">Atlas Vetorial · edição de desenvolvimento 3.0 · 14 módulos · sem dependências externas.</div>
+</div>
+<script>@@INCLUDE:js/01-core.js@@</script>
+<script>@@INCLUDE:js/02-camera.js@@</script>
+<script>@@INCLUDE:js/03-laboratorio-legado.js@@</script>
+<style>@@INCLUDE:css/03-editores.css@@</style><div aria-label="Editor de regiões e cancelamentos" aria-modal="true" class="v17-modal" id="v17Region" role="dialog">
+<div class="v17-head"><div><h1>Editor de regiões · teoremas de integração</h1><p>Construa a região, escolha o campo e acompanhe a fronteira da união.</p></div><button id="v17RegionClose" type="button">✕ Voltar ao Atlas</button></div>
+<div class="v17-layout"><section class="v17-panel"><h2>1 · Construir</h2><div class="v17-btns"><button data-v17-mode="green" type="button">Green</button><button data-v17-mode="stokes" type="button">Stokes</button><button data-v17-mode="gauss" type="button">Gauss</button></div><label>Subdivisões por eixo <b id="v17NVal"></b><input id="v17N" max="8" min="2" type="range" value="4"/></label><label>Forma inicial<select id="v17Shape"><option value="pair">Duas células vizinhas</option><option value="full">Região inteira</option><option value="L">Forma em L</option><option value="hole">Com buraco / cavidade (n ≥ 3)</option><option value="disk">Disco / bola em células</option><option value="empty">Vazia</option></select></label><button id="v17ApplyShape" type="button">Aplicar forma</button><p>Clique ou arraste na malha para incluir/remover células. Os quadrados são unidades paramétricas. Alterar a resolução reamostra a seleção pela posição dos centros das células.</p><label id="v17LayerWrap">Camada z <b id="v17LayerVal"></b><input id="v17Layer" max="3" min="0" type="range" value="0"/></label><div class="v17-btns"><button id="v17Undo" type="button">Desfazer</button><button id="v17Redo" type="button">Refazer</button></div><div id="v17SurfaceControls"><h3>Geometria da superfície z = h(x,y)</h3><label>Forma<select id="v17Surface"><option value="bowl">Paraboloide</option><option value="saddle">Sela</option><option value="wave">Ondulada</option><option value="plane">Plano inclinado</option><option value="custom">Expressão livre</option></select></label><label>Amplitude <input id="v17Bend" max="1" min="-1" step=".05" type="range" value=".65"/></label><label id="v17SurfaceExprWrap">h(x,y)<input id="v17SurfaceExpr" value="0.3*(x^2+y^2)"/></label></div><h2 style="margin-top:18px">2 · Campo e orientação</h2><label>Campo<select id="v17Field"><option value="uniform">Uniforme · (1,2,1)</option><option value="radial">Radial · (x,y,z)</option><option value="spin">Rotação · (−y,x,0)</option><option value="shift">Rotação deslocada</option><option value="saddle">Sela · (x,−y,0)</option><option value="mixed">Polinomial não constante</option><option value="horizontal">Rotacional horizontal</option><option value="custom">Personalizado</option></select></label><div id="v17FieldCustom"><label>P<input id="v17P" value="x-y"/></label><label>Q<input id="v17Q" value="x+y"/></label><label id="v17RWrap">R<input id="v17R" value="z"/></label></div><label id="v17GreenTypeWrap">Forma de Green<select id="v17GreenType"><option value="circ">Circulação (tangente)</option><option value="flux">Fluxo (normal)</option></select></label><label><input id="v17Invert" type="checkbox"/> Inverter orientação</label><label id="v17YawWrap">Rotação da vista<input id="v17Yaw" max="3.14" min="-3.14" step=".03" type="range" value=".65"/></label><div class="v17-note v17-hidden" id="v17RegionError"></div></section>
+<section class="v17-panel"><h2>3 · Da célula à fronteira global</h2><div class="v17-btns"><button data-v17-stage="0" type="button">① Duas contribuições</button><button data-v17-stage="1" type="button">② Cancelar interface</button><button data-v17-stage="2" type="button">③ Montar região</button><button data-v17-stage="3" type="button">④ Fronteira final</button></div><div class="v17-views"><div><div class="v17-caption">Editor de células · clique ou pincele</div><canvas class="v17-canvas" id="v17Edit"></canvas></div><div><div class="v17-caption" id="v17ViewCaption">Região orientada e fronteira</div><canvas class="v17-canvas" id="v17RegionCanvas"></canvas></div></div><div class="v17-btns"><button id="v17PairPrev" type="button">‹ Interface</button><button id="v17PairNext" type="button">Interface ›</button><button class="primary" id="v17Play" type="button">▶ Reproduzir montagem</button><button id="v17Step" type="button">+ 1 célula</button><button id="v17Reset" type="button">Reiniciar</button></div><label>Células incluídas <b id="v17CountVal"></b><input id="v17Count" max="16" min="0" type="range" value="16"/></label><label>Velocidade <input id="v17Speed" max="3" min=".3" step=".1" type="range" value="1"/></label><div class="v17-legend"><span><i style="background:#52dfd1"></i>Fronteira da união</span><span><i style="background:#ffb365"></i>Contribuição A</span><span><i style="background:#a99aff"></i>Contribuição B</span><span><i style="background:#829cb5"></i>Campo</span></div><div class="v17-eq" id="v17StageExplanation"></div></section>
+<section class="v17-panel v17-read" id="v17RegionRead"></section></div></div>
+<div aria-label="Editor de caminhos e potenciais" aria-modal="true" class="v17-modal" id="v17Paths" role="dialog"><div class="v17-head"><div><h1>Campos conservativos · editor de caminhos</h1><p>Mesmo início, mesmo fim, trajetos diferentes. Compare o trabalho durante o percurso.</p></div><button id="v17PathsClose" type="button">✕ Voltar ao Atlas</button></div><div class="v17-layout v17-path-layout"><section class="v17-panel"><h2>1 · Escolha o campo</h2><label>Experimento<select id="v17PathPreset"><option value="grad">Gradiente de x²+y²</option><option value="saddle">Gradiente de xy</option><option value="electric">Campo elétrico · V=1/r</option><option value="spin">Rotação · (−y,x)</option><option value="vortex">Vórtice · plano perfurado</option><option value="potential">Meu potencial φ</option><option value="custom">Meu campo P,Q</option></select></label><div id="v17PotentialWrap"><label>Potencial φ<input id="v17Phi" value="x^2+y^2"/></label></div><div id="v17PathCustom"><label>P<input id="v17PathP" value="2*x"/></label><label>Q<input id="v17PathQ" value="2*y"/></label><label>Potencial candidato (opcional)<input id="v17Candidate" value=""/></label></div><button id="v17ImportPath" type="button">Importar do módulo conservativo</button><h2 style="margin-top:15px">2 · Editar caminhos</h2><div class="v17-btns"><button data-v17-path="0" type="button">Caminho 1</button><button data-v17-path="1" type="button">Caminho 2</button></div><div class="v17-btns"><button data-v17-tool="move" type="button">Arrastar</button><button data-v17-tool="add" type="button">Inserir nó</button><button data-v17-tool="remove" type="button">Remover nó</button></div><p>Arraste A ou B para alterar ambos os trajetos. Em Inserir nó, clique no gráfico: o nó é inserido no segmento mais próximo do caminho escolhido.</p><div class="v17-btns"><button id="v17PathReset" type="button">Restaurar caminhos</button><button id="v17PathStraight" type="button">Retificar selecionado</button><button id="v17PathUndo" type="button">Desfazer</button><button id="v17PathSwap" type="button">Trocar A e B</button></div><label><input checked="" id="v17PathContours" type="checkbox"/> Mostrar potencial e níveis</label><label><input checked="" id="v17PathLoop" type="checkbox"/> Mostrar laço γ₁ − γ₂</label><div class="v17-note v17-hidden" id="v17PathError"></div></section><section class="v17-panel"><h2>3 · Trabalho e trajetória</h2><canvas class="v17-canvas" id="v17PathCanvas"></canvas><div class="v17-btns"><button class="primary" id="v17PathPlay" type="button">▶ Percorrer</button><button id="v17PathStep" type="button">Avançar</button><button id="v17PathRewind" type="button">Reiniciar</button></div><label>Progresso <b id="v17PathProgressVal"></b><input id="v17PathProgress" max="1" min="0" step=".005" type="range" value="0"/></label><label>Velocidade<input id="v17PathSpeed" max="3" min=".3" step=".1" type="range" value="1"/></label><div class="v17-caption">Trabalho acumulado W(s), parametrização por comprimento relativo de cada caminho.</div><canvas class="v17-canvas" id="v17WorkPlot"></canvas><div class="v17-legend"><span><i style="background:#52dfd1"></i>Caminho 1</span><span><i style="background:#ffb365"></i>Caminho 2</span><span><i style="background:#a99aff"></i>Campo / projeção</span></div></section><section class="v17-panel v17-read" id="v17PathRead"></section></div></div><script>@@INCLUDE:js/04-editores-regioes-caminhos.js@@</script>
+<style>@@INCLUDE:css/04-laboratorio-3d.css@@</style>
+<div aria-label="Laboratório tridimensional" aria-modal="true" class="v19-modal" id="v19Dialog" role="dialog">
+<div class="v19-top"><div><h2>Atlas 19 · Laboratório tridimensional</h2><p>Geometria, orientação, fluxo e circulação no mesmo ambiente</p></div><button id="v19Close" type="button">✕ Voltar ao Atlas</button></div>
+<div class="v19-tabs"><button data-v19-mode="gauss" type="button">Gauss · volume fechado</button><button data-v19-mode="stokes" type="button">Stokes · superfície e bordo</button><button data-v19-mode="surface" type="button">Integrais de superfície</button></div>
+<div class="v19-layout"><div class="v19-pane v19-controls"><div><h3>Geometria e campo</h3><label>Superfície / sólido</label><select id="v19Geom"></select><label>Campo vetorial F</label><select id="v19Field"><option value="radial">Fonte radial (x,y,z)</option><option value="sink">Sumidouro (−x,−y,−z)</option><option value="uniform">Uniforme (1,0,0)</option><option value="spin">Rotação (−y,x,0)</option><option value="spinX">Rotação (0,−z,y)</option><option value="mixed">Espiral (x−y,x+y,z)</option><option value="poly">Não linear (x³,y²,z)</option><option value="custom">Personalizado</option></select><div hidden="" id="v19Custom"><label>P, Q, R · x,y,z</label><input id="v19P" type="text" value="x"/><input id="v19Q" type="text" value="y"/><input id="v19R" type="text" value="z"/></div><div hidden="" id="v19ScalarWrap"><label>Densidade escalar g(x,y,z)</label><input id="v19Scalar" type="text" value="1"/></div><label>Tamanho <span id="v19SizeVal"></span></label><input id="v19Size" max="1.3" min="0.6" step=".05" type="range" value="1"/><label>Deformação <span id="v19ShapeVal"></span></label><input id="v19Shape" max="1.5" min=".4" step=".05" type="range" value="1"/><label>Refinamento numérico <span id="v19ResVal"></span></label><input id="v19Res" max="32" min="8" step="4" type="range" value="20"/><button id="v19Ori" style="width:100%;margin-top:8px" type="button">Inverter orientação</button></div><div><h3>Visibilidade e movimento</h3><div aria-label="Configurações de visibilidade" class="v36-view-preset" role="group"><button id="v36Solid" type="button">Geometria</button><button id="v36Trans" type="button">Transparente</button><button id="v36Flux" type="button">Fluxo</button></div><label>Opacidade <b id="v36AlphaValue"></b></label><input id="v19Alpha" max="1" min=".08" step=".04" type="range" value=".50"/><label class="check"><input checked="" id="v19Heat" type="checkbox"/>Colorir F·n / rot F·n</label><label class="check"><input checked="" id="v19Mesh" type="checkbox"/>Malha</label><label class="check"><input checked="" id="v19Normals" type="checkbox"/>Normais</label><label class="check"><input checked="" id="v19Vectors" type="checkbox"/>Vetores do campo</label><label class="check"><input checked="" id="v19Particles" type="checkbox"/>Partículas / trajetórias</label><label class="check"><input checked="" id="v19Boundary" type="checkbox"/>Borda orientada</label><label>Velocidade</label><input id="v19Speed" max="2" min=".2" step=".1" type="range" value="1"/><div class="v19-pair"><button id="v19Play" type="button">Pausar</button><button id="v19Reset" type="button">Vista inicial</button></div><h3>Corte interativo</h3><label>Plano de corte</label><select id="v19Cut"><option value="none">Sem corte</option><option value="x">x = c</option><option value="y">y = c</option><option value="z">z = c</option></select><label>Posição c <span id="v19CutVal"></span></label><input id="v19CutPos" max="3" min="-3" step=".05" type="range" value="0"/><div class="v19-pair"><button id="v36CutFlip" type="button">Manter lado ≤</button><button id="v36CutCenter" type="button">Corte central</button></div><label class="check"><input checked="" id="v36CutPlane" type="checkbox"/>Mostrar plano de corte</label><label class="check"><input checked="" id="v36SectionFill" type="checkbox"/>Preencher seção fechada (vista 2D)</label><p class="v19-note">Corte apenas visual: as integrais continuam referentes à geometria inteira. A seção não é uma nova face de fluxo.</p></div></div>
+<div class="v19-pane v19-scene"><canvas class="v19-canvas" id="v19Canvas"></canvas><div hidden="" id="v36SectionBox"><h3>Seção transversal · vista perpendicular ao plano</h3><canvas aria-label="Contornos da seção transversal" id="v36SectionCanvas"></canvas><p class="v19-note" id="v36SectionNote"></p></div><div class="v19-legend"><span><b style="color:#55d9c0">●</b> contribuição positiva</span><span><b style="color:#fa8c7c">●</b> negativa</span><span><b style="color:#f9c774">→</b> normal / borda</span><span><b style="color:#b5a4ff">→</b> campo ativo</span><span><b style="color:#e9f4ff">—</b> corte visual</span></div><div class="v19-note" style="padding:0 12px">Arraste para girar, use a roda para ampliar, clique em uma amostra da superfície para inspecionar. Partículas seguem trajetórias numéricas do campo ativo (não medem quantidade de fluxo).</div></div>
+<div class="v19-pane v19-read"><h3>Leitura matemática</h3><div id="v19Results"></div><h3>Sonda na superfície</h3><div id="v19Probe"></div><h3>Interpretação</h3><div class="v19-note" id="v19Explanation"></div><div class="v19-error" id="v19Error"></div></div></div></div>
+<script>@@INCLUDE:js/05-laboratorio-3d.js@@</script>
+<script>@@INCLUDE:js/06-exemplos-e-busca.js@@</script>
+<style>@@INCLUDE:css/05-cortes.css@@</style>
+<script>@@INCLUDE:js/07-campos-adicionais.js@@</script><script>@@INCLUDE:js/08-atividades.js@@</script><script>@@INCLUDE:js/09-interface-projeto.js@@</script><script>@@INCLUDE:js/10-extensoes-equipe.js@@</script>
+<script>@@INCLUDE:js/atividades/01-campos-2d.js@@</script>
+<script>@@INCLUDE:js/atividades/02-campos-3d.js@@</script>
+<script>@@INCLUDE:js/atividades/03-integrais-linha.js@@</script>
+<script>@@INCLUDE:js/atividades/04-conservativos.js@@</script>
+<script>@@INCLUDE:js/atividades/05-operadores.js@@</script>
+<script>@@INCLUDE:js/atividades/06-superficies.js@@</script>
+<script>@@INCLUDE:js/atividades/07-green.js@@</script>
+<script>@@INCLUDE:js/atividades/08-stokes.js@@</script>
+<script>@@INCLUDE:js/atividades/09-gauss.js@@</script>
+</body></html>
