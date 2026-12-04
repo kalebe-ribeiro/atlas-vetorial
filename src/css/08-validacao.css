@@ -1,0 +1,18 @@
+/* Tabela de validação de 13-validacao.js. */
+.av-valid{border:1px solid #2c475b;border-radius:12px;background:#0f1a2a;padding:12px 14px;overflow-x:auto}
+.av-valid-title{margin:0 0 4px;font-size:15px;color:#c4e5ed}
+.av-valid-summary{margin:0 0 10px;color:#a6c9d8;font-size:12px}
+.av-valid-table{width:100%;border-collapse:collapse;font-size:12.5px;color:#e3f0f9}
+.av-valid-table th{text-align:left;color:#8fb3c4;font-weight:650;padding:6px 8px;border-bottom:1px solid #2c475b;white-space:nowrap}
+.av-valid-table td{padding:6px 8px;border-bottom:1px solid #1d3244;vertical-align:top}
+.av-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.av-params{color:#a6c9d8}
+.av-tag{margin-left:6px;padding:1px 6px;border-radius:6px;background:#2a2550;color:#c9bfff;font-size:10.5px}
+.av-status{font-weight:700;white-space:nowrap}
+.av-passa .av-status{color:#58d8cb}
+.av-falha .av-status{color:#ff7b7b}
+.av-erro .av-status{color:#ffb365}
+.av-current td{background:#13283a}
+.av-note-row td{border-bottom:1px solid #1d3244;padding-top:0;color:#8fb3c4;font-size:11.5px}
+.av-apply{background:#172b40;color:#e3f0f9;border:1px solid #39576d;border-radius:7px;padding:3px 9px;font-size:12px}
+.av-apply:hover{background:#185052;border-color:#58d8cb}
