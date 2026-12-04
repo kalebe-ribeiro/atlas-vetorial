@@ -6,7 +6,7 @@ O primeiro commit é a edição-base exatamente como recebemos. Tudo o que vier 
 
 ## Situação atual
 
-Nada foi implementado ainda. O repositório tem a edição-base, este README e o ambiente conferido: o `build.py` regenera o HTML idêntico ao original e os 7 testes do núcleo passam.
+As nove atividades e os dois exemplos próprios (planar e espacial) estão implementados, cada um em `src/js/atividades/`. São 100 casos de validação, todos passando; a tabela completa está em `TABELA_DE_TESTES.md` (e em `tabela-de-testes.csv`). Os 14 módulos originais continuam abrindo sem erro.
 
 ## O que é o laboratório
 
@@ -64,10 +64,22 @@ Para desenvolver, edite os arquivos em `src/` e gere o HTML de novo:
 python build.py
 ```
 
-Para rodar os testes do núcleo (precisa de Node.js):
+Para rodar todos os testes (precisa de Node.js 18 ou superior):
 
 ```
-node tests/core.test.cjs
+for f in tests/*.test.cjs; do node "$f"; done
+```
+
+No PowerShell:
+
+```
+Get-ChildItem tests\*.test.cjs | ForEach-Object { node $_.FullName }
+```
+
+Para regenerar a tabela de testes a partir dos casos de validação:
+
+```
+node tests/gerar-tabela.cjs
 ```
 
 ## Entrega
