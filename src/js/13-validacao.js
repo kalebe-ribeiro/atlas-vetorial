@@ -179,7 +179,7 @@ window.atlasValid = (() => {
     const head = '| Atividade | Caso | Parâmetros | Inédito | Analítico | Numérico | Erro | Tolerância | Resultado | Observação |\n|---|---|---|---|---|---|---|---|---|---|';
     const body = rows.map(r => '| ' + [
       r.activity, r.label, fmtParams(r.params), r.inedito ? 'sim' : '', analyticText(r),
-      numericText(r), errText(r), r.tolText, r.status, r.message || r.note
+      numericText(r), errText(r), r.tolText, r.status, r.message || r.note || ''
     ].map(esc).join(' | ') + ' |');
     return [head, ...body].join('\n');
   }
@@ -190,7 +190,7 @@ window.atlasValid = (() => {
     const head = ['atividade', 'caso', 'parametros', 'inedito', 'analitico', 'numerico', 'erro', 'tolerancia', 'resultado', 'observacao'];
     const body = rows.map(r => [
       r.activity, r.label, fmtParams(r.params), r.inedito ? 'sim' : 'não', analyticText(r),
-      numericText(r), errText(r), r.tolText, r.status, r.message || r.note
+      numericText(r), errText(r), r.tolText, r.status, r.message || r.note || ''
     ].map(q).join(';'));
     return [head.join(';'), ...body].join('\n');
   }
