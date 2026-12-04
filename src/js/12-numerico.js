@@ -1,9 +1,8 @@
 /* 12-numerico.js — derivadas, integrais e singularidades.
  *
- * As assinaturas foram combinadas na etapa 1. Cada bloco indica o
- * responsável. Quem mudar uma assinatura avisa os outros.
- * Ainda pendentes: integrate3 (pessoa C) e o bloco de superfícies (pessoa D);
- * essas funções lançam "não implementado" até entrarem.
+ * As assinaturas foram combinadas na etapa 1. Cada bloco indica a frente
+ * de trabalho (A–D) a que pertence; mudar uma assinatura exige revisar
+ * quem a usa.
  *
  * Por que existe: o legado espalha integradores pelos módulos e trata
  * qualquer valor não finito com uma exceção genérica (validVal). Aqui os
@@ -51,14 +50,13 @@
  */
 window.atlasNum = (() => {
   'use strict';
-  const pendente = nome => () => { throw Error(`${nome}: não implementado (etapa 3)`); };
 
   const LIMIT = 1e8;
   const dist = (p, q) => Math.hypot(...p.map((v, i) => v - q[i]));
   const fmt = v => Number(v.toPrecision(4)).toString();
   const fmtPt = p => `(${p.map(fmt).join(', ')})`;
 
-  /* ---------- Básico · pessoa B ---------- */
+  /* ---------- Básico · frente B ---------- */
 
   /**
    * Monta um Resultado 'ok'.
@@ -85,7 +83,7 @@ window.atlasNum = (() => {
     return { value: null, status: 'indefinido', message, ...(where ? { where } : {}) };
   }
 
-  /* ---------- Derivadas · pessoa B ----------
+  /* ---------- Derivadas · frente B ----------
    * Diferença central, h relativo: h = 1e-5 × max(1, |p_j|).
    * Erro de truncamento O(h²); documentar no relatório como tolerância.
    * Campos escalares (que devolvem número) também são aceitos: nesse caso
@@ -133,7 +131,7 @@ window.atlasNum = (() => {
     return [dy[2] - dz[1], dz[0] - dx[2], dx[1] - dy[0]];
   }
 
-  /* ---------- Quadratura · pessoa B ----------
+  /* ---------- Quadratura · frente B ----------
    * Gauss–Legendre composta, 5 pontos por painel (exata para polinômios de
    * grau ≤ 9 em cada painel). Devolvem Resultado, nunca lançam por valor
    * não finito.
@@ -144,7 +142,7 @@ window.atlasNum = (() => {
 
   /**
    * Nós e pesos da regra composta em [a, b] com pelo menos n nós.
-   * Uso interno (e de integrate3, pessoa C).
+   * Uso interno (integrate1, integrate2, integrate3 e superfícies).
    * @returns {{ x: number[], w: number[] }}
    */
   function glNodes(a, b, n) {
@@ -186,14 +184,17 @@ window.atlasNum = (() => {
    * @returns {Resultado}
    */
   function integrate2(f, bounds, opts = {}) {
-    const [u0, u1, v0, v1] = bounds;
-    const n = opts.n || 80, limit = opts.limit || LIMIT;
+    return sum2(f, bounds, opts.n || 80, opts.limit || LIMIT);
+  }
+
+  /** Soma dupla; whereOf(u, v) diz que ponto mostrar no aviso (padrão [u, v]). */
+  function sum2(f, [u0, u1, v0, v1], n, limit, whereOf) {
     const U = glNodes(u0, u1, n), V = glNodes(v0, v1, n);
     let s = 0;
     for (let i = 0; i < U.x.length; i++) {
       for (let j = 0; j < V.x.length; j++) {
         const val = f(U.x[i], V.x[j]);
-        const bad = checkFinite(val, [U.x[i], V.x[j]], limit);
+        const bad = checkFinite(val, whereOf ? whereOf(U.x[i], V.x[j]) : [U.x[i], V.x[j]], limit);
         if (bad) return bad;
         s += U.w[i] * V.w[j] * val;
       }
@@ -203,15 +204,33 @@ window.atlasNum = (() => {
 
   /**
    * ∭ f(r, s, t) dr ds dt na caixa [r0,r1]×[s0,s1]×[t0,t1].
-   * Para esfera e casca, quem chama passa o integrando já com o jacobiano.
-   * Padrão n = 24. Responsável: pessoa C (pode usar glNodes acima).
+   * Para esfera e casca, quem chama passa o integrando já com o jacobiano,
+   * ex.: bola de raio R em esféricas = integrate3((r, θ, φ) => g(...) * r*r*sin(φ), [0, R, 0, 2π, 0, π]).
+   * Padrão n = 25 por dimensão (o contrato dizia 24; arredonda para múltiplo de 5).
    * @param {(r: number, s: number, t: number) => number} f
    * @param {number[]} bounds  [r0, r1, s0, s1, t0, t1]
+   * @param {object} [opts]    { n, limit }
    * @returns {Resultado}
    */
-  const integrate3 = pendente('integrate3');
+  function integrate3(f, bounds, opts = {}) {
+    const [r0, r1, s0, s1, t0, t1] = bounds;
+    const n = opts.n || 24, limit = opts.limit || LIMIT;
+    const R = glNodes(r0, r1, n), S = glNodes(s0, s1, n), T = glNodes(t0, t1, n);
+    let sum = 0;
+    for (let i = 0; i < R.x.length; i++) {
+      for (let j = 0; j < S.x.length; j++) {
+        for (let k = 0; k < T.x.length; k++) {
+          const val = f(R.x[i], S.x[j], T.x[k]);
+          const bad = checkFinite(val, [R.x[i], S.x[j], T.x[k]], limit);
+          if (bad) return bad;
+          sum += R.w[i] * S.w[j] * T.w[k] * val;
+        }
+      }
+    }
+    return ok(sum);
+  }
 
-  /* ---------- Curvas · pessoa B ---------- */
+  /* ---------- Curvas · frente B ---------- */
 
   /** γ′(t), usando curve.d se existir. @returns {number[]} */
   function velocity(curve, t) {
@@ -375,7 +394,7 @@ window.atlasNum = (() => {
     }, opts);
   }
 
-  /* ---------- Singularidades · pessoa B ---------- */
+  /* ---------- Singularidades · frente B ---------- */
 
   /**
    * Menor distância da curva a cada ponto singular. Amostra n + 1 pontos e
@@ -450,7 +469,7 @@ window.atlasNum = (() => {
     return Math.round(total / (2 * Math.PI)) || 0;  // || 0 evita −0
   }
 
-  /* ---------- Regiões planas · pessoa A ---------- */
+  /* ---------- Regiões planas · frente A ---------- */
 
   /**
    * Área com sinal de um polígono (fórmula do laço). Positiva quando os
@@ -468,28 +487,101 @@ window.atlasNum = (() => {
     return s / 2;
   }
 
-  /* ---------- Superfícies · pessoa D ---------- */
+  /* ---------- Superfícies · frente D ----------
+   * Superfície { at(u, v), u: [u0, u1], v: [v0, v1], du?(u, v), dv?(u, v) }.
+   * du e dv são as derivadas parciais, opcionais como curve.d; sem elas,
+   * diferença central com o mesmo h relativo das derivadas acima.
+   * Opções dos integradores: n (padrão 80 por dimensão), limit e singular
+   * (pontos do espaço; a superfície é amostrada numa grade de 200 × 200 e,
+   * se chegar a menos de eps de um deles, o resultado é 'singular').
+   */
+
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+  function partialU(S, u, v) {
+    if (S.du) return S.du(u, v);
+    const h = stepAt(u), p = S.at(u + h, v), m = S.at(u - h, v);
+    return p.map((x, i) => (x - m[i]) / (2 * h));
+  }
+  function partialV(S, u, v) {
+    if (S.dv) return S.dv(u, v);
+    const h = stepAt(v), p = S.at(u, v + h), m = S.at(u, v - h);
+    return p.map((x, i) => (x - m[i]) / (2 * h));
+  }
 
   /**
    * Vetores tangentes e normal em (u, v).
    * @returns {{ Xu: number[], Xv: number[], N: number[], n: number[], dA: number }}
    *          N = Xu × Xv (não unitário), n = N/‖N‖, dA = ‖N‖
-   *          Se ‖N‖ ≈ 0 (ponto degenerado), n = [0,0,0] e dA = 0.
+   *          Se ‖N‖ ≤ 1e-12 · ‖Xu‖‖Xv‖ (ponto degenerado, como o polo da
+   *          esfera), n = [0,0,0] e dA = 0.
    */
-  const frame = pendente('frame');
+  function frame(S, u, v) {
+    const Xu = partialU(S, u, v), Xv = partialV(S, u, v);
+    const N = cross(Xu, Xv), dA = norm(N);
+    if (!(dA > 1e-12 * norm(Xu) * norm(Xv))) return { Xu, Xv, N, n: [0, 0, 0], dA: 0 };
+    return { Xu, Xv, N, n: N.map(x => x / dA), dA };
+  }
+
+  /** Confere se a superfície passa perto de algum ponto singular. */
+  function checkSurface(S, singular, eps, m = 200) {
+    const [u0, u1] = S.u, [v0, v1] = S.v;
+    let best = { minDist: Infinity, point: null, uv: null };
+    let lo = null, hi = null;
+    for (let i = 0; i <= m; i++) {
+      for (let j = 0; j <= m; j++) {
+        const u = u0 + (u1 - u0) * i / m, v = v0 + (v1 - v0) * j / m, X = S.at(u, v);
+        lo = lo ? lo.map((x, k) => Math.min(x, X[k])) : X.slice();
+        hi = hi ? hi.map((x, k) => Math.max(x, X[k])) : X.slice();
+        for (const s of singular) {
+          const d = dist(X, s);
+          if (d < best.minDist) best = { minDist: d, point: s, uv: [u, v] };
+        }
+      }
+    }
+    const scale = Math.max(1, ...hi.map((x, k) => x - lo[k]));
+    return { ...best, ok: best.minDist >= (eps ?? 1e-6 * scale) };
+  }
+
+  /** Integral de superfície genérica: ∬ g(u, v) du dv com singularidade e aviso em X(u, v). */
+  function surfaceIntegral(S, g, opts) {
+    if (opts.singular && opts.singular.length) {
+      const chk = checkSurface(S, opts.singular, opts.eps);
+      if (!chk.ok) {
+        return {
+          value: null, status: 'singular', where: chk.point,
+          message: `A superfície passa a ${fmt(chk.minDist)} do ponto singular ${fmtPt(chk.point)}. A integral não existe ou não é confiável.`
+        };
+      }
+    }
+    return sum2(g, [...S.u, ...S.v], opts.n || 80, opts.limit || LIMIT, (u, v) => S.at(u, v));
+  }
 
   /** Área ∬‖Xu × Xv‖ du dv. @returns {Resultado} */
-  const surfaceArea = pendente('surfaceArea');
+  function surfaceArea(S, opts = {}) {
+    return surfaceIntegral(S, (u, v) => frame(S, u, v).dA, opts);
+  }
 
   /** ∬ f(X) ‖Xu × Xv‖ du dv. @returns {Resultado} */
-  const surfaceScalar = pendente('surfaceScalar');
+  function surfaceScalar(f, S, opts = {}) {
+    return surfaceIntegral(S, (u, v) => {
+      const { dA } = frame(S, u, v);
+      return dA === 0 ? 0 : f(S.at(u, v)) * dA;
+    }, opts);
+  }
 
   /**
    * Fluxo ∬ F(X) · (Xu × Xv) du dv.
    * opts.orientation = +1 (padrão, normal Xu × Xv) ou −1.
    * @returns {Resultado}
    */
-  const surfaceFlux = pendente('surfaceFlux');
+  function surfaceFlux(F, S, opts = {}) {
+    const o = opts.orientation === -1 ? -1 : 1;
+    return surfaceIntegral(S, (u, v) => {
+      const { N, dA } = frame(S, u, v);
+      return dA === 0 ? 0 : o * dot(F(S.at(u, v)), N);
+    }, opts);
+  }
 
   return Object.freeze({
     ok, checkFinite,
