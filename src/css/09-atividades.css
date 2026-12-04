@@ -19,3 +19,10 @@
 .atv-theory{border:1px solid #2c475b;border-radius:10px;padding:8px 12px;background:#0f1a2a}
 .atv-theory summary{cursor:pointer;color:#c4e5ed;font-weight:650}
 .atv-theory p{margin:8px 0 0;color:#c8dbe6;font-size:13px;line-height:1.5}
+.atv-field{display:grid;gap:4px;font-size:12.5px;color:#c4e5ed;font-weight:650}
+.atv-select,.atv-input{width:100%;box-sizing:border-box;background:#0c1726;color:#e3f0f9;border:1px solid #39576d;border-radius:7px;padding:6px 8px;font:inherit;font-weight:400;font-size:13px}
+.atv-input{font-family:ui-monospace,Consolas,monospace}
+.atv-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.atv-btn{background:#172b40;color:#e3f0f9;border:1px solid #39576d;border-radius:9px;padding:7px 11px;font-weight:650;cursor:pointer}
+.atv-btn[aria-pressed=true]{background:#185052;border-color:#58d8cb;color:#dcfffb}
+.atv-class.atv-err{color:#ff9b7b}
