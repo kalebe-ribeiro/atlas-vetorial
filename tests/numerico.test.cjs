@@ -12,10 +12,15 @@ const N = context.window.atlasNum;
 const close = (a, b, tol = 1e-10) => assert.ok(Number.isFinite(a) && Math.abs(a - b) <= tol, `${a} != ${b} (tol ${tol})`);
 const okVal = (r, b, tol) => { assert.equal(r.status, 'ok', r.message); close(r.value, b, tol); };
 const PI = Math.PI;
+// Superfícies sem du/dv usam diferença central (h = 1e-5) para Xu e Xv: erro relativo ≈ 1e-10 a 1e-9.
+const TOL_SURF = 1e-7;
 
 const circle = (R = 1, c = [0, 0]) => ({ a: 0, b: 2 * PI, at: t => [c[0] + R * Math.cos(t), c[1] + R * Math.sin(t)], d: t => [-R * Math.sin(t), R * Math.cos(t)] });
 // Mesma circunferência com velocidade não constante (φ(s) = 2π s², s ∈ [0, 1]), sem derivada dada.
 const circleSlow = (R = 1) => ({ a: 0, b: 1, at: s => [R * Math.cos(2 * PI * s * s), R * Math.sin(2 * PI * s * s)] });
+// Esfera em (φ, θ): Xφ × Xθ aponta para fora. Disco em polares no plano z = 0, normal +z.
+const sphere = R => ({ at: (ph, th) => [R * Math.sin(ph) * Math.cos(th), R * Math.sin(ph) * Math.sin(th), R * Math.cos(ph)], u: [0, PI], v: [0, 2 * PI] });
+const diskSurface = R => ({ at: (r, th) => [r * Math.cos(th), r * Math.sin(th), 0], u: [0, R], v: [0, 2 * PI] });
 const vortex = ([x, y]) => [-y / (x * x + y * y), x / (x * x + y * y)];
 
 const tests = [
@@ -142,9 +147,61 @@ const tests = [
     const n = 2000, disc = Array.from({ length: n }, (_, k) => [2 * Math.cos(2 * PI * k / n), 2 * Math.sin(2 * PI * k / n)]);
     close(N.polygonArea(disc), 4 * PI, 1e-4);
   }],
-  ['partes de C e D continuam pendentes', () => {
-    assert.throws(() => N.integrate3(), /não implementado/);
-    assert.throws(() => N.frame(), /não implementado/);
+  ['integrate3: caixa e bola em esféricas', () => {
+    okVal(N.integrate3((x, y, z) => x * y * z, [0, 1, 0, 1, 0, 1]), 1 / 8, 1e-14);
+    okVal(N.integrate3((x, y, z) => x * x, [0, 2, 0, 1, 0, 3]), 8, 1e-12);
+    const R = 1.7;
+    okVal(N.integrate3((r, th, ph) => r * r * Math.sin(ph), [0, R, 0, 2 * PI, 0, PI]), 4 / 3 * PI * R ** 3, 1e-10);
+    const bad = N.integrate3((r, s, t) => (t > 0.5 ? NaN : 1), [0, 1, 0, 1, 0, 1]);
+    assert.equal(bad.status, 'indefinido');
+  }],
+  ['frame: esfera, normal exterior e polo degenerado', () => {
+    const R = 2, S = sphere(R);
+    const fr = N.frame(S, PI / 3, 0.4);
+    close(fr.dA, R * R * Math.sin(PI / 3), 1e-8);
+    const X = S.at(PI / 3, 0.4);
+    fr.n.forEach((v, i) => close(v, X[i] / R, 1e-8));          // aponta para fora
+    const pole = N.frame(S, 0, 1);
+    assert.equal(pole.dA, 0); assert.deepEqual([...pole.n], [0, 0, 0]);
+  }],
+  ['área de superfície: esfera, disco e paraboloide', () => {
+    okVal(N.surfaceArea(sphere(1.5)), 4 * PI * 2.25, TOL_SURF);
+    okVal(N.surfaceArea(diskSurface(2)), 4 * PI, TOL_SURF);
+    const parab = { at: (r, t) => [r * Math.cos(t), r * Math.sin(t), r * r], u: [0, 1], v: [0, 2 * PI] };
+    okVal(N.surfaceArea(parab), PI / 6 * (5 * Math.sqrt(5) - 1), TOL_SURF);
+  }],
+  ['integral escalar de superfície: z² na esfera unitária = 4π/3', () => {
+    okVal(N.surfaceScalar(([x, y, z]) => z * z, sphere(1)), 4 * PI / 3, TOL_SURF);
+  }],
+  ['fluxo: r pela esfera, orientação e disco', () => {
+    const R = 1.3;
+    okVal(N.surfaceFlux(p => p, sphere(R)), 4 * PI * R ** 3, TOL_SURF);
+    okVal(N.surfaceFlux(p => p, sphere(R), { orientation: -1 }), -4 * PI * R ** 3, TOL_SURF);
+    okVal(N.surfaceFlux(() => [0, 0, 1], diskSurface(1)), PI, TOL_SURF);
+  }],
+  ['Gauss com os dois membros independentes: r na bola', () => {
+    const R = 0.9, F = p => p;
+    const fluxo = N.surfaceFlux(F, sphere(R));
+    const volume = N.integrate3((r, th, ph) => {
+      const p = [r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph)];
+      return N.div(F, p) * r * r * Math.sin(ph);
+    }, [0, R, 0, 2 * PI, 0, PI]);
+    okVal(fluxo, 4 * PI * R ** 3, TOL_SURF);
+    okVal(volume, 4 * PI * R ** 3, 1e-7);
+  }],
+  ['Stokes: hemisfério e disco com a mesma borda', () => {
+    const curl = p => N.curl3(([x, y, z]) => [-y, x, 0], p);        // (0, 0, 2)
+    const hemi = { at: (ph, th) => [Math.sin(ph) * Math.cos(th), Math.sin(ph) * Math.sin(th), Math.cos(ph)], u: [0, PI / 2], v: [0, 2 * PI] };
+    okVal(N.surfaceFlux(curl, hemi), 2 * PI, 1e-8);
+    okVal(N.surfaceFlux(curl, diskSurface(1)), 2 * PI, 1e-8);
+    okVal(N.lineWork(([x, y]) => [-y, x], circle()), 2 * PI, 1e-10);
+  }],
+  ['superfície pela singularidade é sinalizada', () => {
+    const coulomb = p => { const r = Math.hypot(...p); return p.map(x => x / r ** 3); };
+    okVal(N.surfaceFlux(coulomb, sphere(2), { singular: [[0, 0, 0]] }), 4 * PI, TOL_SURF);
+    const through = { ...sphere(1), at: (ph, th) => [1 + Math.sin(ph) * Math.cos(th), Math.sin(ph) * Math.sin(th), Math.cos(ph)] };
+    const r = N.surfaceFlux(coulomb, through, { singular: [[0, 0, 0]] });
+    assert.equal(r.status, 'singular'); assert.equal(r.value, null);
   }]
 ];
 

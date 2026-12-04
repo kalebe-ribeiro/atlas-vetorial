@@ -1,7 +1,7 @@
 /* 11-parametros.js — expressões com parâmetros, sliders e relógio de animação.
  *
- * Responsável: pessoa B. As assinaturas foram combinadas na etapa 1; quem
- * mudar uma assinatura avisa os outros antes.
+ * Frente B. As assinaturas foram combinadas na etapa 1; mudar uma
+ * assinatura exige revisar quem a usa.
  *
  * Por que um compilador novo: o compileExpr do legado só aceita
  * x, y, z, t, u, v, s, pi, e. As atividades precisam de a, b, c, λ, α, β, γ,

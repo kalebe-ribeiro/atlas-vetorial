@@ -1,6 +1,6 @@
 /* 13-validacao.js — casos de validação: analítico × numérico com tolerância.
  *
- * Responsável: pessoa A.
+ * Frente A.
  *
  * Cada atividade declara seus casos de referência com define(). Um caso tem
  * o valor analítico (calculado à mão, como fórmula dos parâmetros) e uma
