@@ -463,7 +463,7 @@ window.atlasParam = (() => {
       playBtn.textContent = running ? '❚❚ Pausar' : '▶ Tocar';
       playBtn.setAttribute('aria-pressed', String(running));
       bar.value = String(t);
-      out.textContent = `t = ${t.toFixed(2)}`;
+      out.textContent = `t = ${t.toFixed(2).replace(".", ",")}`;
     };
     const tick = () => { paint(); if (onTick) onTick(t); };
 

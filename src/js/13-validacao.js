@@ -211,7 +211,8 @@ window.atlasValid = (() => {
    *        parâmetros atuais da tela; gera a linha "parâmetros atuais",
    *        calculada com cada caso cujo id esteja em opts.currentCase
    * @param {string} [opts.currentCase]  id do caso que dá analytic e run para a linha atual
-   * @returns {{ refresh(): Linha[], destroy(): void }}
+   * @returns {{ refresh(all?: boolean): Linha[], destroy(): void }}
+   *          refresh() recalcula só a linha dos parâmetros atuais; refresh(true), tudo
    */
   function table(root, activity, opts = {}) {
     const doc = root.ownerDocument;
@@ -275,9 +276,13 @@ window.atlasValid = (() => {
       }
     };
 
-    function refresh() {
+    /* Os casos fixos não dependem da tela: são calculados uma vez (ou de novo
+     * com refresh(true)). refresh() sem argumento recalcula só a linha atual,
+     * para não travar os sliders quando o numérico é caro. */
+    let rows = null;
+    function refresh(all = false) {
       clearRows();
-      const rows = entry.cases.map(c => evaluate(String(activity), c));
+      if (all || !rows) rows = entry.cases.map(c => evaluate(String(activity), c));
       rows.forEach((r, i) => addRow(r, entry.cases[i], false));
       let current = null;
       if (opts.current && opts.currentCase) {

@@ -1,0 +1,21 @@
+/* Layout comum dos painéis das atividades (src/js/atividades). */
+.atv{display:grid;gap:12px;padding:4px 0 8px;color:#e3f0f9}
+.atv-head{display:grid;gap:4px}
+.atv-expr{margin:0;font:600 16px/1.4 ui-monospace,Consolas,monospace;color:#dcfffb}
+.atv-class{margin:0;color:#a6c9d8;font-size:13px}
+.atv-grid{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr) minmax(220px,300px);gap:14px;align-items:start}
+@media (max-width:1100px){.atv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.atv-stage{grid-column:1/-1;grid-row:1}}
+@media (max-width:640px){.atv-grid{grid-template-columns:minmax(0,1fr)}}
+.atv-controls{display:grid;gap:10px}
+.atv-stage{min-width:0}
+.atv-canvas,.atv-plot{display:block;width:100%;border:1px solid #2c475b;border-radius:10px;background:#0a1523}
+.atv-legend,.atv-plot-title{margin:6px 0 0;color:#8fb3c4;font-size:11.5px}
+.atv-side{display:grid;gap:6px;min-width:0}
+.atv-read{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:13px}
+.atv-read dt{color:#8fb3c4}
+.atv-read dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.atv-read dd.atv-ok{color:#58d8cb;font-weight:700}
+.atv-read dd.atv-bad{color:#ff7b7b;font-weight:700}
+.atv-theory{border:1px solid #2c475b;border-radius:10px;padding:8px 12px;background:#0f1a2a}
+.atv-theory summary{cursor:pointer;color:#c4e5ed;font-weight:650}
+.atv-theory p{margin:8px 0 0;color:#c8dbe6;font-size:13px;line-height:1.5}
