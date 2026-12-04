@@ -96,6 +96,9 @@ const tests = [
     assert.equal(a.status, 'erro'); assert.match(a.message, /campo inválido/);
     assert.equal(b.status, 'erro'); assert.match(b.message, /analítico não é finito/);
   }],
+  ['parâmetros não numéricos (ex.: tipo do campo) aparecem como texto', () => {
+    assert.equal(V.formatParams({ kind: 'F', a: 0.5, ok: true }), 'kind = F, a = 0.5, ok = true');
+  }],
   ['define recusa caso mal formado', () => {
     assert.throws(() => V.define('x', { cases: [{ id: 'a', run: () => 1 }] }), /analytic ou expect/);
     assert.throws(() => V.define('x', { cases: [{ id: 'a', analytic: 1 }] }), /falta run/);

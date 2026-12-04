@@ -51,6 +51,7 @@ window.atlasValid = (() => {
   const registry = new Map();   // atividade → { title, cases }
 
   const fmt = v => (v === null || v === undefined || Number.isNaN(v)) ? '—'
+    : typeof v !== 'number' ? String(v)
     : Math.abs(v) !== 0 && (Math.abs(v) < 1e-4 || Math.abs(v) >= 1e6) ? v.toExponential(4)
       : String(Number(v.toPrecision(8)));
   const fmtErr = v => (v === null || v === undefined) ? '—' : v === 0 ? '0' : v.toExponential(1);
