@@ -37,7 +37,4 @@ const showTip=()=>{try{if(tip&&!localStorage.getItem(seen))tip.hidden=false}catc
 if(tip){$('firstTipClose').addEventListener('click',()=>{tip.hidden=true;try{localStorage.setItem(seen,'1')}catch(e){}});
   new MutationObserver(()=>{if(!document.body.classList.contains('project-home'))showTip()}).observe(document.body,{attributes:true,attributeFilter:['class']});
   if(!document.body.classList.contains('project-home'))showTip()}
-// "/" abre a busca de módulos (fora de campos de texto).
-document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
-  e.preventDefault();const d=$('projectIndex');d.open=true;setTimeout(()=>$('v23Search')?.focus(),0)});
 })();
