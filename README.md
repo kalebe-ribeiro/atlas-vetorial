@@ -88,7 +88,7 @@ Para regenerar o diário do painel "Roteiro do projeto" (2 casos por atividade, 
 node tests/gerar-diario.cjs
 ```
 
-O arquivo `entrega/atlas-diario-v3.json` entra no painel pelo botão "Importar diário"; `entrega/atlas-validacao.csv` é o mesmo CSV que o botão de exportar gera.
+O `python build.py` embute `entrega/atlas-diario-v3.json` no HTML: quem abre o laboratório pela primeira vez já vê o diário da equipe (um diário salvo no navegador tem prioridade). O mesmo arquivo também entra pelo botão "Importar diário"; `entrega/atlas-validacao.csv` é o mesmo CSV que o botão de exportar gera.
 
 ## Site
 
