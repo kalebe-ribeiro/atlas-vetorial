@@ -1955,8 +1955,10 @@ setTab=function(tab){v12OldSetTab(tab);
 };
 const v12OldAnimate=animate;
 animate=function(now){const delta=v12.lastFrame?clamp((now-v12.lastFrame)/1000,0,.08):0;v12.lastFrame=now;
- if(['divergence','curl'].includes(state.tab)&&el('v12AnimateLocal').checked){v12.phase=(v12.phase+delta*.20*Number(el('v12LocalSpeed').value)/100)%1;}
+ if(['divergence','curl'].includes(state.tab)&&el('v12AnimateLocal').checked){v12.phase=(v12.phase+delta*.20*Number(el('v12LocalSpeed').value)/100)%1;v12.redraw=true;}
  v12OldAnimate(now);
+ // A fase avança a cada quadro; sem redesenhar, o círculo só mudava de tamanho quando algo (como arrastar) chamava render().
+ if(v12.redraw){v12.redraw=false;render();}
 };
 function v12Setup(){
  const sync=()=>{el('v12LocalSpeedLabel').textContent=el('v12LocalSpeed').value+'%';el('v12LocalTimeLabel').textContent=fmt(Number(el('v12LocalTime').value)/1000,2);el('v12LocalPlayPause').textContent=el('v12AnimateLocal').checked?'❚❚ Pausar':'▶ Reproduzir';render();};
