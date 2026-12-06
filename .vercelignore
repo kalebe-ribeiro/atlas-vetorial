@@ -1,0 +1,5 @@
+# Só o laboratório e os arquivos de entrega vão para o site.
+src
+tests
+build.py
+*.cjs
