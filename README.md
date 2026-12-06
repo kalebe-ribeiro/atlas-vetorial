@@ -82,9 +82,17 @@ Para regenerar a tabela de testes a partir dos casos de validação:
 node tests/gerar-tabela.cjs
 ```
 
+Para regenerar o diário do painel "Roteiro do projeto" (2 casos por atividade, um com parâmetro inédito):
+
+```
+node tests/gerar-diario.cjs
+```
+
+O arquivo `entrega/atlas-diario-v3.json` entra no painel pelo botão "Importar diário"; `entrega/atlas-validacao.csv` é o mesmo CSV que o botão de exportar gera.
+
 ## Entrega
 
-HTML funcional, código-fonte, instruções de execução, relatório curto, tabela de testes e a contribuição de cada integrante.
+HTML funcional, código-fonte, instruções de execução, relatório curto, tabela de testes (`TABELA_DE_TESTES.md`, `tabela-de-testes.csv`), diário exportado (`entrega/`) e a contribuição de cada integrante.
 
 ## Créditos
 
