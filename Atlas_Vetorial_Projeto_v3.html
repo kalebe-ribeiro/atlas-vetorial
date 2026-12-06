@@ -174,10 +174,7 @@ input[type=text],input[type=number],select{display:block;width:100%;background:#
 @media(min-width:801px){.p3-sidebar{max-height:calc(100vh - 24px);overflow:auto}.p3-tasknav{padding:7px 8px;margin:2px 0}.project-hero{padding:18px 22px}.project-hero h1{font-size:clamp(25px,2.6vw,34px)}}
 </style></head>
 <body><div class="app">
-<header><div class="brand"><div class="brand-icon">∮</div><div><strong>Atlas Vetorial</strong><small>Cálculo II · Edição de desenvolvimento 3.0</small></div></div><div class="header-right"><span class="pill">2D + 3D · sem bibliotecas externas</span><button class="minor-btn" id="lessonExample" type="button">Abrir exemplo da aula ↗</button></div></header><div id="projectBar"><button aria-pressed="true" id="projectHomeBtn" type="button">Roteiro do projeto</button><button aria-pressed="false" id="projectLabBtn" type="button">Abrir laboratório</button><span class="project-breadcrumb" id="projectBreadcrumb"></span></div>
-
-
-<details id="projectIndex"><summary>Índice dos 14 módulos · pesquisar e navegar</summary><div class="v23-search"><label for="v23Search">Encontrar módulo</label><input aria-label="Filtrar módulos" id="v23Search" placeholder="Ex.: Green, gradiente, integrais…" type="search"/><button class="minor-btn" id="v23ClearSearch" type="button">Limpar</button><small aria-live="polite" id="v23SearchCount">14 módulos</small></div><nav aria-label="Módulos" id="mainNav">
+<header><div class="brand"><div class="brand-icon">∮</div><div><strong>Atlas Vetorial</strong><small>Cálculo II · Edição de desenvolvimento 3.0</small></div></div><div id="projectBar"><button aria-pressed="true" id="projectHomeBtn" type="button">Roteiro do projeto</button><button aria-pressed="false" id="projectLabBtn" type="button">Abrir laboratório</button><span class="project-breadcrumb" id="projectBreadcrumb"></span></div><details id="projectIndex"><summary>Módulos (14)</summary><div class="topbar-drop"><div class="v23-search"><label for="v23Search">Encontrar módulo</label><input aria-label="Filtrar módulos" id="v23Search" placeholder="Ex.: Green, gradiente, integrais…" type="search"/><button class="minor-btn" id="v23ClearSearch" type="button">Limpar</button><small aria-live="polite" id="v23SearchCount">14 módulos</small></div><nav aria-label="Módulos" id="mainNav">
 <span class="v17-navgroup">I · Curvas, campos e trabalho</span>
 <button class="nav-btn active" data-tab="fields" type="button"><span class="num">01</span>Campos vetoriais</button>
 <button class="nav-btn" data-tab="curves" type="button"><span class="num">02</span>Curvas e reparametrizações</button>
@@ -196,12 +193,15 @@ input[type=text],input[type=number],select{display:block;width:100%;background:#
 <button class="nav-btn" data-tab="green" type="button"><span class="num new">12</span>Teorema de Green</button>
 <button class="nav-btn" data-tab="stokes" type="button"><span class="num new">13</span>Teorema de Stokes</button>
 <button class="nav-btn" data-tab="gauss" type="button"><span class="num new">14</span>Teorema de Gauss</button>
-</nav></details><details id="projectGuides"><summary>Roteiros de aula existentes (opcional)</summary><section aria-label="Roteiros guiados para aulas" class="guided-toolbar" id="guidedToolbar">
+</nav></div></details><details id="projectGuides"><summary>Roteiros de aula</summary><div class="topbar-drop"><section aria-label="Roteiros guiados para aulas" class="guided-toolbar" id="guidedToolbar">
 <div class="guided-heading"><span class="guided-spark">✦</span><div><strong>Roteiros de aula</strong><small>Demonstrações matemáticas passo a passo</small></div></div>
 <select aria-label="Selecione um roteiro didático" id="guidedLesson"><option value="">Escolher experiência...</option><option value="divergence">Fontes, sumidouros e divergente</option><option value="curl">Rotacional e circulação</option><option value="conservative">Potenciais e independência de caminhos</option></select>
 <div class="guided-controls"><button class="minor-btn" id="guidedPrev" type="button">← Anterior</button><span class="guided-counter" id="guidedCounter">Selecione um roteiro</span><button class="primary-btn" id="guidedNext" type="button">Próxima →</button><button class="minor-btn" id="guidedPlayback" type="button">❚❚ Pausar</button></div>
 <p class="guided-explanation" id="guidedExplanation">Escolha um roteiro para que o laboratório configure os campos e proponha comparações sucessivas.</p>
-</section></details><section id="projectHome" aria-label="Roteiro do projeto"><div class="project-hero"><div><div class="project-eyebrow">Cálculo II · Engenharia da Computação</div><h1>Nove atividades. Um laboratório.</h1><p>Duas equipes, nove dias, mesma edição-base. Investigue, desenvolva e valide as experiências de cálculo vetorial.</p><button class="project-action" id="projectStart" type="button">Explorar laboratório →</button></div><div class="project-progress"><small>Progresso declarado pela equipe</small><b id="projectCount"></b><progress id="projectProgress" max="9" value="0" aria-label="Atividades marcadas como concluídas"></progress><small>Não é certificação automática nem nota.</small></div></div><div class="p3-work"><aside class="p3-sidebar"><label for="p3Filter">Filtrar atividades</label><select id="p3Filter"><option value="all">Todas</option><option value="todo">A investigar</option><option value="doing">Em desenvolvimento</option><option value="tested">Testadas pela equipe</option></select><div id="p3Tasks"></div></aside><main id="p3Detail" class="p3-detail" aria-label="Atividade selecionada"></main></div><section class="project-log"><h2>Diário e evidências da equipe</h2><label for="p3Team">Identificação da equipe</label><input id="p3Team" type="text" maxlength="100" placeholder="Equipe e integrantes"><label for="projectNotes">Notas gerais, decisões e limitações</label><textarea id="projectNotes" placeholder="Registre decisões de arquitetura, testes e integração..."></textarea><small id="projectStorage"></small><div class="project-actions"><button class="project-action" id="projectExport" type="button">Exportar diário JSON</button><button class="project-action" id="p3CSV" type="button">Exportar testes CSV</button><button class="project-action" id="projectImport" type="button">Importar diário</button><input id="projectFile" type="file" accept=".json,application/json" hidden><span id="projectMessage" role="status"></span></div></section></section><section id="projectContext" hidden><strong id="projectModuleTitle"></strong><small id="projectModuleTasks"></small><div class="project-links" id="projectRelated"></div></section>
+</section></div></details><div class="header-right"><span class="pill">2D + 3D · sem bibliotecas externas</span><button class="minor-btn" id="lessonExample" type="button">Abrir exemplo da aula ↗</button></div></header>
+
+
+<section id="projectHome" aria-label="Roteiro do projeto"><div class="project-hero"><div><div class="project-eyebrow">Cálculo II · Engenharia da Computação</div><h1>Nove atividades. Um laboratório.</h1><p>Duas equipes, nove dias, mesma edição-base. Investigue, desenvolva e valide as experiências de cálculo vetorial.</p><button class="project-action" id="projectStart" type="button">Explorar laboratório →</button></div><div class="project-progress"><small>Progresso declarado pela equipe</small><b id="projectCount"></b><progress id="projectProgress" max="9" value="0" aria-label="Atividades marcadas como concluídas"></progress><small>Não é certificação automática nem nota.</small></div></div><div class="p3-work"><aside class="p3-sidebar"><label for="p3Filter">Filtrar atividades</label><select id="p3Filter"><option value="all">Todas</option><option value="todo">A investigar</option><option value="doing">Em desenvolvimento</option><option value="tested">Testadas pela equipe</option></select><div id="p3Tasks"></div></aside><main id="p3Detail" class="p3-detail" aria-label="Atividade selecionada"></main></div><section class="project-log"><h2>Diário e evidências da equipe</h2><label for="p3Team">Identificação da equipe</label><input id="p3Team" type="text" maxlength="100" placeholder="Equipe e integrantes"><label for="projectNotes">Notas gerais, decisões e limitações</label><textarea id="projectNotes" placeholder="Registre decisões de arquitetura, testes e integração..."></textarea><small id="projectStorage"></small><div class="project-actions"><button class="project-action" id="projectExport" type="button">Exportar diário JSON</button><button class="project-action" id="p3CSV" type="button">Exportar testes CSV</button><button class="project-action" id="projectImport" type="button">Importar diário</button><input id="projectFile" type="file" accept=".json,application/json" hidden><span id="projectMessage" role="status"></span></div></section></section><section id="projectContext" hidden><strong id="projectModuleTitle"></strong><small id="projectModuleTasks"></small><div class="project-links" id="projectRelated"></div></section>
 <div class="workspace">
 <aside class="panel side" id="controls">
 <div class="section-head"><span class="symbol">⚙</span><h2 id="controlsTitle">Configuração do campo</h2></div>
@@ -569,7 +569,7 @@ input[type=text],input[type=number],select{display:block;width:100%;background:#
 <div class="analysis-note">A área finita é comparada à <strong>média de det DΦₜ</strong> na região inicial, não apenas a det DΦₜ no centro. O disco local descreve uma aproximação infinitesimal. Arraste o centro da região ou clique no gráfico para movê-la.</div>
 </div>
 </aside>
-<section class="panel viz"><div class="viz-top"><div class="viz-title"><span class="live-dot"></span><span id="viewTitle">Visualização do campo vetorial</span></div><div class="viz-tools"><button aria-label="Reduzir zoom" class="small-tool" id="zoomOut" type="button">−</button><button aria-label="Aumentar zoom" class="small-tool" id="zoomIn" type="button">+</button><button class="small-tool" id="resetView" type="button">↺ Vista</button><button aria-pressed="false" class="small-tool" id="teacherToggle" title="Ocultar controles para projeção" type="button">⛶ Modo aula</button><button class="small-tool" id="exportCanvasPng" title="Exportar gráfico para usar em slides" type="button">PNG ↓</button></div></div>
+<section class="panel viz"><div class="viz-top"><div class="viz-title"><span class="live-dot"></span><span id="viewTitle">Visualização do campo vetorial</span></div><div class="viz-tools"><button aria-pressed="false" class="small-tool panel-toggle" id="toggle-left" title="Recolher ou mostrar o painel de controles" aria-label="Recolher painel de controles" type="button">◧</button><button aria-pressed="false" class="small-tool panel-toggle" id="toggle-right" title="Recolher ou mostrar o painel de resultados" aria-label="Recolher painel de resultados" type="button">◨</button><button aria-label="Reduzir zoom" class="small-tool" id="zoomOut" type="button">−</button><button aria-label="Aumentar zoom" class="small-tool" id="zoomIn" type="button">+</button><button class="small-tool" id="resetView" type="button">↺ Vista</button><button aria-pressed="false" class="small-tool" id="teacherToggle" title="Ocultar controles para projeção" type="button">⛶ Modo aula</button><button class="small-tool" id="exportCanvasPng" title="Exportar gráfico para usar em slides" type="button">PNG ↓</button></div></div>
 <div class="canvas-wrap" id="canvasWrap"><canvas id="mainCanvas"></canvas><div aria-label="Janela interativa dos parâmetros da superfície" class="v10-parameter hide" id="v10ParamPanel"><strong>Domínio dos parâmetros · (u,v)</strong><canvas aria-label="Clique ou arraste para variar u e v" class="v10-domain" height="126" id="v10ParamCanvas" width="180"></canvas><label><span>u</span><input id="v10ParamU" max="1000" min="0" type="range" value="250"/><b id="v10ParamUVal">0</b></label><label><span>v</span><input id="v10ParamV" max="1000" min="0" type="range" value="370"/><b id="v10ParamVVal">0</b></label><div class="v10-small" id="v10ParamReadout">Arraste o ponto amarelo no domínio.</div></div><div class="canvas-label" id="modeLabel">ℝ² · Campo vetorial</div><div aria-live="off" class="flow-status" id="flowStatus" style="display:none">Fluxo ativo</div><div aria-live="off" class="flow-status" id="materialStatus" style="display:none;top:46px;background:#103a39ed;border-color:#417972">Fluxo material</div></div>
 <div class="progress-figure" id="progressRow"><label for="progressSlider" id="progressTitle">Posição no percurso</label><input id="progressSlider" max="1000" min="0" type="range" value="250"/><b id="progressLabel">25,0%</b></div>
 <div class="legend" id="legend"><span><i style="background:var(--cyan)"></i>Campo</span><span><i style="background:var(--orange)"></i>Intensidade</span><span id="fieldProbe" style="display:none"><i style="background:var(--purple)"></i>Leitura local</span><span class="hint">Arrastar · girar/mover   |   scroll · zoom</span></div>
@@ -2499,7 +2499,7 @@ function field(label,value,change,{type='text',multiline=false}={}){let l=node('
 function numeric(t){if(!String(t).trim())return NaN;return Number(String(t).trim().replace(',','.'))}
 function testResult(t){let a=numeric(t.expected),b=numeric(t.actual),tol=numeric(t.tolerance);if(![a,b,tol].every(Number.isFinite)||tol<0)return 'Preencha valores numéricos e tolerância ≥ 0.';let err=Math.abs(a-b);return `Erro absoluto: ${err.toPrecision(5)} · ${err<=tol?'dentro':'fora'} da tolerância declarada`}
 function testRow(a,v,t,i){let row=node('section',null,'p3-test');let top=node('div',null,'p3-testhead');top.append(node('b','Caso '+(i+1)));if(v.tests.length>2)top.append(button('Remover',()=>{v.tests.splice(i,1);persist();renderDetail()},'p3-mini'));row.append(top);let result=node('output',testResult(t),'p3-testresult');const update=(k,val)=>{t[k]=val;result.textContent=testResult(t);persist()};row.append(field('Parâmetros e grandeza testada',t.case,x=>update('case',x)),node('div',null,'p3-testgrid'));let grid=row.lastElementChild;for(let [k,l] of [['expected','Analítico'],['actual','Computacional'],['tolerance','Tolerância absoluta']])grid.append(field(l,t[k],x=>update(k,x)));row.append(result,field('Evidência / arquivo / justificativa',t.evidence,x=>update('evidence',x),{multiline:true}));return row}
-function renderDetail(){let host=$('p3Detail');host.replaceChildren();let a=D.find(x=>x.id===active);if(!a){host.append(node('p','Nenhuma atividade corresponde ao filtro.'));return}let v=diary.activities[a.id];let head=node('div',null,'p3-detailhead');head.append(node('div','DESAFIO '+a.challenge+' · ATIVIDADE '+a.id+' DE 9','project-eyebrow'),node('h2',a.title),node('div',a.formula,'project-formula'));host.append(head);for(let [title,txt] of [['Investigue matematicamente',a.math],['Desenvolva no laboratório',a.build],['Casos de referência',a.cases]]){let sec=node('section',null,'p3-section');sec.append(node('h3',title),node('p',txt));host.append(sec)}let tools=node('div',null,'project-links');a.modules.forEach(t=>tools.append(link(t)));host.append(tools);let sec=node('section',null,'p3-section');sec.append(node('h3','Critérios de aceitação'),node('p','Marque apenas o que a equipe demonstrou; não é uma validação automática.'));a.criteria.forEach((txt,i)=>{let l=node('label',null,'p3-check'),c=node('input');c.type='checkbox';c.checked=v.checks[i];c.onchange=()=>{v.checks[i]=c.checked;persist()};l.append(c,node('span',txt));sec.append(l)});let meta=node('div',null,'p3-meta'),l=node('label','Situação'),sel=node('select');sel.dataset.task=a.id;for(let [k,txt] of Object.entries(labels)){let op=node('option',txt);op.value=k;sel.append(op)}sel.value=v.status;sel.onchange=()=>{v.status=sel.value;persist();renderTasks()};l.append(sel);meta.append(l,field('Responsáveis',v.owner,x=>{v.owner=x;persist()}));sec.append(meta,field('Mudanças, decisões e limitações da atividade',v.notes,x=>{v.notes=x;persist()},{multiline:true}));host.append(sec);let tests=node('section',null,'p3-section');tests.append(node('h3','Validação matemática'),node('p','Registre pelo menos dois casos. Valores são preenchidos pela equipe; a comparação abaixo verifica apenas a diferença numérica declarada, não o cálculo matemático. Para vetores, registre uma componente por caso ou a norma do erro e documente o método.'));for(let [i,t] of v.tests.entries())tests.append(testRow(a,v,t,i));if(v.tests.length<30)tests.append(button('+ Adicionar caso de teste',()=>{v.tests.push(blankTest());persist();renderDetail()},'p3-mini'));host.append(tests);let nav=node('div',null,'p3-next');if(+a.id>1)nav.append(button('← Atividade anterior',()=>selectTask(String(+a.id-1))));if(+a.id<9)nav.append(button('Próxima atividade →',()=>selectTask(String(+a.id+1))));host.append(nav)}
+function renderDetail(){let host=$('p3Detail');host.replaceChildren();let a=D.find(x=>x.id===active);if(!a){host.append(node('p','Nenhuma atividade corresponde ao filtro.'));return}let v=diary.activities[a.id];let head=node('div',null,'p3-detailhead');head.append(node('div','Desafio '+a.challenge+' · atividade '+a.id+' de 9','project-eyebrow'),node('h2',a.title),node('div',a.formula,'project-formula'));host.append(head);for(let [title,txt] of [['Investigue matematicamente',a.math],['Desenvolva no laboratório',a.build],['Casos de referência',a.cases]]){let sec=node('section',null,'p3-section');sec.append(node('h3',title),node('p',txt));host.append(sec)}let tools=node('div',null,'project-links');a.modules.forEach(t=>tools.append(link(t)));host.append(tools);let sec=node('section',null,'p3-section');sec.append(node('h3','Critérios de aceitação'),node('p','Marque apenas o que a equipe demonstrou; não é uma validação automática.'));a.criteria.forEach((txt,i)=>{let l=node('label',null,'p3-check'),c=node('input');c.type='checkbox';c.checked=v.checks[i];c.onchange=()=>{v.checks[i]=c.checked;persist()};l.append(c,node('span',txt));sec.append(l)});let meta=node('div',null,'p3-meta'),l=node('label','Situação'),sel=node('select');sel.dataset.task=a.id;for(let [k,txt] of Object.entries(labels)){let op=node('option',txt);op.value=k;sel.append(op)}sel.value=v.status;sel.onchange=()=>{v.status=sel.value;persist();renderTasks()};l.append(sel);meta.append(l,field('Responsáveis',v.owner,x=>{v.owner=x;persist()}));sec.append(meta,field('Mudanças, decisões e limitações da atividade',v.notes,x=>{v.notes=x;persist()},{multiline:true}));host.append(sec);let tests=node('section',null,'p3-section');tests.append(node('h3','Validação matemática'),node('p','Registre pelo menos dois casos. Valores são preenchidos pela equipe; a comparação abaixo verifica apenas a diferença numérica declarada, não o cálculo matemático. Para vetores, registre uma componente por caso ou a norma do erro e documente o método.'));for(let [i,t] of v.tests.entries())tests.append(testRow(a,v,t,i));if(v.tests.length<30)tests.append(button('+ Adicionar caso de teste',()=>{v.tests.push(blankTest());persist();renderDetail()},'p3-mini'));host.append(tests);let nav=node('div',null,'p3-next');if(+a.id>1)nav.append(button('← Atividade anterior',()=>selectTask(String(+a.id-1))));if(+a.id<9)nav.append(button('Próxima atividade →',()=>selectTask(String(+a.id+1))));host.append(nav)}
 function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=node('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function sync(){ $('p3Team').value=diary.team;$('projectNotes').value=diary.notes;renderTasks();persist()}
 $('p3Filter').onchange=renderTasks;$('p3Team').oninput=()=>{diary.team=$('p3Team').value;persist()};$('projectNotes').oninput=()=>{diary.notes=$('projectNotes').value;persist()};$('projectExport').onclick=()=>download('atlas-diario-v3.json',JSON.stringify(diary,null,2),'application/json');
@@ -7029,6 +7029,101 @@ window.atlasValid = (() => {
     draw();
     return () => { if (raf) cancelAnimationFrame(raf); if (ro) ro.disconnect(); cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up); gA.destroy(); gB.destroy(); table.destroy(); S.wrap.remove(); };
   } });
+})();
+</script>
+<style>/* Acabamento visual: barra superior única, painéis laterais recolhíveis, tipografia e estados. */
+:root{--topbar:66px}
+body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.section-head h2{text-wrap:balance}
+p,.help,.sub{text-wrap:pretty}
+
+/* Barra superior: marca, modos, menus suspensos e exemplo da aula numa linha só. */
+header{position:sticky;top:0;z-index:50;height:auto;min-height:var(--topbar);padding:9px 20px;gap:10px;justify-content:flex-start;flex-wrap:nowrap;background:#090f1cdb;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #29395080}
+.brand{gap:10px;margin-right:8px}
+.brand-icon{width:34px;height:34px;font-size:19px;border-radius:10px}
+.brand strong{font-size:16px;letter-spacing:-.3px}
+.brand small{text-transform:none;letter-spacing:0;font-size:11.5px}
+header .header-right{margin-left:auto}
+header .pill{display:none}
+#projectBar{margin:0;padding:0;max-width:none;flex:0 0 auto;flex-wrap:nowrap;gap:4px;padding:3px;border:1px solid #2d4258;border-radius:11px;background:#0e1828}
+#projectBar button{border:0;background:transparent;color:#a9c0d3;padding:6px 12px;border-radius:8px;font-size:13px}
+#projectBar button:hover{background:#17283b;color:#e3f0f9}
+#projectBar button[aria-pressed=true]{background:#185052;color:#dcfffb;border:0}
+#projectBar .project-breadcrumb{display:none}
+header>details{position:static;margin:0!important;max-width:none;border:0;background:none;padding:0}
+header>details>summary{list-style:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #2d4258;border-radius:9px;background:#0e1828;color:#cfe3ef;font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s}
+header>details>summary::-webkit-details-marker{display:none}
+header>details>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7;transition:transform .15s}
+header>details[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+header>details>summary:hover{background:#17283b}
+header>details[open]>summary{background:#183b47;border-color:#3f8f8c;color:#dcfffb}
+.topbar-drop{position:absolute;top:calc(100% + 8px);left:20px;right:20px;max-width:1120px;margin:0 auto;z-index:60;max-height:calc(100vh - var(--topbar) - 30px);overflow:auto;background:#0f1a2b;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px #020613cc;padding:12px;animation:drop-in .14s ease-out}
+@keyframes drop-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#projectIndex .topbar-drop #mainNav{padding:4px 2px 2px}
+#projectIndex .topbar-drop .v23-search{padding:2px 2px 8px}
+#projectGuides .topbar-drop .guided-toolbar{margin:0}
+
+/* Faixa do módulo atual, mais baixa. */
+#projectContext{margin:12px auto 0;padding:8px 14px;border-color:#2b4c5c;background:#0f2531}
+
+/* Painéis laterais acompanham a nova altura do topo. */
+.side,.right{max-height:calc(100vh - 150px)}
+@media(min-width:1291px){
+  .workspace.no-left{grid-template-columns:minmax(400px,1fr) 330px}
+  .workspace.no-right{grid-template-columns:320px minmax(400px,1fr)}
+  .workspace.no-left.no-right{grid-template-columns:minmax(0,1fr)}
+  .workspace.no-left>#controls,.workspace.no-right>.right{display:none}
+}
+.panel-toggle[aria-pressed=true]{background:#183b47;border-color:#3f8f8c;color:#dcfffb}
+@media(max-width:1290px){.panel-toggle{display:none}}
+
+/* Rótulos: sem caixa alta espaçada; hierarquia por peso e cor. */
+.group .group-title{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:650;color:#c6d6e5}
+.math-card .eyebrow,.analysis-kicker,.project-eyebrow{text-transform:none;letter-spacing:.01em;font-size:12px;font-weight:650}
+
+/* Estados de interação. */
+button{transition:background-color .15s,border-color .15s,color .15s,transform .08s}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Telas estreitas: a barra quebra em duas linhas. */
+@media(max-width:1100px){header{flex-wrap:wrap;row-gap:8px}header .header-right{margin-left:auto}}
+@media(max-width:650px){header{padding:8px 10px}.brand small{display:none}#projectBar button{padding:6px 9px}.topbar-drop{left:10px;right:10px}}
+@media(min-width:1700px){header .pill{display:inline-block}}
+
+/* Ferramentas do gráfico numa linha; módulos do menu em grade por grupo. */
+.viz-top{flex-wrap:nowrap;gap:10px}
+.viz-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viz-tools{flex-wrap:nowrap;flex-shrink:0}
+.viz-tools .small-tool{white-space:nowrap}
+.panel-toggle{font-size:15px;line-height:1;padding-inline:9px}
+#projectIndex .topbar-drop #mainNav{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;overflow:visible}
+#projectIndex .topbar-drop .v17-navgroup{grid-column:1/-1;margin-top:8px;padding:0 4px;font-size:12px;font-weight:650;color:#8fb3c4}
+#projectIndex .topbar-drop .v17-navgroup:first-child{margin-top:0}
+#projectIndex .topbar-drop .nav-btn{text-align:left;white-space:normal}
+.p3-eyebrow,.p3-kicker{text-transform:none;letter-spacing:.01em}
+.p3-sidebar{top:calc(var(--topbar) + 14px)}
+@media(max-width:800px){header{position:relative}.p3-sidebar{top:12px}}
+</style><script>/* Barra superior (menus suspensos) e painéis laterais recolhíveis. Só interface. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const menus=[...document.querySelectorAll('header>details')];
+// Um menu aberto por vez; fecha ao clicar fora, com Esc e ao escolher um módulo.
+for(const d of menus)d.addEventListener('toggle',()=>{if(d.open)for(const o of menus)if(o!==d)o.open=false});
+document.addEventListener('click',e=>{for(const d of menus)if(d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of menus)if(d.open){d.open=false;d.querySelector('summary').focus()}});
+const nav=$('mainNav');if(nav)nav.addEventListener('click',e=>{if(e.target.closest('[data-tab]'))$('projectIndex').open=false});
+// Recolher controles (esquerda) e resultados (direita); a escolha fica salva neste navegador.
+const ws=document.querySelector('.workspace'),key='atlas-v3-paineis';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+function apply(side,on){ws.classList.toggle('no-'+side,on);const b=$('toggle-'+side);if(b)b.setAttribute('aria-pressed',String(on));
+  requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
+for(const side of ['left','right']){const b=$('toggle-'+side);if(!b||!ws)continue;
+  apply(side,saved[side]===true);
+  b.addEventListener('click',()=>{saved[side]=!ws.classList.contains('no-'+side);apply(side,saved[side]);try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}})}
 })();
 </script>
 </body></html>
