@@ -198,10 +198,10 @@ input[type=text],input[type=number],select{display:block;width:100%;background:#
 <select aria-label="Selecione um roteiro didático" id="guidedLesson"><option value="">Escolher experiência...</option><option value="divergence">Fontes, sumidouros e divergente</option><option value="curl">Rotacional e circulação</option><option value="conservative">Potenciais e independência de caminhos</option></select>
 <div class="guided-controls"><button class="minor-btn" id="guidedPrev" type="button">← Anterior</button><span class="guided-counter" id="guidedCounter">Selecione um roteiro</span><button class="primary-btn" id="guidedNext" type="button">Próxima →</button><button class="minor-btn" id="guidedPlayback" type="button">❚❚ Pausar</button></div>
 <p class="guided-explanation" id="guidedExplanation">Escolha um roteiro para que o laboratório configure os campos e proponha comparações sucessivas.</p>
-</section></div></details><div class="header-right"><span class="pill">2D + 3D · sem bibliotecas externas</span><button class="minor-btn" id="lessonExample" type="button">Abrir exemplo da aula ↗</button></div></header>
+</section></div></details><div class="global-search" id="globalSearch" role="search"><input aria-autocomplete="list" aria-controls="globalSearchResults" aria-label="Buscar atividades, módulos e controles" autocomplete="off" id="globalSearchInput" placeholder="Buscar… ex.: orientação, anel, fluxo" type="search"/><kbd class="gs-key">/</kbd><div class="gs-results" hidden id="globalSearchResults" role="listbox"></div></div><div class="header-right"><span class="pill">2D + 3D · sem bibliotecas externas</span><button class="minor-btn" id="lessonExample" type="button">Abrir exemplo da aula ↗</button></div></header>
 
 
-<section id="projectHome" aria-label="Roteiro do projeto"><div class="project-hero"><div><div class="project-eyebrow">Cálculo II · Engenharia da Computação</div><h1>Nove atividades. Um laboratório.</h1><p>Duas equipes, nove dias, mesma edição-base. Investigue, desenvolva e valide as experiências de cálculo vetorial.</p><button class="project-action" id="projectStart" type="button">Explorar laboratório →</button></div><div class="project-progress"><small>Progresso declarado pela equipe</small><b id="projectCount"></b><progress id="projectProgress" max="9" value="0" aria-label="Atividades marcadas como concluídas"></progress><small>Não é certificação automática nem nota.</small></div></div><div class="p3-work"><aside class="p3-sidebar"><label for="p3Filter">Filtrar atividades</label><select id="p3Filter"><option value="all">Todas</option><option value="todo">A investigar</option><option value="doing">Em desenvolvimento</option><option value="tested">Testadas pela equipe</option></select><div id="p3Tasks"></div></aside><main id="p3Detail" class="p3-detail" aria-label="Atividade selecionada"></main></div><section class="project-log"><h2>Diário e evidências da equipe</h2><label for="p3Team">Identificação da equipe</label><input id="p3Team" type="text" maxlength="100" placeholder="Equipe e integrantes"><label for="projectNotes">Notas gerais, decisões e limitações</label><textarea id="projectNotes" placeholder="Registre decisões de arquitetura, testes e integração..."></textarea><small id="projectStorage"></small><div class="project-actions"><button class="project-action" id="projectExport" type="button">Exportar diário JSON</button><button class="project-action" id="p3CSV" type="button">Exportar testes CSV</button><button class="project-action" id="projectImport" type="button">Importar diário</button><input id="projectFile" type="file" accept=".json,application/json" hidden><span id="projectMessage" role="status"></span></div></section></section><div class="first-tip" id="firstTip" hidden><span><b>Como usar:</b> escolha a atividade em <b>Atividades</b> no topo. Os controles dela ficam logo abaixo do gráfico; os painéis dos lados são do módulo. Arraste o gráfico para mover ou girar e use a roda do mouse para zoom. Tecla <kbd>/</kbd> busca um módulo.</span><button class="minor-btn" id="firstTipClose" type="button">Entendi</button></div><section id="projectContext" hidden><strong id="projectModuleTitle"></strong><small id="projectModuleTasks"></small><div class="project-links" id="projectRelated"></div></section>
+<section id="projectHome" aria-label="Roteiro do projeto"><div class="project-hero"><div><div class="project-eyebrow">Cálculo II · Engenharia da Computação</div><h1>Nove atividades. Um laboratório.</h1><p>Duas equipes, nove dias, mesma edição-base. Investigue, desenvolva e valide as experiências de cálculo vetorial.</p><button class="project-action" id="projectStart" type="button">Explorar laboratório →</button></div><div class="project-progress"><small>Progresso declarado pela equipe</small><b id="projectCount"></b><progress id="projectProgress" max="9" value="0" aria-label="Atividades marcadas como concluídas"></progress><small>Não é certificação automática nem nota.</small></div></div><div class="p3-work"><aside class="p3-sidebar"><label for="p3Filter">Filtrar atividades</label><select id="p3Filter"><option value="all">Todas</option><option value="todo">A investigar</option><option value="doing">Em desenvolvimento</option><option value="tested">Testadas pela equipe</option></select><div id="p3Tasks"></div></aside><main id="p3Detail" class="p3-detail" aria-label="Atividade selecionada"></main></div><section class="project-log"><h2>Diário e evidências da equipe</h2><label for="p3Team">Identificação da equipe</label><input id="p3Team" type="text" maxlength="100" placeholder="Equipe e integrantes"><label for="projectNotes">Notas gerais, decisões e limitações</label><textarea id="projectNotes" placeholder="Registre decisões de arquitetura, testes e integração..."></textarea><small id="projectStorage"></small><div class="project-actions"><button class="project-action" id="projectExport" type="button">Exportar diário JSON</button><button class="project-action" id="p3CSV" type="button">Exportar testes CSV</button><button class="project-action" id="projectImport" type="button">Importar diário</button><input id="projectFile" type="file" accept=".json,application/json" hidden><span id="projectMessage" role="status"></span></div></section></section><div class="first-tip" id="firstTip" hidden><span><b>Como usar:</b> escolha a atividade em <b>Atividades</b> no topo. Os controles dela ficam logo abaixo do gráfico; os painéis dos lados são do módulo. Arraste o gráfico para mover ou girar e use a roda do mouse para zoom. Para achar qualquer coisa (atividade, módulo ou controle), use a busca do topo ou a tecla <kbd>/</kbd>.</span><button class="minor-btn" id="firstTipClose" type="button">Entendi</button></div><section id="projectContext" hidden><strong id="projectModuleTitle"></strong><small id="projectModuleTasks"></small><div class="project-links" id="projectRelated"></div></section>
 <div class="workspace">
 <aside class="panel side" id="controls">
 <div class="section-head"><span class="symbol">⚙</span><h2 id="controlsTitle">Configuração do campo</h2></div>
@@ -7144,6 +7144,44 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;padding:1px 5px;border:1px sol
 .project-ext .atv{grid-template-columns:minmax(0,1fr)}
 .project-ext .atv>*,.project-ext .atv-grid>*{min-width:0}
 .project-ext table{max-width:100%}
+
+/* Seções recolhíveis do painel de controles. */
+.cg-bar{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 10px}
+.cg-all{background:transparent;border:0;color:#8fb3c4;font-size:12px;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.cg-all:hover{color:#dcfffb}
+.cg-title{cursor:pointer;user-select:none;border-radius:6px}
+.cg-title::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 2px 1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .15s;opacity:.75;flex:0 0 auto}
+.cg-collapsed>.cg-title::before{transform:rotate(-45deg)}
+.cg-title:hover{color:#dcfffb}
+.cg-title:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.cg-collapsed>:not(.cg-title){display:none!important}
+.cg-collapsed{padding-bottom:2px!important;margin-bottom:8px!important}
+.cg-collapsed>.cg-title{margin-bottom:0!important}
+.search-flash{animation:ext-flash 1.6s ease-out;border-radius:8px}
+
+/* Busca no topo. */
+.global-search{position:relative;flex:1 1 220px;max-width:360px;min-width:180px}
+.global-search input{width:100%;background:#0e1828;border:1px solid #2d4258;color:#e3f0f9;border-radius:9px;padding:7px 30px 7px 11px;font-size:13px}
+.global-search input::placeholder{color:#6f879c}
+.global-search input:focus{border-color:#3f8f8c;outline:none;box-shadow:0 0 0 3px #3f8f8c40}
+.gs-key{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.7}
+.global-search input:focus~.gs-key{display:none}
+.gs-results{position:absolute;top:calc(100% + 8px);left:0;width:min(520px,calc(100vw - 30px));max-height:min(70vh,560px);overflow:auto;z-index:70;background:#0f1a2b;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px #020613cc;padding:6px}
+.gs-results[hidden]{display:none}
+.gs-head{padding:8px 8px 4px;font-size:11.5px;font-weight:650;color:#8fb3c4}
+.gs-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;color:#e3f0f9;border-radius:8px;padding:7px 8px}
+.gs-item[aria-selected=true]{background:#183247}
+.gs-badge{flex:0 0 auto;display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 4px;border-radius:6px;font-size:11px;font-weight:700}
+.gs-atividade{background:#185052;color:#dcfffb}.gs-modulo{background:#2a3c63;color:#dfe6ff}.gs-controle{background:#3b3550;color:#eee6ff}
+.gs-text{display:grid;gap:1px;min-width:0}.gs-text b{font-size:13px;font-weight:600}.gs-text small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-empty{margin:8px;color:var(--muted);font-size:13px}
+@media(max-width:1100px){.global-search{order:5;flex-basis:100%;max-width:none}}
+/* Barra do topo: nada quebra em duas linhas; a busca é quem encolhe. */
+header>*:not(.global-search){flex-shrink:0}
+header summary,header .header-right,header .header-right *{white-space:nowrap}
+@media(max-width:1500px){.brand small{display:none}}
+@media(max-width:1280px){header{flex-wrap:wrap;row-gap:8px}.global-search{order:5;flex-basis:100%;max-width:none}}
+header>details>summary{padding:7px 12px!important;font-size:13px!important}
 </style><script>/* Barra superior (menus suspensos) e painéis laterais recolhíveis. Só interface. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -7183,9 +7221,136 @@ const showTip=()=>{try{if(tip&&!localStorage.getItem(seen))tip.hidden=false}catc
 if(tip){$('firstTipClose').addEventListener('click',()=>{tip.hidden=true;try{localStorage.setItem(seen,'1')}catch(e){}});
   new MutationObserver(()=>{if(!document.body.classList.contains('project-home'))showTip()}).observe(document.body,{attributes:true,attributeFilter:['class']});
   if(!document.body.classList.contains('project-home'))showTip()}
-// "/" abre a busca de módulos (fora de campos de texto).
-document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
-  e.preventDefault();const d=$('projectIndex');d.open=true;setTimeout(()=>$('v23Search')?.focus(),0)});
+})();
+</script><script>/* Seções recolhíveis no painel de controles e busca única (atividades, módulos e controles). Só interface. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),P=window.atlasProjeto;if(!P)return;
+const PANEL_TAB={panelFields:'fields',panelCurves:'curves',panelSurfaces:'surfaces',panelIntegrals:'integrals',panelScalarCurtain:'scalarCurtain',panelSurfaceIntegrals:'surfaceIntegrals',panelGreen:'green',panelStokes:'stokes',panelGauss:'gauss',panelAnalysisCommon:'divergence',panelDivergence:'divergence',panelCurl:'curl',panelConservative:'conservative',panelElectric:'electric',panelMaterial:'material'};
+const SECT='.group,.v10-lab,.v9-editor,.explore-strip,.v13-lab';
+const TITLE='.group-title,.v9-title,strong,h3,h4,[class*=title],[class*=head]';
+const text=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
+
+/* ---------- Seções recolhíveis ---------- */
+const KEY='atlas-v3-secoes';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const sections=[];// {panel, el, title, key}
+for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
+  let n=0;
+  for(const el of panel.children){
+    if(!el.matches(SECT))continue;
+    const first=el.firstElementChild;if(!first||!first.matches(TITLE)||!text(first))continue;
+    const key=panel.id+':'+n,idx=n++;
+    first.classList.add('cg-title');first.setAttribute('role','button');first.tabIndex=0;
+    el.classList.add('cg');
+    const set=open=>{el.classList.toggle('cg-collapsed',!open);first.setAttribute('aria-expanded',String(open))};
+    set(key in saved?saved[key]:idx<3);
+    const toggle=()=>{const open=el.classList.contains('cg-collapsed');set(open);saved[key]=open;save()};
+    first.addEventListener('click',e=>{if(e.target.closest('input,select,button,a,textarea'))return;toggle()});
+    first.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+    sections.push({panel,el,title:text(first).replace(/^[^\p{L}\p{N}]+/u,''),key,set});
+  }
+}
+// "Abrir tudo / Fechar tudo" para os painéis visíveis.
+const desc=$('controlsDesc');
+if(desc&&sections.length){
+  const bar=document.createElement('div');bar.className='cg-bar';
+  const mk=(label,open)=>{const b=document.createElement('button');b.type='button';b.className='cg-all';b.textContent=label;
+    b.addEventListener('click',()=>{for(const s of sections)if(!s.panel.classList.contains('hide')){s.set(open);saved[s.key]=open}save()});return b};
+  bar.append(mk('Abrir tudo',true),mk('Fechar tudo',false));desc.after(bar);
+}
+
+/* ---------- Índice da busca ---------- */
+// Texto normalizado: sem acentos, minúsculo, palavras separadas por um espaço e cercadas por espaços.
+const norm=s=>' '+String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
+const has=(h,t)=>h.includes(' '+t);// a palavra começa com t
+const entries=[];
+const D=typeof PROJECT_ACTIVITIES!=='undefined'?PROJECT_ACTIVITIES:[];
+const acts=P.activities();
+for(const a of D){
+  const ext=acts.find(x=>x.id==='atividade-'+a.id);
+  entries.push({kind:'Atividade',badge:a.id,title:a.title,sub:'Módulo: '+(P.modules[ext?.tab]||''),
+    hay:norm(['atividade '+a.id,a.title,a.formula,a.math,a.build,a.cases,...a.criteria].join(' ')),head:norm('atividade '+a.id+' '+a.title),
+    go:()=>P.goActivity('atividade-'+a.id)});
+}
+const EXTRA={'exemplo-planar':'E1 exemplo próprio planar cilindro girando efeito Magnus circulação Kutta Joukowski escoamento sustentação estagnação','exemplo-espacial':'E2 exemplo próprio espacial tornado vórtice Lamb Oseen corrente ascendente Stokes rotacional'};
+for(const x of acts.filter(x=>EXTRA[x.id])){
+  entries.push({kind:'Atividade',badge:x.id==='exemplo-planar'?'E1':'E2',title:x.title.replace(/^Exemplo próprio /,'Exemplo '),sub:'Módulo: '+P.modules[x.tab],
+    hay:norm(x.title+' '+EXTRA[x.id]),head:norm(x.title),go:()=>P.goActivity(x.id)});
+}
+const navText={};for(const b of document.querySelectorAll('#mainNav [data-tab]'))navText[b.dataset.tab]=text(b).replace(/^\d+/,'');
+for(const [tab,name] of Object.entries(P.modules)){
+  const secs=sections.filter(s=>PANEL_TAB[s.panel.id]===tab).map(s=>s.title);
+  entries.push({kind:'Módulo',badge:'M',title:navText[tab]||name,sub:secs.slice(0,3).join(' · '),
+    hay:norm([name,navText[tab],...secs].join(' ')),head:norm(name+' '+(navText[tab]||'')),go:()=>P.go(tab)});
+}
+entries.push({kind:'Módulo',badge:'P',title:'Roteiro do projeto e diário',sub:'Critérios, casos de validação, tolerância, exportar e importar o diário',
+  hay:norm('roteiro projeto diário registro critérios aceitação casos validação tolerância analítico computacional evidência exportar importar json csv responsáveis progresso atividades testadas'),
+  head:norm('roteiro projeto diário'),go:()=>$('projectHomeBtn').click()});
+for(const s of sections){
+  const tab=PANEL_TAB[s.panel.id];if(!tab)continue;
+  const items=[...s.el.querySelectorAll('label,.field-label,button,option,.group-title,strong')].map(e=>({e,t:text(e)})).filter(x=>x.t&&x.t.length<90);
+  entries.push({kind:'Controle',badge:'C',title:s.title,sub:'Painel de controles · '+P.modules[tab],tab,section:s,items,
+    hay:norm(s.title+' '+items.map(x=>x.t).join(' ')),head:norm(s.title)});
+}
+
+function search(q){
+  const toks=norm(q).split(' ').filter(Boolean);if(!toks.length)return[];
+  const out=[];
+  for(const en of entries){
+    if(!toks.every(t=>has(en.hay,t)))continue;
+    let score=0;for(const t of toks){if(has(en.head,t))score+=5;if(en.head.includes(' '+t+' '))score+=2}
+    if(en.kind==='Atividade')score+=1.5;else if(en.kind==='Módulo')score+=1;
+    let hit=null;if(en.items){hit=en.items.find(x=>toks.every(t=>has(norm(x.t),t)))||en.items.find(x=>toks.some(t=>has(norm(x.t),t)))}
+    out.push({en,score,hit});
+  }
+  return out.sort((a,b)=>b.score-a.score);
+}
+
+/* ---------- Ir até um controle ---------- */
+function reveal(en,hit){
+  const ws=document.querySelector('.workspace');if(ws?.classList.contains('no-left'))$('toggle-left')?.click();
+  if(P.currentModule!==en.tab||document.body.classList.contains('project-home'))P.go(en.tab);
+  en.section.set(true);saved[en.section.key]=true;save();
+  setTimeout(()=>{let target=hit?.e||en.section.el;if(target.tagName==='OPTION')target=target.closest('select')||en.section.el;
+    target.scrollIntoView({block:'center'});const f=target.closest('label,.component,select')||target;
+    f.classList.remove('search-flash');void f.offsetWidth;f.classList.add('search-flash');
+    if(target.matches('input,select,button'))target.focus({preventScroll:true})},80);
+}
+
+/* ---------- Caixa de busca no topo ---------- */
+const box=$('globalSearch'),input=$('globalSearchInput'),list=$('globalSearchResults');
+if(!box||!input||!list)return;
+let results=[],sel=0;
+function render(){
+  list.replaceChildren();const q=input.value.trim();
+  if(!q){list.hidden=true;return}
+  const all=search(q);const by={Atividade:[],Módulo:[],Controle:[]};
+  for(const r of all){const g=by[r.en.kind];if(g.length<(r.en.kind==='Controle'?8:5))g.push(r)}
+  results=[...by.Atividade,...by.Módulo,...by.Controle];sel=0;
+  if(!results.length){const p=document.createElement('p');p.className='gs-empty';p.textContent='Nada encontrado para "'+q+'". Tente outra palavra: rotacional, orientação, fluxo, anel…';list.append(p);list.hidden=false;return}
+  let i=0;
+  for(const [kind,label] of [['Atividade','Atividades'],['Módulo','Módulos e páginas'],['Controle','Controles nos painéis']]){
+    if(!by[kind].length)continue;const h=document.createElement('div');h.className='gs-head';h.textContent=label;list.append(h);
+    for(const r of by[kind]){const idx=i++;const b=document.createElement('button');b.type='button';b.className='gs-item';b.id='gs-'+idx;b.setAttribute('role','option');
+      const badge=document.createElement('span');badge.className='gs-badge gs-'+kind.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();badge.textContent=r.en.badge;
+      const t=document.createElement('span');t.className='gs-text';const bt=document.createElement('b');bt.textContent=r.en.title;const sm=document.createElement('small');
+      sm.textContent=r.hit&&r.hit.t!==r.en.title&&norm(r.hit.t)!==r.en.head?r.hit.t+' — '+r.en.sub:r.en.sub;t.append(bt,sm);b.append(badge,t);
+      b.addEventListener('mousemove',()=>{sel=idx;mark()});b.addEventListener('click',()=>choose(idx));list.append(b)}
+  }
+  list.hidden=false;mark();
+}
+function mark(){list.querySelectorAll('.gs-item').forEach((b,j)=>b.setAttribute('aria-selected',String(j===sel)));const cur=$('gs-'+sel);if(cur){input.setAttribute('aria-activedescendant',cur.id);cur.scrollIntoView({block:'nearest'})}}
+function choose(i){const r=results[i];if(!r)return;list.hidden=true;input.blur();if(r.en.kind==='Controle')reveal(r.en,r.hit);else r.en.go()}
+input.addEventListener('input',render);
+input.addEventListener('focus',()=>{if(input.value.trim())render()});
+input.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(results.length-1,sel+1);mark()}
+  else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);mark()}
+  else if(e.key==='Enter'){e.preventDefault();choose(sel)}
+  else if(e.key==='Escape'){list.hidden=true;input.blur()}});
+document.addEventListener('click',e=>{if(!box.contains(e.target))list.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;
+  if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();input.focus();input.select()});
 })();
 </script>
 </body></html>

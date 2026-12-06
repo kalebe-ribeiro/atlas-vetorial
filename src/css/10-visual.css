@@ -110,3 +110,41 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;padding:1px 5px;border:1px sol
 .project-ext .atv{grid-template-columns:minmax(0,1fr)}
 .project-ext .atv>*,.project-ext .atv-grid>*{min-width:0}
 .project-ext table{max-width:100%}
+
+/* Seções recolhíveis do painel de controles. */
+.cg-bar{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 10px}
+.cg-all{background:transparent;border:0;color:#8fb3c4;font-size:12px;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.cg-all:hover{color:#dcfffb}
+.cg-title{cursor:pointer;user-select:none;border-radius:6px}
+.cg-title::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 2px 1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .15s;opacity:.75;flex:0 0 auto}
+.cg-collapsed>.cg-title::before{transform:rotate(-45deg)}
+.cg-title:hover{color:#dcfffb}
+.cg-title:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.cg-collapsed>:not(.cg-title){display:none!important}
+.cg-collapsed{padding-bottom:2px!important;margin-bottom:8px!important}
+.cg-collapsed>.cg-title{margin-bottom:0!important}
+.search-flash{animation:ext-flash 1.6s ease-out;border-radius:8px}
+
+/* Busca no topo. */
+.global-search{position:relative;flex:1 1 220px;max-width:360px;min-width:180px}
+.global-search input{width:100%;background:#0e1828;border:1px solid #2d4258;color:#e3f0f9;border-radius:9px;padding:7px 30px 7px 11px;font-size:13px}
+.global-search input::placeholder{color:#6f879c}
+.global-search input:focus{border-color:#3f8f8c;outline:none;box-shadow:0 0 0 3px #3f8f8c40}
+.gs-key{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.7}
+.global-search input:focus~.gs-key{display:none}
+.gs-results{position:absolute;top:calc(100% + 8px);left:0;width:min(520px,calc(100vw - 30px));max-height:min(70vh,560px);overflow:auto;z-index:70;background:#0f1a2b;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px #020613cc;padding:6px}
+.gs-results[hidden]{display:none}
+.gs-head{padding:8px 8px 4px;font-size:11.5px;font-weight:650;color:#8fb3c4}
+.gs-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;color:#e3f0f9;border-radius:8px;padding:7px 8px}
+.gs-item[aria-selected=true]{background:#183247}
+.gs-badge{flex:0 0 auto;display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 4px;border-radius:6px;font-size:11px;font-weight:700}
+.gs-atividade{background:#185052;color:#dcfffb}.gs-modulo{background:#2a3c63;color:#dfe6ff}.gs-controle{background:#3b3550;color:#eee6ff}
+.gs-text{display:grid;gap:1px;min-width:0}.gs-text b{font-size:13px;font-weight:600}.gs-text small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-empty{margin:8px;color:var(--muted);font-size:13px}
+@media(max-width:1100px){.global-search{order:5;flex-basis:100%;max-width:none}}
+/* Barra do topo: nada quebra em duas linhas; a busca é quem encolhe. */
+header>*:not(.global-search){flex-shrink:0}
+header summary,header .header-right,header .header-right *{white-space:nowrap}
+@media(max-width:1500px){.brand small{display:none}}
+@media(max-width:1280px){header{flex-wrap:wrap;row-gap:8px}.global-search{order:5;flex-basis:100%;max-width:none}}
+header>details>summary{padding:7px 12px!important;font-size:13px!important}
