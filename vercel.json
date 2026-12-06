@@ -8,7 +8,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/Atlas_Vetorial_Projeto_v3.html"
+      "destination": "/Atlas_Vetorial_Projeto_v3"
     }
   ],
   "headers": [
