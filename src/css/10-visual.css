@@ -1,0 +1,76 @@
+/* Acabamento visual: barra superior única, painéis laterais recolhíveis, tipografia e estados. */
+:root{--topbar:66px}
+body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.section-head h2{text-wrap:balance}
+p,.help,.sub{text-wrap:pretty}
+
+/* Barra superior: marca, modos, menus suspensos e exemplo da aula numa linha só. */
+header{position:sticky;top:0;z-index:50;height:auto;min-height:var(--topbar);padding:9px 20px;gap:10px;justify-content:flex-start;flex-wrap:nowrap;background:#090f1cdb;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #29395080}
+.brand{gap:10px;margin-right:8px}
+.brand-icon{width:34px;height:34px;font-size:19px;border-radius:10px}
+.brand strong{font-size:16px;letter-spacing:-.3px}
+.brand small{text-transform:none;letter-spacing:0;font-size:11.5px}
+header .header-right{margin-left:auto}
+header .pill{display:none}
+#projectBar{margin:0;padding:0;max-width:none;flex:0 0 auto;flex-wrap:nowrap;gap:4px;padding:3px;border:1px solid #2d4258;border-radius:11px;background:#0e1828}
+#projectBar button{border:0;background:transparent;color:#a9c0d3;padding:6px 12px;border-radius:8px;font-size:13px}
+#projectBar button:hover{background:#17283b;color:#e3f0f9}
+#projectBar button[aria-pressed=true]{background:#185052;color:#dcfffb;border:0}
+#projectBar .project-breadcrumb{display:none}
+header>details{position:static;margin:0!important;max-width:none;border:0;background:none;padding:0}
+header>details>summary{list-style:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #2d4258;border-radius:9px;background:#0e1828;color:#cfe3ef;font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s}
+header>details>summary::-webkit-details-marker{display:none}
+header>details>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7;transition:transform .15s}
+header>details[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+header>details>summary:hover{background:#17283b}
+header>details[open]>summary{background:#183b47;border-color:#3f8f8c;color:#dcfffb}
+.topbar-drop{position:absolute;top:calc(100% + 8px);left:20px;right:20px;max-width:1120px;margin:0 auto;z-index:60;max-height:calc(100vh - var(--topbar) - 30px);overflow:auto;background:#0f1a2b;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px #020613cc;padding:12px;animation:drop-in .14s ease-out}
+@keyframes drop-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#projectIndex .topbar-drop #mainNav{padding:4px 2px 2px}
+#projectIndex .topbar-drop .v23-search{padding:2px 2px 8px}
+#projectGuides .topbar-drop .guided-toolbar{margin:0}
+
+/* Faixa do módulo atual, mais baixa. */
+#projectContext{margin:12px auto 0;padding:8px 14px;border-color:#2b4c5c;background:#0f2531}
+
+/* Painéis laterais acompanham a nova altura do topo. */
+.side,.right{max-height:calc(100vh - 150px)}
+@media(min-width:1291px){
+  .workspace.no-left{grid-template-columns:minmax(400px,1fr) 330px}
+  .workspace.no-right{grid-template-columns:320px minmax(400px,1fr)}
+  .workspace.no-left.no-right{grid-template-columns:minmax(0,1fr)}
+  .workspace.no-left>#controls,.workspace.no-right>.right{display:none}
+}
+.panel-toggle[aria-pressed=true]{background:#183b47;border-color:#3f8f8c;color:#dcfffb}
+@media(max-width:1290px){.panel-toggle{display:none}}
+
+/* Rótulos: sem caixa alta espaçada; hierarquia por peso e cor. */
+.group .group-title{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:650;color:#c6d6e5}
+.math-card .eyebrow,.analysis-kicker,.project-eyebrow{text-transform:none;letter-spacing:.01em;font-size:12px;font-weight:650}
+
+/* Estados de interação. */
+button{transition:background-color .15s,border-color .15s,color .15s,transform .08s}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Telas estreitas: a barra quebra em duas linhas. */
+@media(max-width:1100px){header{flex-wrap:wrap;row-gap:8px}header .header-right{margin-left:auto}}
+@media(max-width:650px){header{padding:8px 10px}.brand small{display:none}#projectBar button{padding:6px 9px}.topbar-drop{left:10px;right:10px}}
+@media(min-width:1700px){header .pill{display:inline-block}}
+
+/* Ferramentas do gráfico numa linha; módulos do menu em grade por grupo. */
+.viz-top{flex-wrap:nowrap;gap:10px}
+.viz-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viz-tools{flex-wrap:nowrap;flex-shrink:0}
+.viz-tools .small-tool{white-space:nowrap}
+.panel-toggle{font-size:15px;line-height:1;padding-inline:9px}
+#projectIndex .topbar-drop #mainNav{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;overflow:visible}
+#projectIndex .topbar-drop .v17-navgroup{grid-column:1/-1;margin-top:8px;padding:0 4px;font-size:12px;font-weight:650;color:#8fb3c4}
+#projectIndex .topbar-drop .v17-navgroup:first-child{margin-top:0}
+#projectIndex .topbar-drop .nav-btn{text-align:left;white-space:normal}
+.p3-eyebrow,.p3-kicker{text-transform:none;letter-spacing:.01em}
+.p3-sidebar{top:calc(var(--topbar) + 14px)}
+@media(max-width:800px){header{position:relative}.p3-sidebar{top:12px}}
