@@ -43,7 +43,7 @@ O enunciado também exige:
 - Código de cada atividade em `src/js/atividades/NN-*.js`, isolado em IIFE. O que for comum a várias atividades (integração numérica em curva, disco orientado, controles de tempo) vai para arquivos próprios em `src/js/`.
 - Testes novos em `tests/`, rodando com `node`.
 - Commits pequenos, cada um ligado a uma atividade.
-- Uso de IA registrado no relatório, como o enunciado pede. Cada integrante precisa saber explicar e alterar o que entregou.
+- Cada integrante precisa saber explicar e alterar o que entregou.
 
 ## Cronograma
 
