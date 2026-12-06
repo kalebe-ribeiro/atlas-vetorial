@@ -90,6 +90,12 @@ node tests/gerar-diario.cjs
 
 O arquivo `entrega/atlas-diario-v3.json` entra no painel pelo botão "Importar diário"; `entrega/atlas-validacao.csv` é o mesmo CSV que o botão de exportar gera.
 
+## Site
+
+O laboratório é publicado na Vercel a partir deste repositório: cada push no `main` gera uma nova versão, e cada PR recebe um link de prévia. Não há etapa de build no servidor; a Vercel serve o `Atlas_Vetorial_Projeto_v3.html` já gerado (por isso ele continua no repositório) na raiz do site. A configuração está em `vercel.json`, e o `.vercelignore` deixa `src/` e `tests/` fora do site.
+
+Antes de dar push, rode `python build.py` para o HTML publicado refletir o `src/`.
+
 ## Entrega
 
 HTML funcional, código-fonte, instruções de execução, relatório curto, tabela de testes (`TABELA_DE_TESTES.md`, `tabela-de-testes.csv`), diário exportado (`entrega/`) e a contribuição de cada integrante.
