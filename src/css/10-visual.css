@@ -53,8 +53,8 @@ button{transition:background-color .15s,border-color .15s,color .15s,transform .
 button:active:not(:disabled){transform:translateY(1px)}
 button:disabled{opacity:.5;cursor:not-allowed}
 summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Telas estreitas: a barra quebra em duas linhas. */
 @media(max-width:1100px){header{flex-wrap:wrap;row-gap:8px}header .header-right{margin-left:auto}}
@@ -74,3 +74,39 @@ html{scroll-behavior:smooth}
 .p3-eyebrow,.p3-kicker{text-transform:none;letter-spacing:.01em}
 .p3-sidebar{top:calc(var(--topbar) + 14px)}
 @media(max-width:800px){header{position:relative}.p3-sidebar{top:12px}}
+
+/* Menu de atividades. */
+.drop-hint{margin:0 2px 10px;color:var(--muted);font-size:12.5px}
+.activity-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.activity-item{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#132235;border:1px solid #2a3f55;color:#e3f0f9;border-radius:10px;padding:9px 10px}
+.activity-item:hover{background:#183247;border-color:#3f8f8c}
+.activity-num{flex:0 0 auto;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:#185052;color:#dcfffb;font-weight:700;font-size:12px}
+.activity-text{display:grid;gap:2px}.activity-text b{font-size:13px;font-weight:600}.activity-text small{color:var(--muted);font-size:11.5px}
+
+/* Painel da atividade, abaixo do gráfico: cabeçalho destacado e realce ao chegar. */
+#projectExtensionHost{border-top:0;padding-top:4px}
+#projectExtensionHost>.project-ext{border:1px solid #2f5a63;border-radius:12px;background:#0f2230;margin-top:12px;scroll-margin-top:calc(var(--topbar) + 14px)}
+#projectExtensionHost>.project-ext>summary{padding:10px 14px;font-size:14px;color:#dcfffb;background:#123441;border-radius:11px}
+#projectExtensionHost>.project-ext[open]>summary{border-radius:11px 11px 0 0;border-bottom:1px solid #2f5a63}
+#projectExtensionHost>.project-ext>div{padding:4px 14px 10px}
+.project-ext.flash{animation:ext-flash 1.4s ease-out}
+@keyframes ext-flash{0%{box-shadow:0 0 0 3px #58d8cbcc}100%{box-shadow:0 0 0 0 #58d8cb00}}
+
+/* Roteiro: botão direto para a atividade no laboratório. */
+.p3-open{margin:4px 0 2px;background:#185052;border-color:#58d8cb;color:#dcfffb}
+.project-links small{color:var(--muted);align-self:center;margin-right:4px}
+
+/* Dica de primeira visita. */
+.first-tip{max-width:1510px;margin:12px auto 0;padding:10px 14px;display:flex;gap:14px;align-items:center;justify-content:space-between;border:1px solid #4a6a3c;background:#16261b;border-radius:12px;color:#d7ecd0;font-size:13px}
+.first-tip[hidden]{display:none}
+body.project-home .first-tip{display:none}
+kbd{font:600 11px ui-monospace,Consolas,monospace;padding:1px 5px;border:1px solid #4b6075;border-bottom-width:2px;border-radius:5px;background:#132235;color:#e3f0f9}
+@media(max-width:1290px){.first-tip{margin:10px 15px 0}}
+
+/* Painel da atividade responde à largura que tem (não à da janela): nada fica cortado. */
+#projectExtensionHost>.project-ext>div{container-type:inline-size}
+@container (max-width:900px){.atv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.atv-stage{grid-column:1/-1;grid-row:1}}
+@container (max-width:520px){.atv-grid{grid-template-columns:minmax(0,1fr)}}
+.project-ext .atv{grid-template-columns:minmax(0,1fr)}
+.project-ext .atv>*,.project-ext .atv-grid>*{min-width:0}
+.project-ext table{max-width:100%}
