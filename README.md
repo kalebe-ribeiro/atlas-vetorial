@@ -2,11 +2,34 @@
 
 Trabalho de Cálculo II (Engenharia da Computação). O professor entregou o Atlas Vetorial 3.0, um laboratório interativo de cálculo vetorial que roda num único arquivo HTML, e pediu que cada equipe o melhorasse em nove dias. Este repositório guarda a nossa versão.
 
+**Site:** https://atlas-vetorial.vercel.app (o mesmo HTML do repositório; também funciona aberto direto do arquivo, sem internet).
+
 O primeiro commit é a edição-base exatamente como recebemos. Tudo o que vier depois é trabalho da equipe, e o histórico de commits mostra o que mudou e quando.
 
 ## Situação atual
 
 As nove atividades e os dois exemplos próprios (planar e espacial) estão implementados, cada um em `src/js/atividades/`. São 100 casos de validação, todos passando; a tabela completa está em `TABELA_DE_TESTES.md` (e em `tabela-de-testes.csv`). Os 14 módulos originais continuam abrindo sem erro.
+
+Além das atividades, a interface foi reorganizada para quem abre o laboratório pela primeira vez:
+
+- barra superior com menus **Atividades** e **Módulos**, e uma busca única (tecla `/`) que acha atividades, módulos e controles dos painéis e leva direto ao controle;
+- painéis laterais recolhíveis, e seções do painel de controles que abrem e fecham (o estado fica salvo no navegador);
+- cada atividade abre no módulo certo, já rolada até o seu painel;
+- o diário da equipe (`entrega/`) já vem carregado no painel "Roteiro do projeto".
+
+### Arquivos da equipe
+
+| Arquivo | Papel |
+|---|---|
+| `js/11-parametros.js` | `atlasParam`: compila expressões digitadas, cria controles de parâmetro e o relógio das animações |
+| `js/12-numerico.js` | `atlasNum`: integrais de linha e de superfície, Gauss–Legendre em 1, 2 e 3 dimensões, rotacional, divergente, número de voltas |
+| `js/13-validacao.js` | `atlasValid`: casos de validação, comparação com tolerância declarada, exportação da tabela |
+| `js/atividades/01-*.js` … `09-*.js` | Uma atividade por arquivo, registrada com `atlasProjeto.register` na aba do módulo que estende |
+| `js/atividades/10-exemplos-proprios.js` | E1 (cilindro girando, aba Green) e E2 (tornado, aba Stokes) |
+| `js/14-visual.js` | Menus da barra superior, painéis recolhíveis, menu Atividades, dica de primeira visita |
+| `js/15-busca-paineis.js` | Busca do topo e seções recolhíveis do painel de controles |
+| `css/07-parametros.css` … `css/10-visual.css` | Estilos das camadas acima |
+| `tests/*.test.cjs`, `tests/gerar-*.cjs` | Testes em Node e geradores da tabela e do diário |
 
 ## O que é o laboratório
 
