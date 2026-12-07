@@ -7292,7 +7292,7 @@ entries.push({kind:'Módulo',badge:'P',title:'Roteiro do projeto e diário',sub:
 for(const s of sections){
   const tab=PANEL_TAB[s.panel.id];if(!tab)continue;
   const items=[...s.el.querySelectorAll('label,.field-label,button,option,.group-title,strong')].map(e=>({e,t:text(e)})).filter(x=>x.t&&x.t.length<90);
-  entries.push({kind:'Controle',badge:'C',title:s.title,sub:'Painel de controles · '+P.modules[tab],tab,section:s,items,
+  entries.push({kind:'Controle',badge:'C',title:s.title,sub:'Painel de controles · '+(s.panel.id==='panelAnalysisCommon'?'Divergente, Rotacional e Conservativos':P.modules[tab]),tab,section:s,items,
     hay:norm(s.title+' '+items.map(x=>x.t).join(' ')),head:norm(s.title)});
 }
 
@@ -7312,7 +7312,9 @@ function search(q){
 /* ---------- Ir até um controle ---------- */
 function reveal(en,hit){
   const ws=document.querySelector('.workspace');if(ws?.classList.contains('no-left'))$('toggle-left')?.click();
-  if(P.currentModule!==en.tab||document.body.classList.contains('project-home'))P.go(en.tab);
+  // O painel de análise é comum a divergente, rotacional e conservativos: não trocar de módulo se já estiver num deles.
+  const shared=en.section.panel.id==='panelAnalysisCommon'&&['divergence','curl','conservative'].includes(P.currentModule);
+  if((P.currentModule!==en.tab&&!shared)||document.body.classList.contains('project-home'))P.go(shared?P.currentModule:en.tab);
   en.section.set(true);saved[en.section.key]=true;save();
   setTimeout(()=>{let target=hit?.e||en.section.el;if(target.tagName==='OPTION')target=target.closest('select')||en.section.el;
     target.scrollIntoView({block:'center'});const f=target.closest('label,.component,select')||target;
