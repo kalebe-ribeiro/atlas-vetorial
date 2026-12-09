@@ -638,7 +638,7 @@ const CURVE_PRESETS={
  circle:{name:'Circunferência · raio 2',c:['2*cos(t)','2*sin(t)','0'],a:'0',b:'2*pi',dim:2},
  line:{name:'Segmento · (0,0) → (3,2)',c:['3*t','2*t','0'],a:'0',b:'1',dim:2},
  parabola:{name:'Parábola · (t, t²)',c:['t','t^2','0'],a:'-2',b:'2',dim:2},
- ellipse:{name:'Elipse · (3 cos t, 1,5 sin t)',c:['3*cos(t)','1.5*sin(t)','0'],a:'0',b:'2*pi',dim:2},
+ ellipse:{name:'Elipse · (3 cos t; 1,5 sin t)',c:['3*cos(t)','1.5*sin(t)','0'],a:'0',b:'2*pi',dim:2},
  helix:{name:'Hélice espacial',c:['2*cos(t)','2*sin(t)','t/3'],a:'0',b:'4*pi',dim:3},
  trefoil:{name:'Curva espacial tipo nó trevo',c:['(2+cos(3*t))*cos(2*t)','(2+cos(3*t))*sin(2*t)','sin(3*t)'],a:'0',b:'2*pi',dim:3},
  zigzag:{name:'Exercício · dois segmentos (0,0)–(2,0)–(3,2)',c:['por trechos','por trechos','0'],a:'0',b:'1.5',dim:2,special:true},
@@ -2158,6 +2158,8 @@ function v13Setup(){for(const t of V13_TYPES){
   el('v13'+t+'NextPair').addEventListener('click',()=>{v13.chosen[t]=(v13.chosen[t]+1);v13Update(t);});
   document.querySelectorAll('[data-v13="'+t+'"][data-v13-step]').forEach(b=>b.addEventListener('click',()=>v13ApplyStep(t,b.dataset.v13Step)));
   el('v13'+t+'Canvas').addEventListener('click',()=>{v13.chosen[t]++;v13Update(t);});
+  // A seção pode começar recolhida (canvas com largura 0): redesenha quando ela abre.
+  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{const r=el('v13'+t+'Canvas').getBoundingClientRect();if(r.width&&r.height)v13Update(t);}).observe(el('v13'+t+'Canvas'));
  }
  el('v13GreenMode').addEventListener('change',()=>{v13.cache.Green=null;v13Update('Green');});
  el('v13GreenExampleCurl').addEventListener('click',()=>{el('greenP').value='-y/2';el('greenQ').value='x/2';el('greenPreset').value='rotation';el('v13GreenMode').value='circulation';el('greenOrientation').value='positive';v13.cache.Green=null;updateAll();});
@@ -2499,7 +2501,7 @@ function go(t){if(!names[t])return;mode(false);setTab(t);$('projectIndex').open=
 function goActivity(id){const ext=extensions.get(id);if(!ext)return false;go(ext.tab);setTimeout(()=>{const d=$('ext-'+id);if(!d)return;d.open=true;d.scrollIntoView({behavior:'auto',block:'start'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')},80);return true}
 function context(){let t=state.tab,tasks=D.filter(a=>a.modules.includes(t));$('projectBreadcrumb').textContent='Laboratório · '+names[t];$('projectModuleTitle').textContent=names[t];$('projectModuleTasks').textContent='Atividades relacionadas: '+tasks.map(a=>a.id).join(', ')+'.';let wrap=$('projectRelated');wrap.replaceChildren();for(let a of tasks){let b=button('Atividade '+a.id+(extensions.get('atividade-'+a.id)?.tab===t?' ↓':' →'),()=>goActivity('atividade-'+a.id),'');b.title='Ir aos controles da atividade '+a.id;wrap.append(b)}for(let el of document.querySelectorAll('#mainNav [data-tab]'))el.setAttribute('aria-current',el.dataset.tab===t?'page':'false');mountExtensions(t)}
 const extensions=new Map();let cleanup=null,lastMounted='';
-function mountExtensions(t){const host=$('projectExtensionHost');if(!host)return;let items=[...extensions.values()].filter(x=>x.tab===t);const key=t+'|'+items.map(x=>x.id).join('|');if(key===lastMounted)return;lastMounted=key;if(cleanup)cleanup();const f=[];cleanup=()=>f.forEach(fn=>{try{fn()}catch(e){console.warn(e)}});host.replaceChildren();for(let x of items){const details=node('details');details.id='ext-'+x.id;details.className='project-ext';details.open=true;details.append(node('summary',x.title));let root=node('div');details.append(root);host.append(details);try{let ret=x.mount(root);if(typeof ret==='function')f.push(ret)}catch(e){root.textContent='Erro na extensão: '+e.message}}}
+function mountExtensions(t){const host=$('projectExtensionHost');if(!host)return;let items=[...extensions.values()].filter(x=>x.tab===t);const key=t+'|'+items.map(x=>x.id).join('|');if(key===lastMounted)return;lastMounted=key;if(cleanup)cleanup();const f=[];cleanup=()=>f.forEach(fn=>{try{fn()}catch(e){console.warn(e)}});host.replaceChildren();for(let x of items){const details=node('details');details.id='ext-'+x.id;details.className='project-ext';details.append(node('summary',x.title));let root=node('div');details.append(root);host.append(details);try{let ret=x.mount(root);if(typeof ret==='function')f.push(ret)}catch(e){root.textContent='Erro na extensão: '+e.message}}}
 window.atlasProjeto=Object.freeze({register(spec){if(!spec||typeof spec.id!=='string'||!names[spec.tab]||typeof spec.mount!=='function'||typeof spec.title!=='string')throw Error('Extensão inválida');if(extensions.has(spec.id))throw Error('ID duplicado: '+spec.id);extensions.set(spec.id,spec);if(!document.body.classList.contains('project-home'))mountExtensions(state.tab)},go,goActivity,activities:()=>[...extensions.values()].map(x=>({id:x.id,tab:x.tab,title:x.title})),modules:Object.freeze({...names}),get currentModule(){return state.tab}});
 
 const originalSetTab=setTab;setTab=function(tab){if(document.body.classList.contains('project-home'))mode(false);originalSetTab(tab);context()};
@@ -4130,7 +4132,9 @@ window.atlasValid = (() => {
     const t = term(c1, v1, true) + term(c2, v2, zero(c1));
     return t || '0';
   }
-  const expression = (a, b) => `F(x, y) = (${linear(a, 'x', -b, 'y')}, ${linear(b, 'x', a, 'y')})`;
+  /** Separa componentes com '; ' quando algum tem vírgula decimal, para não ler 0,2x − y, x como três números. */
+  const tupla = parts => `(${parts.join(parts.some(p => /\d,\d/.test(p)) ? '; ' : ', ')})`;
+  const expression = (a, b) => `F(x, y) = ${tupla([linear(a, 'x', -b, 'y'), linear(b, 'x', a, 'y')])}`;
 
   /* ---------- Validação ---------- */
 
@@ -4508,7 +4512,9 @@ window.atlasValid = (() => {
     }
     return out || '0';
   }
-  const expressionF = (a, b, c) => `F(x, y, z) = (${linear([[a, 'x'], [-b, 'y']])}, ${linear([[b, 'x'], [a, 'y']])}, ${linear([[c, 'z']])})`;
+  /** Separa componentes com '; ' quando algum tem vírgula decimal, para não ler 0,2x − y, x como três números. */
+  const tupla = parts => `(${parts.join(parts.some(p => /\d,\d/.test(p)) ? '; ' : ', ')})`;
+  const expressionF = (a, b, c) => `F(x, y, z) = ${tupla([linear([[a, 'x'], [-b, 'y']]), linear([[b, 'x'], [a, 'y']]), linear([[c, 'z']])])}`;
 
   window.atlasAtividade2 = Object.freeze({ expressionF, sphereMesh, meshVolume, fieldOf, transport, volumeNumeric, volumeAnalytic, axisOf });
 
@@ -5226,7 +5232,7 @@ window.atlasValid = (() => {
 
     function drawF() {
       const lam = st.lambda, F = fieldF(lam), box = [-0.6, 2.6, -0.6, 1.6], V2 = plane(cv1, st1, box), g = V2.g;
-      expr.textContent = `F_λ = (2xy ${lam < 0 ? '+' : '−'} ${fmt(Math.abs(lam))}y, x² ${lam < 0 ? '−' : '+'} ${fmt(Math.abs(lam))}x)  ·  rot F_λ = 2λ = ${fmt(2 * lam)}`;
+      expr.textContent = `F_λ = (2xy ${lam < 0 ? '+' : '−'} ${fmt(Math.abs(lam))}y${/,/.test(fmt(Math.abs(lam))) ? ';' : ','} x² ${lam < 0 ? '−' : '+'} ${fmt(Math.abs(lam))}x)  ·  rot F_λ = 2λ = ${fmt(2 * lam)}`;
       if (Math.abs(lam) < 1e-12) {
         g.strokeStyle = 'rgba(127,92,0,.25)'; g.lineWidth = 1;
         for (const lvl of [-1, -0.25, 0.25, 1, 2, 4, 6]) { g.beginPath(); let first = true; for (let k = 0; k <= 200; k++) { const x = box[0] + (box[1] - box[0]) * k / 200; if (Math.abs(x) < 0.05) { first = true; continue; } const y = lvl / (x * x); if (y < box[2] || y > box[3]) { first = true; continue; } if (first) g.moveTo(V2.X(x), V2.Y(y)); else g.lineTo(V2.X(x), V2.Y(y)); first = false; } g.stroke(); }
@@ -7258,13 +7264,14 @@ if(tip){$('firstTipClose').addEventListener('click',()=>{tip.hidden=true;try{loc
 (()=>{'use strict';
 const $=id=>document.getElementById(id),P=window.atlasProjeto;if(!P)return;
 const PANEL_TAB={panelFields:'fields',panelCurves:'curves',panelSurfaces:'surfaces',panelIntegrals:'integrals',panelScalarCurtain:'scalarCurtain',panelSurfaceIntegrals:'surfaceIntegrals',panelGreen:'green',panelStokes:'stokes',panelGauss:'gauss',panelAnalysisCommon:'divergence',panelDivergence:'divergence',panelCurl:'curl',panelConservative:'conservative',panelElectric:'electric',panelMaterial:'material'};
-const VISIVEIS=3;// seções sempre à vista em cada painel
+const VISIVEIS=3;// seções cujo título fica à vista; as demais ficam em "Mais controles"
 const SECT='.group,.v10-lab,.v9-editor,.explore-strip,.v13-lab';
 const TITLE='.group-title,.v9-title,strong,h3,h4,[class*=title],[class*=head]';
 const text=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
 
 /* ---------- Seções recolhíveis ---------- */
-const KEY='atlas-v3-secoes';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+/* Tudo começa recolhido; a chave mudou para que o estado salvo com o padrão antigo não reabra seções. */
+const KEY='atlas-v4-secoes';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 const sections=[];// {panel, el, title, key}
 for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
@@ -7276,7 +7283,7 @@ for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
     first.classList.add('cg-title');first.setAttribute('role','button');first.tabIndex=0;
     el.classList.add('cg');
     const set=open=>{el.classList.toggle('cg-collapsed',!open);first.setAttribute('aria-expanded',String(open))};
-    set(key in saved?saved[key]:idx<3);
+    set(key in saved?saved[key]:false);
     const toggle=()=>{const open=el.classList.contains('cg-collapsed');set(open);saved[key]=open;save()};
     first.addEventListener('click',e=>{if(e.target.closest('input,select,button,a,textarea'))return;toggle()});
     first.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
@@ -7286,7 +7293,7 @@ for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
 /* ---------- Mais controles ----------
    Cada painel mostra só as primeiras seções; o resto fica atrás de "Mais controles (N)",
    para quem chega não encarar 30 controles de uma vez. A escolha fica salva por painel. */
-const MKEY='atlas-v3-mais';let more={};try{more=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
+const MKEY='atlas-v4-mais';let more={};try{more=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
 const panelMore=new Map();
 for(const panel of new Set(sections.map(x=>x.panel))){
   const mine=sections.filter(x=>x.panel===panel),extras=mine.filter(x=>x.extra);if(!extras.length)continue;

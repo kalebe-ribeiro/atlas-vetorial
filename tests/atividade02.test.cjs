@@ -78,8 +78,8 @@ const tests = [
   ['expressão de F sem "+ −", "1x" nem "0y"', () => {
     assert.equal(A.expressionF(1, 0, 1), 'F(x, y, z) = (x, y, z)');
     assert.equal(A.expressionF(0, 1, 0), 'F(x, y, z) = (−y, x, 0)');
-    assert.equal(A.expressionF(0.2, 1, -0.3), 'F(x, y, z) = (0,2x − y, x + 0,2y, −0,3z)');
-    assert.equal(A.expressionF(-1, -0.5, -2), 'F(x, y, z) = (−x + 0,5y, −0,5x − y, −2z)');
+    assert.equal(A.expressionF(0.2, 1, -0.3), 'F(x, y, z) = (0,2x − y; x + 0,2y; −0,3z)');
+    assert.equal(A.expressionF(-1, -0.5, -2), 'F(x, y, z) = (−x + 0,5y; −0,5x − y; −2z)');
   }],
   ['expressão inválida vira erro', () => {
     assert.throws(() => A.fieldOf({ kind: 'livre', src: ['x', 'k', '1'] }), /Nome desconhecido "k"/);

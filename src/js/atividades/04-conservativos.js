@@ -178,7 +178,7 @@
 
     function drawF() {
       const lam = st.lambda, F = fieldF(lam), box = [-0.6, 2.6, -0.6, 1.6], V2 = plane(cv1, st1, box), g = V2.g;
-      expr.textContent = `F_λ = (2xy ${lam < 0 ? '+' : '−'} ${fmt(Math.abs(lam))}y, x² ${lam < 0 ? '−' : '+'} ${fmt(Math.abs(lam))}x)  ·  rot F_λ = 2λ = ${fmt(2 * lam)}`;
+      expr.textContent = `F_λ = (2xy ${lam < 0 ? '+' : '−'} ${fmt(Math.abs(lam))}y${/,/.test(fmt(Math.abs(lam))) ? ';' : ','} x² ${lam < 0 ? '−' : '+'} ${fmt(Math.abs(lam))}x)  ·  rot F_λ = 2λ = ${fmt(2 * lam)}`;
       if (Math.abs(lam) < 1e-12) {
         g.strokeStyle = 'rgba(127,92,0,.25)'; g.lineWidth = 1;
         for (const lvl of [-1, -0.25, 0.25, 1, 2, 4, 6]) { g.beginPath(); let first = true; for (let k = 0; k <= 200; k++) { const x = box[0] + (box[1] - box[0]) * k / 200; if (Math.abs(x) < 0.05) { first = true; continue; } const y = lvl / (x * x); if (y < box[2] || y > box[3]) { first = true; continue; } if (first) g.moveTo(V2.X(x), V2.Y(y)); else g.lineTo(V2.X(x), V2.Y(y)); first = false; } g.stroke(); }

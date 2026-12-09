@@ -68,7 +68,7 @@ const tests = [
     assert.equal(A.expression(0, 1), 'F(x, y) = (−y, x)');
     assert.equal(A.expression(1, 1), 'F(x, y) = (x − y, x + y)');
     assert.equal(A.expression(0, 0), 'F(x, y) = (0, 0)');
-    assert.equal(A.expression(-0.37, 1.3), 'F(x, y) = (−0,37x − 1,3y, 1,3x − 0,37y)');
+    assert.equal(A.expression(-0.37, 1.3), 'F(x, y) = (−0,37x − 1,3y; 1,3x − 0,37y)');
   }]
 ];
 
