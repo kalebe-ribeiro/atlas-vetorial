@@ -95,7 +95,9 @@
     const t = term(c1, v1, true) + term(c2, v2, zero(c1));
     return t || '0';
   }
-  const expression = (a, b) => `F(x, y) = (${linear(a, 'x', -b, 'y')}, ${linear(b, 'x', a, 'y')})`;
+  /** Separa componentes com '; ' quando algum tem vírgula decimal, para não ler 0,2x − y, x como três números. */
+  const tupla = parts => `(${parts.join(parts.some(p => /\d,\d/.test(p)) ? '; ' : ', ')})`;
+  const expression = (a, b) => `F(x, y) = ${tupla([linear(a, 'x', -b, 'y'), linear(b, 'x', a, 'y')])}`;
 
   /* ---------- Validação ---------- */
 

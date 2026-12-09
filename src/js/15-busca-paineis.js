@@ -2,13 +2,14 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),P=window.atlasProjeto;if(!P)return;
 const PANEL_TAB={panelFields:'fields',panelCurves:'curves',panelSurfaces:'surfaces',panelIntegrals:'integrals',panelScalarCurtain:'scalarCurtain',panelSurfaceIntegrals:'surfaceIntegrals',panelGreen:'green',panelStokes:'stokes',panelGauss:'gauss',panelAnalysisCommon:'divergence',panelDivergence:'divergence',panelCurl:'curl',panelConservative:'conservative',panelElectric:'electric',panelMaterial:'material'};
-const VISIVEIS=3;// seções sempre à vista em cada painel
+const VISIVEIS=3;// seções cujo título fica à vista; as demais ficam em "Mais controles"
 const SECT='.group,.v10-lab,.v9-editor,.explore-strip,.v13-lab';
 const TITLE='.group-title,.v9-title,strong,h3,h4,[class*=title],[class*=head]';
 const text=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
 
 /* ---------- Seções recolhíveis ---------- */
-const KEY='atlas-v3-secoes';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+/* Tudo começa recolhido; a chave mudou para que o estado salvo com o padrão antigo não reabra seções. */
+const KEY='atlas-v4-secoes';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 const sections=[];// {panel, el, title, key}
 for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
@@ -20,7 +21,7 @@ for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
     first.classList.add('cg-title');first.setAttribute('role','button');first.tabIndex=0;
     el.classList.add('cg');
     const set=open=>{el.classList.toggle('cg-collapsed',!open);first.setAttribute('aria-expanded',String(open))};
-    set(key in saved?saved[key]:idx<3);
+    set(key in saved?saved[key]:false);
     const toggle=()=>{const open=el.classList.contains('cg-collapsed');set(open);saved[key]=open;save()};
     first.addEventListener('click',e=>{if(e.target.closest('input,select,button,a,textarea'))return;toggle()});
     first.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
@@ -30,7 +31,7 @@ for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
 /* ---------- Mais controles ----------
    Cada painel mostra só as primeiras seções; o resto fica atrás de "Mais controles (N)",
    para quem chega não encarar 30 controles de uma vez. A escolha fica salva por painel. */
-const MKEY='atlas-v3-mais';let more={};try{more=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
+const MKEY='atlas-v4-mais';let more={};try{more=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
 const panelMore=new Map();
 for(const panel of new Set(sections.map(x=>x.panel))){
   const mine=sections.filter(x=>x.panel===panel),extras=mine.filter(x=>x.extra);if(!extras.length)continue;

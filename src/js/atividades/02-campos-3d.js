@@ -129,7 +129,9 @@
     }
     return out || '0';
   }
-  const expressionF = (a, b, c) => `F(x, y, z) = (${linear([[a, 'x'], [-b, 'y']])}, ${linear([[b, 'x'], [a, 'y']])}, ${linear([[c, 'z']])})`;
+  /** Separa componentes com '; ' quando algum tem vírgula decimal, para não ler 0,2x − y, x como três números. */
+  const tupla = parts => `(${parts.join(parts.some(p => /\d,\d/.test(p)) ? '; ' : ', ')})`;
+  const expressionF = (a, b, c) => `F(x, y, z) = ${tupla([linear([[a, 'x'], [-b, 'y']]), linear([[b, 'x'], [a, 'y']]), linear([[c, 'z']])])}`;
 
   window.atlasAtividade2 = Object.freeze({ expressionF, sphereMesh, meshVolume, fieldOf, transport, volumeNumeric, volumeAnalytic, axisOf });
 

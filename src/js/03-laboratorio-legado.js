@@ -28,7 +28,7 @@ const CURVE_PRESETS={
  circle:{name:'Circunferência · raio 2',c:['2*cos(t)','2*sin(t)','0'],a:'0',b:'2*pi',dim:2},
  line:{name:'Segmento · (0,0) → (3,2)',c:['3*t','2*t','0'],a:'0',b:'1',dim:2},
  parabola:{name:'Parábola · (t, t²)',c:['t','t^2','0'],a:'-2',b:'2',dim:2},
- ellipse:{name:'Elipse · (3 cos t, 1,5 sin t)',c:['3*cos(t)','1.5*sin(t)','0'],a:'0',b:'2*pi',dim:2},
+ ellipse:{name:'Elipse · (3 cos t; 1,5 sin t)',c:['3*cos(t)','1.5*sin(t)','0'],a:'0',b:'2*pi',dim:2},
  helix:{name:'Hélice espacial',c:['2*cos(t)','2*sin(t)','t/3'],a:'0',b:'4*pi',dim:3},
  trefoil:{name:'Curva espacial tipo nó trevo',c:['(2+cos(3*t))*cos(2*t)','(2+cos(3*t))*sin(2*t)','sin(3*t)'],a:'0',b:'2*pi',dim:3},
  zigzag:{name:'Exercício · dois segmentos (0,0)–(2,0)–(3,2)',c:['por trechos','por trechos','0'],a:'0',b:'1.5',dim:2,special:true},
@@ -1548,6 +1548,8 @@ function v13Setup(){for(const t of V13_TYPES){
   el('v13'+t+'NextPair').addEventListener('click',()=>{v13.chosen[t]=(v13.chosen[t]+1);v13Update(t);});
   document.querySelectorAll('[data-v13="'+t+'"][data-v13-step]').forEach(b=>b.addEventListener('click',()=>v13ApplyStep(t,b.dataset.v13Step)));
   el('v13'+t+'Canvas').addEventListener('click',()=>{v13.chosen[t]++;v13Update(t);});
+  // A seção pode começar recolhida (canvas com largura 0): redesenha quando ela abre.
+  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{const r=el('v13'+t+'Canvas').getBoundingClientRect();if(r.width&&r.height)v13Update(t);}).observe(el('v13'+t+'Canvas'));
  }
  el('v13GreenMode').addEventListener('change',()=>{v13.cache.Green=null;v13Update('Green');});
  el('v13GreenExampleCurl').addEventListener('click',()=>{el('greenP').value='-y/2';el('greenQ').value='x/2';el('greenPreset').value='rotation';el('v13GreenMode').value='circulation';el('greenOrientation').value='positive';v13.cache.Green=null;updateAll();});
