@@ -14,7 +14,7 @@ Além das atividades, a interface foi reorganizada para quem abre o laboratório
 
 - barra superior com menus **Atividades** e **Módulos**, e uma busca única (tecla `/`) que acha atividades, módulos e controles dos painéis e leva direto ao controle;
 - painéis laterais recolhíveis, e seções do painel de controles que abrem e fecham (o estado fica salvo no navegador);
-- cada atividade escolhida no menu, na busca ou nos atalhos do módulo abre no módulo certo, com o seu painel aberto e já rolado até ele;
+- cada atividade escolhida no menu, na busca ou nos atalhos do módulo leva ao módulo certo, já rolado até o painel dela, que fica fechado até a pessoa abrir;
 - o diário da equipe (`entrega/`) já vem carregado na página **Início**;
 - a página inicial oferece três caminhos (atividade 1, aula guiada, exploração livre); o registro da equipe, o diário e as tabelas de validação ficam recolhidos, com o resumo à vista;
 - tudo o que abre e fecha começa recolhido: as seções do painel de controles, os painéis das atividades e os blocos de investigação e validação; cada painel mostra os títulos das três primeiras seções, e o resto fica em "Mais controles". As seções que a pessoa abre ficam salvas no navegador;
