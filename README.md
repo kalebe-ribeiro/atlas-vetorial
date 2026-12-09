@@ -16,6 +16,11 @@ Além das atividades, a interface foi reorganizada para quem abre o laboratório
 - painéis laterais recolhíveis, e seções do painel de controles que abrem e fecham (o estado fica salvo no navegador);
 - cada atividade abre no módulo certo, já rolada até o seu painel;
 - o diário da equipe (`entrega/`) já vem carregado no painel "Roteiro do projeto".
+- a página inicial oferece três caminhos (atividade 1, aula guiada, exploração livre); o registro da equipe, o diário e as tabelas de validação ficam recolhidos, com o resumo à vista;
+- cada painel de controles mostra só as três primeiras seções, e o resto fica em "Mais controles";
+- uma aula guiada em andamento fica numa faixa fixa abaixo do módulo, com anterior, próxima e "Encerrar aula";
+- a roda do mouse rola a página; o zoom do gráfico é com Ctrl + roda, pinça ou os botões + e −;
+- acessibilidade: atalho "Pular para o conteúdo", gráfico operável pelo teclado (setas, + e −, 0), um título principal por tela, rótulos em todos os campos, textos com no mínimo 12 px e alvos de clique com no mínimo 24 px; no celular, o gráfico vem antes dos controles.
 
 ### Arquivos da equipe
 
@@ -27,8 +32,9 @@ Além das atividades, a interface foi reorganizada para quem abre o laboratório
 | `js/atividades/01-*.js` … `09-*.js` | Uma atividade por arquivo, registrada com `atlasProjeto.register` na aba do módulo que estende |
 | `js/atividades/10-exemplos-proprios.js` | E1 (cilindro girando, aba Green) e E2 (tornado, aba Stokes) |
 | `js/14-visual.js` | Menus da barra superior, painéis recolhíveis, menu Atividades, dica de primeira visita |
-| `js/15-busca-paineis.js` | Busca do topo e seções recolhíveis do painel de controles |
-| `css/07-parametros.css` … `css/10-visual.css` | Estilos das camadas acima |
+| `js/15-busca-paineis.js` | Busca do topo, seções recolhíveis e "Mais controles" no painel de controles |
+| `js/16-acessivel.js` | Caminhos da página inicial, aula guiada fixa, roda do mouse, teclado no gráfico, rótulos |
+| `css/07-parametros.css` … `css/11-acessivel.css` | Estilos das camadas acima |
 | `tests/*.test.cjs`, `tests/gerar-*.cjs` | Testes em Node e geradores da tabela e do diário |
 
 ## O que é o laboratório

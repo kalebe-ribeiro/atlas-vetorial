@@ -173,7 +173,7 @@ input[type=text],input[type=number],select{display:block;width:100%;background:#
 
 @media(min-width:801px){.p3-sidebar{max-height:calc(100vh - 24px);overflow:auto}.p3-tasknav{padding:7px 8px;margin:2px 0}.project-hero{padding:18px 22px}.project-hero h1{font-size:clamp(25px,2.6vw,34px)}}
 </style></head>
-<body><div class="app">
+<body><a class="skip-link" href="#conteudo" id="skipLink">Pular para o conteúdo</a><div class="app">
 <header><div class="brand"><div class="brand-icon">∮</div><div><strong>Atlas Vetorial</strong><small>Cálculo II · Edição de desenvolvimento 3.0</small></div></div><div id="projectBar"><button aria-pressed="true" id="projectHomeBtn" type="button">Roteiro do projeto</button><button aria-pressed="false" id="projectLabBtn" type="button">Abrir laboratório</button><span class="project-breadcrumb" id="projectBreadcrumb"></span></div><details id="activityMenu"><summary>Atividades (9)</summary><div class="topbar-drop"><p class="drop-hint">Vai direto aos controles da atividade no laboratório.</p><div class="activity-list" id="activityList"></div></div></details><details id="projectIndex"><summary>Módulos (14)</summary><div class="topbar-drop"><div class="v23-search"><label for="v23Search">Encontrar módulo</label><input aria-label="Filtrar módulos" id="v23Search" placeholder="Ex.: Green, gradiente, integrais…" type="search"/><button class="minor-btn" id="v23ClearSearch" type="button">Limpar</button><small aria-live="polite" id="v23SearchCount">14 módulos</small></div><nav aria-label="Módulos" id="mainNav">
 <span class="v17-navgroup">I · Curvas, campos e trabalho</span>
 <button class="nav-btn active" data-tab="fields" type="button"><span class="num">01</span>Campos vetoriais</button>
@@ -193,16 +193,18 @@ input[type=text],input[type=number],select{display:block;width:100%;background:#
 <button class="nav-btn" data-tab="green" type="button"><span class="num new">12</span>Teorema de Green</button>
 <button class="nav-btn" data-tab="stokes" type="button"><span class="num new">13</span>Teorema de Stokes</button>
 <button class="nav-btn" data-tab="gauss" type="button"><span class="num new">14</span>Teorema de Gauss</button>
-</nav></div></details><details id="projectGuides"><summary>Roteiros de aula</summary><div class="topbar-drop"><section aria-label="Roteiros guiados para aulas" class="guided-toolbar" id="guidedToolbar">
-<div class="guided-heading"><span class="guided-spark">✦</span><div><strong>Roteiros de aula</strong><small>Demonstrações matemáticas passo a passo</small></div></div>
+</nav></div></details><details id="projectGuides"><summary>Aulas guiadas</summary><div class="topbar-drop"><section aria-label="Roteiros guiados para aulas" class="guided-toolbar" id="guidedToolbar">
+<div class="guided-heading"><span class="guided-spark">✦</span><div><strong>Aulas guiadas</strong><small>O laboratório monta cada passo e diz o que observar</small></div></div>
 <select aria-label="Selecione um roteiro didático" id="guidedLesson"><option value="">Escolher experiência...</option><option value="divergence">Fontes, sumidouros e divergente</option><option value="curl">Rotacional e circulação</option><option value="conservative">Potenciais e independência de caminhos</option></select>
 <div class="guided-controls"><button class="minor-btn" id="guidedPrev" type="button">← Anterior</button><span class="guided-counter" id="guidedCounter">Selecione um roteiro</span><button class="primary-btn" id="guidedNext" type="button">Próxima →</button><button class="minor-btn" id="guidedPlayback" type="button">❚❚ Pausar</button></div>
-<p class="guided-explanation" id="guidedExplanation">Escolha um roteiro para que o laboratório configure os campos e proponha comparações sucessivas.</p>
-</section></div></details><div class="global-search" id="globalSearch" role="search"><input aria-autocomplete="list" aria-controls="globalSearchResults" aria-label="Buscar atividades, módulos e controles" autocomplete="off" id="globalSearchInput" placeholder="Buscar… ex.: orientação, anel, fluxo" type="search"/><kbd class="gs-key">/</kbd><div class="gs-results" hidden id="globalSearchResults" role="listbox"></div></div><div class="header-right"><span class="pill">2D + 3D · sem bibliotecas externas</span><button class="minor-btn" id="lessonExample" type="button">Abrir exemplo da aula ↗</button></div></header>
+<p class="guided-explanation" id="guidedExplanation">Escolha uma aula: o laboratório configura o campo e propõe comparações, um passo de cada vez.</p><button class="minor-btn" id="lessonExample" type="button">Exemplo pronto: integral de linha num zigue-zague</button>
+</section></div></details><div class="global-search" id="globalSearch" role="search"><input aria-autocomplete="list" aria-controls="globalSearchResults" aria-label="Buscar atividades, módulos e controles" autocomplete="off" id="globalSearchInput" placeholder="Buscar… ex.: orientação, anel, fluxo" type="search"/><kbd class="gs-key">/</kbd><div class="gs-results" hidden id="globalSearchResults" role="listbox"></div></div><div class="header-right"><span class="pill">2D + 3D · sem bibliotecas externas</span></div></header>
 
 
-<section id="projectHome" aria-label="Roteiro do projeto"><div class="project-hero"><div><div class="project-eyebrow">Cálculo II · Engenharia da Computação</div><h1>Nove atividades. Um laboratório.</h1><p>Duas equipes, nove dias, mesma edição-base. Investigue, desenvolva e valide as experiências de cálculo vetorial.</p><button class="project-action" id="projectStart" type="button">Explorar laboratório →</button></div><div class="project-progress"><small>Progresso declarado pela equipe</small><b id="projectCount"></b><progress id="projectProgress" max="9" value="0" aria-label="Atividades marcadas como concluídas"></progress><small>Não é certificação automática nem nota.</small></div></div><div class="p3-work"><aside class="p3-sidebar"><label for="p3Filter">Filtrar atividades</label><select id="p3Filter"><option value="all">Todas</option><option value="todo">A investigar</option><option value="doing">Em desenvolvimento</option><option value="tested">Testadas pela equipe</option></select><div id="p3Tasks"></div></aside><main id="p3Detail" class="p3-detail" aria-label="Atividade selecionada"></main></div><section class="project-log"><h2>Diário e evidências da equipe</h2><label for="p3Team">Identificação da equipe</label><input id="p3Team" type="text" maxlength="100" placeholder="Equipe e integrantes"><label for="projectNotes">Notas gerais, decisões e limitações</label><textarea id="projectNotes" placeholder="Registre decisões de arquitetura, testes e integração..."></textarea><small id="projectStorage"></small><div class="project-actions"><button class="project-action" id="projectExport" type="button">Exportar diário JSON</button><button class="project-action" id="p3CSV" type="button">Exportar testes CSV</button><button class="project-action" id="projectImport" type="button">Importar diário</button><input id="projectFile" type="file" accept=".json,application/json" hidden><span id="projectMessage" role="status"></span></div></section></section><div class="first-tip" id="firstTip" hidden><span><b>Como usar:</b> escolha a atividade em <b>Atividades</b> no topo. Os controles dela ficam logo abaixo do gráfico; os painéis dos lados são do módulo. Arraste o gráfico para mover ou girar e use a roda do mouse para zoom. Para achar qualquer coisa (atividade, módulo ou controle), use a busca do topo ou a tecla <kbd>/</kbd>.</span><button class="minor-btn" id="firstTipClose" type="button">Entendi</button></div><section id="projectContext" hidden><strong id="projectModuleTitle"></strong><small id="projectModuleTasks"></small><div class="project-links" id="projectRelated"></div></section>
-<div class="workspace">
+<section id="projectHome" aria-label="Roteiro do projeto" role="main"><div class="project-hero"><div><div class="project-eyebrow">Cálculo II · Engenharia da Computação</div><h1>Cálculo vetorial que você pode mexer.</h1>
+<p>Campos, integrais e os teoremas de Green, Stokes e Gauss em gráficos interativos. Escolha por onde começar:</p>
+<div class="start-paths"><button class="start-path start-main" id="startFirst" type="button"><b>Começar pela atividade 1</b><small>Campos no plano: o ponto de partida mais simples.</small></button><button class="start-path" id="startGuided" type="button"><b>Fazer uma aula guiada</b><small>O laboratório monta cada passo e diz o que observar.</small></button><button class="start-path" id="projectStart" type="button"><b>Explorar livremente</b><small>Os 14 módulos, sem roteiro.</small></button></div></div><div class="project-progress"><small>Progresso declarado pela equipe</small><b id="projectCount"></b><progress id="projectProgress" max="9" value="0" aria-label="Atividades marcadas como concluídas"></progress><small>Não é certificação automática nem nota.</small></div></div><div class="p3-work"><aside class="p3-sidebar"><label for="p3Filter">Filtrar atividades</label><select id="p3Filter"><option value="all">Todas</option><option value="todo">A investigar</option><option value="doing">Em desenvolvimento</option><option value="tested">Testadas pela equipe</option></select><div id="p3Tasks"></div></aside><article id="p3Detail" class="p3-detail" aria-label="Atividade selecionada" tabindex="-1"></article></div><details class="project-log" id="projectLog"><summary><h2>Diário da equipe</h2><small>Identificação, notas gerais, exportar e importar</small></summary><label for="p3Team">Identificação da equipe</label><input id="p3Team" type="text" maxlength="100" placeholder="Equipe e integrantes"><label for="projectNotes">Notas gerais, decisões e limitações</label><textarea id="projectNotes" placeholder="Registre decisões de arquitetura, testes e integração..."></textarea><small id="projectStorage"></small><div class="project-actions"><button class="project-action" id="projectExport" type="button">Exportar diário JSON</button><button class="project-action" id="p3CSV" type="button">Exportar testes CSV</button><button class="project-action" id="projectImport" type="button">Importar diário</button><input id="projectFile" type="file" accept=".json,application/json" hidden><span id="projectMessage" role="status"></span></div></details></section><div class="first-tip" id="firstTip" hidden><ol class="tip-steps"><li><b>Escolha</b> uma atividade ou um módulo no topo.</li><li><b>Mude</b> os controles do painel de configuração e, nas atividades, os que ficam abaixo do gráfico.</li><li><b>Leia</b> os valores em Exploração matemática.</li></ol><p class="tip-more">Arraste o gráfico para mover ou girar; para zoom, use <kbd>Ctrl</kbd> + roda ou os botões + e −. Para achar qualquer coisa, aperte <kbd>/</kbd>.</p><button class="minor-btn" id="firstTipClose" type="button">Entendi</button></div><section id="projectContext" hidden><h1 id="projectModuleTitle"></h1><small id="projectModuleTasks"></small><div class="project-links" id="projectRelated"></div></section><section class="lesson-dock" id="lessonDock" aria-label="Aula guiada em andamento" hidden></section>
+<div class="workspace" id="conteudo" role="main" aria-label="Laboratório" tabindex="-1">
 <aside class="panel side" id="controls">
 <div class="section-head"><span class="symbol">⚙</span><h2 id="controlsTitle">Configuração do campo</h2></div>
 <p class="sub" id="controlsDesc">Escolha um campo clássico ou digite suas componentes.</p>
@@ -781,7 +783,7 @@ function updateLegend(){let legend='';if(state.tab==='fields')legend='<span><i s
  if(state.tab==='divergence')legend='<span><i style="background:var(--cyan)"></i>Campo F</span><span><i style="background:var(--orange)"></i>Caixa de fluxo</span>';
  if(state.tab==='curl')legend='<span><i style="background:var(--orange)"></i>Círculo orientado</span><span><i style="background:#d5a2ff"></i>rot F em ℝ³</span>';
  if(state.tab==='conservative')legend='<span><i style="background:var(--cyan)"></i>Trajeto direto</span><span><i style="background:var(--orange)"></i>Trajeto via C</span><span><i style="background:#af98fd"></i>Curvas de nível</span>';
- el('legend').innerHTML=legend+'<span class="hint">Arrastar · girar/mover &nbsp; | &nbsp; scroll · zoom</span>';
+ el('legend').innerHTML=legend+'<span class="hint">Arrastar · mover ou girar &nbsp; | &nbsp; Ctrl + roda · zoom</span>';
  const is3=detectDim()===3;el('modeLabel').textContent=(is3?'ℝ³':'ℝ²')+' · '+({fields:'Campo vetorial',curves:'Curva e reparametrização',surfaces:'Superfície parametrizada',integrals:'Integrais de linha',surfaceIntegrals:'Integrais de superfície',green:'Teorema de Green',stokes:'Teorema de Stokes',gauss:'Teorema de Gauss',divergence:'Divergência e fontes',curl:'Rotacional e circulação',conservative:'Potenciais e trabalhos',material:'Fluxo de regiões e jacobiano'}[state.tab]);}
 function updateAll(){setError();try{compileField();compileCurve();compileSurface();if(state.tab==='integrals')calculateIntegral();else lastIntegral=null;if(isAnalysisTab())analysisCompute();else analysis.result=null;if(['surfaceIntegrals','green','stokes','gauss'].includes(state.tab))calculateTheorem();else theorem.result=null;updateInfo();updateLegend();render();renderCharts();}catch(e){theorem.result=null;analysis.result=null;el('mathContent').innerHTML='';render();setError(e.message);}}
 function setTab(tab){
@@ -2477,7 +2479,7 @@ const PROJECT_ACTIVITIES=[
 const $=id=>document.getElementById(id), D=PROJECT_ACTIVITIES;
 const names={fields:'Campos',curves:'Curvas',scalarCurtain:'Integral escalar',integrals:'Integrais de linha',conservative:'Conservativos',electric:'Potencial elétrico',divergence:'Divergente',curl:'Rotacional',material:'Fluxo material',surfaces:'Superfícies',surfaceIntegrals:'Fluxo e área',green:'Green',stokes:'Stokes',gauss:'Gauss'};
 const labels={todo:'A investigar',doing:'Em desenvolvimento',tested:'Testada pela equipe'};
-const storage='atlas-projeto-v3-diario';let active='1', persistent=true;
+const storage='atlas-projeto-v3-diario';let active='1', persistent=true, recordOpen=false;
 const blankTest=()=>({case:'',expected:'',actual:'',tolerance:'',evidence:''});
 const blank=()=>({status:'todo',checks:[false,false,false],owner:'',notes:'',tests:[blankTest(),blankTest()]});
 const string=(x,max=10000)=>typeof x==='string'?x.slice(0,max):'';
@@ -2503,7 +2505,7 @@ function field(label,value,change,{type='text',multiline=false}={}){let l=node('
 function numeric(t){if(!String(t).trim())return NaN;return Number(String(t).trim().replace(',','.'))}
 function testResult(t){let a=numeric(t.expected),b=numeric(t.actual),tol=numeric(t.tolerance);if(![a,b,tol].every(Number.isFinite)||tol<0)return 'Preencha valores numéricos e tolerância ≥ 0.';let err=Math.abs(a-b);return `Erro absoluto: ${err.toPrecision(5)} · ${err<=tol?'dentro':'fora'} da tolerância declarada`}
 function testRow(a,v,t,i){let row=node('section',null,'p3-test');let top=node('div',null,'p3-testhead');top.append(node('b','Caso '+(i+1)));if(v.tests.length>2)top.append(button('Remover',()=>{v.tests.splice(i,1);persist();renderDetail()},'p3-mini'));row.append(top);let result=node('output',testResult(t),'p3-testresult');const update=(k,val)=>{t[k]=val;result.textContent=testResult(t);persist()};row.append(field('Parâmetros e grandeza testada',t.case,x=>update('case',x)),node('div',null,'p3-testgrid'));let grid=row.lastElementChild;for(let [k,l] of [['expected','Analítico'],['actual','Computacional'],['tolerance','Tolerância absoluta']])grid.append(field(l,t[k],x=>update(k,x)));row.append(result,field('Evidência / arquivo / justificativa',t.evidence,x=>update('evidence',x),{multiline:true}));return row}
-function renderDetail(){let host=$('p3Detail');host.replaceChildren();let a=D.find(x=>x.id===active);if(!a){host.append(node('p','Nenhuma atividade corresponde ao filtro.'));return}let v=diary.activities[a.id];let head=node('div',null,'p3-detailhead');head.append(node('div','Desafio '+a.challenge+' · atividade '+a.id+' de 9','project-eyebrow'),node('h2',a.title),node('div',a.formula,'project-formula'));host.append(head);for(let [title,txt] of [['Investigue matematicamente',a.math],['Desenvolva no laboratório',a.build],['Casos de referência',a.cases]]){let sec=node('section',null,'p3-section');sec.append(node('h3',title),node('p',txt));host.append(sec)}let open=button('Abrir a atividade '+a.id+' no laboratório →',()=>goActivity('atividade-'+a.id),'project-action p3-open');host.append(open);let tools=node('div',null,'project-links');tools.append(node('small','Módulos usados:'));a.modules.forEach(t=>tools.append(link(t)));host.append(tools);let sec=node('section',null,'p3-section');sec.append(node('h3','Critérios de aceitação'),node('p','Marque apenas o que a equipe demonstrou; não é uma validação automática.'));a.criteria.forEach((txt,i)=>{let l=node('label',null,'p3-check'),c=node('input');c.type='checkbox';c.checked=v.checks[i];c.onchange=()=>{v.checks[i]=c.checked;persist()};l.append(c,node('span',txt));sec.append(l)});let meta=node('div',null,'p3-meta'),l=node('label','Situação'),sel=node('select');sel.dataset.task=a.id;for(let [k,txt] of Object.entries(labels)){let op=node('option',txt);op.value=k;sel.append(op)}sel.value=v.status;sel.onchange=()=>{v.status=sel.value;persist();renderTasks()};l.append(sel);meta.append(l,field('Responsáveis',v.owner,x=>{v.owner=x;persist()}));sec.append(meta,field('Mudanças, decisões e limitações da atividade',v.notes,x=>{v.notes=x;persist()},{multiline:true}));host.append(sec);let tests=node('section',null,'p3-section');tests.append(node('h3','Validação matemática'),node('p','Registre pelo menos dois casos. Valores são preenchidos pela equipe; a comparação abaixo verifica apenas a diferença numérica declarada, não o cálculo matemático. Para vetores, registre uma componente por caso ou a norma do erro e documente o método.'));for(let [i,t] of v.tests.entries())tests.append(testRow(a,v,t,i));if(v.tests.length<30)tests.append(button('+ Adicionar caso de teste',()=>{v.tests.push(blankTest());persist();renderDetail()},'p3-mini'));host.append(tests);let nav=node('div',null,'p3-next');if(+a.id>1)nav.append(button('← Atividade anterior',()=>selectTask(String(+a.id-1))));if(+a.id<9)nav.append(button('Próxima atividade →',()=>selectTask(String(+a.id+1))));host.append(nav)}
+function renderDetail(){let host=$('p3Detail');host.replaceChildren();let a=D.find(x=>x.id===active);if(!a){host.append(node('p','Nenhuma atividade corresponde ao filtro.'));return}let v=diary.activities[a.id];let head=node('div',null,'p3-detailhead');head.append(node('div','Desafio '+a.challenge+' · atividade '+a.id+' de 9','project-eyebrow'),node('h2',a.title),node('div',a.formula,'project-formula'));host.append(head);for(let [title,txt] of [['Investigue matematicamente',a.math],['Desenvolva no laboratório',a.build],['Casos de referência',a.cases]]){let sec=node('section',null,'p3-section');sec.append(node('h3',title),node('p',txt));host.append(sec)}let open=button('Abrir a atividade '+a.id+' no laboratório →',()=>goActivity('atividade-'+a.id),'project-action p3-open');host.append(open);let tools=node('div',null,'project-links');tools.append(node('small','Módulos usados:'));a.modules.forEach(t=>tools.append(link(t)));host.append(tools);let rec=node('details',null,'p3-record');rec.open=recordOpen;rec.addEventListener('toggle',()=>{recordOpen=rec.open});let rsum=node('summary'),casos=v.tests.filter(t=>Object.values(t).some(Boolean)).length;rsum.append(node('span','Registro da equipe','p3-record-title'),node('small',labels[v.status]+' · '+v.checks.filter(Boolean).length+' de '+a.criteria.length+' critérios · '+casos+' casos registrados'));rec.append(rsum);host.append(rec);let sec=node('section',null,'p3-section');sec.append(node('h3','Critérios de aceitação'),node('p','Marque apenas o que a equipe demonstrou; não é uma validação automática.'));a.criteria.forEach((txt,i)=>{let l=node('label',null,'p3-check'),c=node('input');c.type='checkbox';c.checked=v.checks[i];c.onchange=()=>{v.checks[i]=c.checked;persist()};l.append(c,node('span',txt));sec.append(l)});let meta=node('div',null,'p3-meta'),l=node('label','Situação'),sel=node('select');sel.dataset.task=a.id;for(let [k,txt] of Object.entries(labels)){let op=node('option',txt);op.value=k;sel.append(op)}sel.value=v.status;sel.onchange=()=>{v.status=sel.value;persist();renderTasks()};l.append(sel);meta.append(l,field('Responsáveis',v.owner,x=>{v.owner=x;persist()}));sec.append(meta,field('Mudanças, decisões e limitações da atividade',v.notes,x=>{v.notes=x;persist()},{multiline:true}));rec.append(sec);let tests=node('section',null,'p3-section');tests.append(node('h3','Validação matemática'),node('p','Registre pelo menos dois casos. Valores são preenchidos pela equipe; a comparação abaixo verifica apenas a diferença numérica declarada, não o cálculo matemático. Para vetores, registre uma componente por caso ou a norma do erro e documente o método.'));for(let [i,t] of v.tests.entries())tests.append(testRow(a,v,t,i));if(v.tests.length<30)tests.append(button('+ Adicionar caso de teste',()=>{v.tests.push(blankTest());persist();renderDetail()},'p3-mini'));rec.append(tests);let nav=node('div',null,'p3-next');if(+a.id>1)nav.append(button('← Atividade anterior',()=>selectTask(String(+a.id-1))));if(+a.id<9)nav.append(button('Próxima atividade →',()=>selectTask(String(+a.id+1))));host.append(nav)}
 function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=node('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function sync(){ $('p3Team').value=diary.team;$('projectNotes').value=diary.notes;renderTasks();persist()}
 $('p3Filter').onchange=renderTasks;$('p3Team').oninput=()=>{diary.team=$('p3Team').value;persist()};$('projectNotes').oninput=()=>{diary.notes=$('projectNotes').value;persist()};$('projectExport').onclick=()=>download('atlas-diario-v3.json',JSON.stringify(diary,null,2),'application/json');
@@ -3894,9 +3896,12 @@ window.atlasValid = (() => {
       if (text !== undefined) e.textContent = text;
       return e;
     };
-    const wrap = mk('section', 'av-valid');
+    // Recolhida por padrão: o resumo ("7 de 7 casos passam") fica à vista e a tabela abre num clique.
+    const wrap = mk('details', 'av-valid');
+    const head = mk('summary', 'av-valid-head');
     const title = mk('h3', 'av-valid-title', `Validação · ${entry.title}`);
     const summary = mk('p', 'av-valid-summary');
+    const scroll = mk('div', 'av-valid-scroll');
     const tbl = mk('table', 'av-valid-table');
     const thead = mk('thead');
     const hr = mk('tr');
@@ -3904,7 +3909,9 @@ window.atlasValid = (() => {
     thead.appendChild(hr);
     const tbody = mk('tbody');
     tbl.append(thead, tbody);
-    wrap.append(title, summary, tbl);
+    head.append(title, summary);
+    scroll.appendChild(tbl);
+    wrap.append(head, scroll);
     root.appendChild(wrap);
 
     const listeners = [];
@@ -7229,6 +7236,7 @@ if(tip){$('firstTipClose').addEventListener('click',()=>{tip.hidden=true;try{loc
 (()=>{'use strict';
 const $=id=>document.getElementById(id),P=window.atlasProjeto;if(!P)return;
 const PANEL_TAB={panelFields:'fields',panelCurves:'curves',panelSurfaces:'surfaces',panelIntegrals:'integrals',panelScalarCurtain:'scalarCurtain',panelSurfaceIntegrals:'surfaceIntegrals',panelGreen:'green',panelStokes:'stokes',panelGauss:'gauss',panelAnalysisCommon:'divergence',panelDivergence:'divergence',panelCurl:'curl',panelConservative:'conservative',panelElectric:'electric',panelMaterial:'material'};
+const VISIVEIS=3;// seções sempre à vista em cada painel
 const SECT='.group,.v10-lab,.v9-editor,.explore-strip,.v13-lab';
 const TITLE='.group-title,.v9-title,strong,h3,h4,[class*=title],[class*=head]';
 const text=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
@@ -7250,15 +7258,28 @@ for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
     const toggle=()=>{const open=el.classList.contains('cg-collapsed');set(open);saved[key]=open;save()};
     first.addEventListener('click',e=>{if(e.target.closest('input,select,button,a,textarea'))return;toggle()});
     first.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
-    sections.push({panel,el,title:text(first).replace(/^[^\p{L}\p{N}]+/u,''),key,set});
+    sections.push({panel,el,title:text(first).replace(/^[^\p{L}\p{N}]+/u,''),key,set,extra:idx>=VISIVEIS});
   }
+}
+/* ---------- Mais controles ----------
+   Cada painel mostra só as primeiras seções; o resto fica atrás de "Mais controles (N)",
+   para quem chega não encarar 30 controles de uma vez. A escolha fica salva por painel. */
+const MKEY='atlas-v3-mais';let more={};try{more=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
+const panelMore=new Map();
+for(const panel of new Set(sections.map(x=>x.panel))){
+  const mine=sections.filter(x=>x.panel===panel),extras=mine.filter(x=>x.extra);if(!extras.length)continue;
+  const b=document.createElement('button');b.type='button';b.className='cg-more';
+  const show=on=>{for(const x of extras)x.el.classList.toggle('cg-hidden',!on);b.setAttribute('aria-expanded',String(on));
+    b.textContent=on?'Menos controles':'Mais controles ('+extras.length+')';b.title=on?'Esconder as seções extras deste painel':'Mostrar: '+extras.map(x=>x.title).join(', ')};
+  b.addEventListener('click',()=>{const on=b.getAttribute('aria-expanded')!=='true';show(on);more[panel.id]=on;try{localStorage.setItem(MKEY,JSON.stringify(more))}catch(e){}if(on)extras[0].el.querySelector('.cg-title')?.focus()});
+  mine[VISIVEIS-1].el.after(b);show(more[panel.id]===true);panelMore.set(panel,show);
 }
 // "Abrir tudo / Fechar tudo" para os painéis visíveis.
 const desc=$('controlsDesc');
 if(desc&&sections.length){
   const bar=document.createElement('div');bar.className='cg-bar';
   const mk=(label,open)=>{const b=document.createElement('button');b.type='button';b.className='cg-all';b.textContent=label;
-    b.addEventListener('click',()=>{for(const s of sections)if(!s.panel.classList.contains('hide')){s.set(open);saved[s.key]=open}save()});return b};
+    b.addEventListener('click',()=>{for(const s of sections)if(!s.panel.classList.contains('hide')){if(open&&s.extra)panelMore.get(s.panel)?.(true);s.set(open);saved[s.key]=open}save()});return b};
   bar.append(mk('Abrir tudo',true),mk('Fechar tudo',false));desc.after(bar);
 }
 
@@ -7315,6 +7336,7 @@ function reveal(en,hit){
   // O painel de análise é comum a divergente, rotacional e conservativos: não trocar de módulo se já estiver num deles.
   const shared=en.section.panel.id==='panelAnalysisCommon'&&['divergence','curl','conservative'].includes(P.currentModule);
   if((P.currentModule!==en.tab&&!shared)||document.body.classList.contains('project-home'))P.go(shared?P.currentModule:en.tab);
+  if(en.section.extra)panelMore.get(en.section.panel)?.(true);
   en.section.set(true);saved[en.section.key]=true;save();
   setTimeout(()=>{let target=hit?.e||en.section.el;if(target.tagName==='OPTION')target=target.closest('select')||en.section.el;
     target.scrollIntoView({block:'center'});const f=target.closest('label,.component,select')||target;
@@ -7356,6 +7378,174 @@ input.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{if(!box.contains(e.target))list.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;
   if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();input.focus();input.select()});
+})();
+</script>
+<style>/* Uso simples e acessível: caminhos da página inicial, dica em passos, aula guiada fixa,
+   seções extras escondidas, validação recolhida, alvos maiores e leitura confortável. */
+
+/* Atalho de teclado: aparece só quando recebe foco. */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:#0e3d3f;color:#e6fffb;border:2px solid #5fe0d3;border-radius:9px;padding:10px 14px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+
+/* Página inicial: três caminhos, o primeiro em destaque. */
+.start-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;max-width:760px}
+.start-path{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:13px 15px;border-radius:12px;border:1px solid #39576d;background:#11233a;color:#e3f0f9;cursor:pointer;min-height:76px;transition:background .18s,border-color .18s,transform .12s}
+.start-path b{font-size:14.5px;font-weight:700}
+.start-path small{font-size:12.5px;color:#a9c3d3;line-height:1.4}
+.start-path:hover{background:#163450;border-color:#58d8cb}
+.start-path:active{transform:translateY(1px)}
+.start-path.start-main{background:#145150;border-color:#5fe0d3}
+.start-path.start-main small{color:#c9f3ec}
+.start-path.start-main:hover{background:#186260}
+@media(max-width:760px){.start-paths{grid-template-columns:1fr}.start-path{min-height:0}}
+
+/* Registro da equipe e diário: recolhidos, com resumo à vista. */
+.p3-record,.project-log{border:1px solid #30475e;border-radius:12px;background:#111e30;margin-top:14px}
+.p3-record>summary,.project-log>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:13px 16px;cursor:pointer;list-style:none;min-height:48px}
+.p3-record>summary::-webkit-details-marker,.project-log>summary::-webkit-details-marker{display:none}
+.p3-record>summary::before,.project-log>summary::before{content:'▸';color:#7fd8cf;transition:transform .15s;display:inline-block}
+.p3-record[open]>summary::before,.project-log[open]>summary::before{transform:rotate(90deg)}
+.p3-record-title,.project-log>summary h2{font-size:15px;font-weight:700;color:#d6eeef;margin:0}
+.p3-record>summary small,.project-log>summary small{color:#a9c3d3;font-size:12.5px;margin:0}
+.p3-record>.p3-section{padding:14px 16px;border-top:1px solid #263b50;border-bottom:0}
+.project-log{padding:0}
+.project-log>:not(summary){margin-left:16px;margin-right:16px}
+.project-log>.project-actions{margin-bottom:16px}
+
+/* Dica de primeira visita: três passos curtos. */
+.first-tip{align-items:flex-start;flex-wrap:wrap}
+.tip-steps{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none;counter-reset:passo;flex:1 1 520px}
+.tip-steps li{counter-increment:passo;display:flex;gap:8px;align-items:baseline;font-size:13.5px}
+.tip-steps li::before{content:counter(passo);flex:none;width:21px;height:21px;border-radius:50%;background:#2b5a2c;color:#e4ffd9;font-weight:700;font-size:12px;display:inline-grid;place-items:center;transform:translateY(-1px)}
+.tip-more{flex-basis:100%;order:3;margin:2px 0 0;color:#b9d6b0;font-size:12.5px}
+#firstTipClose{order:2;align-self:center}
+
+/* Título do módulo no laboratório (é o h1 da tela). */
+#projectContext h1{font-size:14px;margin:0;color:#d5fbf3;font-weight:700;letter-spacing:0}
+
+/* Aula guiada em andamento: faixa fixa abaixo do módulo. */
+.lesson-dock{max-width:1510px;margin:10px auto 0;padding:0 20px}
+.lesson-dock[hidden],body.project-home .lesson-dock{display:none!important}
+.guided-toolbar.docked{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0!important;border:1px solid #4f5f9a;background:#161d3a;border-radius:12px;padding:9px 14px}
+.guided-toolbar.docked .guided-heading small,.guided-toolbar.docked .guided-spark{display:none}
+.guided-toolbar.docked .guided-heading strong{font-size:13px;color:#c9d2ff}
+.guided-toolbar.docked select{flex:0 1 300px;width:auto;min-height:34px}
+.guided-toolbar.docked .guided-controls{flex:none;flex-wrap:nowrap}
+.guided-toolbar.docked .guided-explanation{flex:1 1 100%;order:5;margin:0;font-size:13.5px;line-height:1.5;color:#e3e8ff}
+.guided-counter{font-size:12.5px}
+.guided-toolbar.docked #lessonExample{display:none}
+.lesson-end{margin-left:auto}
+@media(max-width:800px){.lesson-dock{padding:0 10px}}
+
+/* Painel de controles: títulos à esquerda, junto da seta; alvos maiores. */
+.cg-title{justify-content:flex-start!important;align-items:center;min-height:34px;padding:4px 2px;margin-bottom:6px!important;border-radius:7px}
+.cg-title:hover{background:#ffffff0a}
+.cg-hidden{display:none!important}
+.cg-more{display:block;width:100%;margin:4px 0 12px;padding:10px 12px;border-radius:10px;border:1px dashed #3d6178;background:transparent;color:#9fe3da;font-weight:650;font-size:13px;cursor:pointer;text-align:center}
+.cg-more:hover{background:#12283a;border-style:solid}
+.cg-more[aria-expanded="true"]{color:#a9c3d3;border-color:#2d4258}
+.cg-all{min-height:28px;padding:4px 8px}
+
+/* Validação das atividades: resumo à vista, tabela num clique, rolagem lateral dentro do quadro. */
+.av-valid{padding:0}
+.av-valid>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:12px 14px;cursor:pointer;list-style:none}
+.av-valid>summary::-webkit-details-marker{display:none}
+.av-valid>summary::before{content:'▸';color:#7fd8cf;transition:transform .15s;display:inline-block}
+.av-valid[open]>summary::before{transform:rotate(90deg)}
+.av-valid>summary .av-valid-title{margin:0}
+.av-valid>summary .av-valid-summary{margin:0;font-size:12.5px}
+.av-valid-scroll{overflow-x:auto;padding:0 14px 12px}
+.av-valid-table td:first-child,.av-valid-table th:first-child{min-width:130px}
+
+/* Aviso de zoom quando a roda passa por cima do gráfico. */
+.wheel-hint{position:fixed;z-index:120;transform:translate(-50%,-50%);background:#0b1627ee;color:#e6f6ff;border:1px solid #3f6d80;border-radius:10px;padding:9px 13px;font-size:13px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:min(360px,80vw);text-align:center}
+.wheel-hint.on{opacity:1}
+
+/* Gráfico com foco de teclado visível. */
+#mainCanvas:focus-visible{outline:3px solid #5fe0d3;outline-offset:-3px}
+
+/* Leitura: nada abaixo de 12 px nos textos de apoio. */
+input[type=range]{min-height:24px}
+
+/* Celular: o gráfico vem antes dos controles, e a barra do topo ocupa menos. */
+@media(max-width:800px){
+  .workspace>.viz{order:-1}
+  .viz-top{flex-wrap:wrap;row-gap:8px}
+  .viz-title{flex:1 1 100%;white-space:normal}
+  .tip-more{display:none}
+  header .header-right{display:none}
+  .first-tip{padding:10px 12px}
+  .tip-steps li{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.start-path,.wheel-hint,.cg-title{transition:none}}
+
+/* Leitura: textos de apoio com no mínimo 12 px (havia rótulos de 10 e 11 px). */
+body .activity-text small,body .stat span,body .nav-btn .num,body .math-card .note,body .legend span,body .legend .hint,
+body #projectContext .project-links button,body .av-tag,body .guided-heading small,body .atv-legend,body .v23-search small,
+body .footer,body .tip-more kbd,body #projectModuleTasks,body .viz-tools .small-tool,body .canvas-label,body .v13-buttons button,
+body .v13-metric small,body .mini-chart strong,body .p3-navtext small,body .theorem-banner,body .v13-legend span,
+body .progress-figure label,body .progress-figure b,body .av-note,body .kpi small,body .atv-plot-title,body .help,
+body .analysis-note,body .v17-launch small,body .guided-counter{font-size:12px}
+html body .v13-buttons button,html body .v13-metric small,html body .legend2,html body .v19-launch small,html body .hint-note,
+html body .v13-check,html body .v13-note,html body .project-progress small,html body label>span,html body label>b{font-size:max(12px,1em)!important}
+</style><script>/* Uso simples e acessível: caminhos da página inicial, aula guiada sempre à vista, roda do mouse
+   que rola a página, teclado no gráfico e rótulos para leitores de tela. Só interface. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),P=window.atlasProjeto;if(!P)return;
+const home=()=>document.body.classList.contains('project-home');
+
+/* ---------- Página inicial: três caminhos ---------- */
+$('startFirst')?.addEventListener('click',()=>P.goActivity('atividade-1'));
+$('startGuided')?.addEventListener('click',()=>{const s=$('guidedLesson');if(!s)return;s.value=s.options[1].value;s.dispatchEvent(new Event('change'))});
+
+/* ---------- Aula guiada ----------
+   Com uma aula ativa, os passos saem do menu do topo (que fecha ao clicar no gráfico)
+   e ficam numa faixa logo abaixo do nome do módulo. "Encerrar aula" devolve tudo ao menu. */
+const dock=$('lessonDock'),bar=$('guidedToolbar'),sel=$('guidedLesson'),menuSpot=bar?.parentElement;
+if(dock&&bar&&sel&&menuSpot){
+  const end=document.createElement('button');end.type='button';end.className='minor-btn lesson-end';end.textContent='Encerrar aula';
+  end.addEventListener('click',()=>{sel.value='';sel.dispatchEvent(new Event('change'))});
+  const place=()=>{const on=!!sel.value;
+    if(on&&bar.parentElement!==dock){dock.append(bar);bar.append(end);$('projectGuides').open=false}
+    else if(!on&&bar.parentElement===dock){end.remove();menuSpot.append(bar)}
+    dock.hidden=!on;bar.classList.toggle('docked',on)};
+  sel.addEventListener('change',()=>requestAnimationFrame(place));
+}
+
+/* ---------- Gráfico principal ---------- */
+const cv=$('mainCanvas');
+if(cv){
+  // Roda do mouse rola a página; zoom só com Ctrl/⌘ + roda (a pinça do touchpad já chega com Ctrl).
+  const hint=document.createElement('div');hint.className='wheel-hint';hint.setAttribute('aria-hidden','true');
+  hint.textContent='Para dar zoom: Ctrl + roda do mouse, pinça no touchpad ou os botões + e −';document.body.append(hint);let timer=0;
+  document.addEventListener('wheel',e=>{if(e.target!==cv||e.ctrlKey||e.metaKey)return;e.stopPropagation();
+    const r=cv.getBoundingClientRect();hint.style.left=(r.left+r.width/2)+'px';hint.style.top=Math.max(r.top+40,Math.min(r.bottom-40,innerHeight/2))+'px';
+    hint.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>hint.classList.remove('on'),1500)},{capture:true,passive:true});
+
+  // Teclado: o gráfico entra na ordem de Tab; setas movem (ou giram em 3D), + e − dão zoom, 0 volta à vista inicial.
+  cv.tabIndex=0;cv.setAttribute('role','img');
+  const dim=()=>typeof detectDim==='function'?detectDim():2;
+  const label=()=>cv.setAttribute('aria-label','Gráfico do módulo '+(P.modules[P.currentModule]||'')+'. Com o gráfico em foco, as setas '+(dim()===3?'giram a figura':'movem a vista')+', + e − dão zoom e 0 volta à vista inicial.');
+  label();cv.addEventListener('focus',label);
+  cv.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;let used=true;
+    if(k.startsWith('Arrow')){const dx=k==='ArrowLeft'?-1:k==='ArrowRight'?1:0,dy=k==='ArrowUp'?-1:k==='ArrowDown'?1:0;
+      if(dim()===3){state.yaw+=dx*.12;state.pitch=Math.max(-1.48,Math.min(1.48,state.pitch+dy*.12))}
+      else{const step=e.shiftKey?80:24;state.panx-=dx*step;state.pany-=dy*step}render()}
+    else if(k==='+'||k==='='||e.code==='NumpadAdd')$('zoomIn')?.click();
+    else if(k==='-'||k==='_'||e.code==='NumpadSubtract')$('zoomOut')?.click();
+    else if(k==='0'||e.code==='Numpad0')$('resetView')?.click();
+    else used=false;
+    if(used)e.preventDefault()});
+  const prevSetTab=setTab;setTab=function(t){prevSetTab(t);label()};
+}
+
+/* ---------- Atalho "Pular para o conteúdo" ---------- */
+$('skipLink')?.addEventListener('click',e=>{e.preventDefault();const t=home()?$('p3Detail'):cv;t?.focus();t?.scrollIntoView({block:'center'})});
+
+/* ---------- Rótulos e movimento ---------- */
+$('fieldPreset')?.setAttribute('aria-label','Campos clássicos');
+// Quem pediu menos movimento ao sistema não recebe a animação local ligada por padrão.
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const a=$('v12AnimateLocal');if(a?.checked){a.checked=false;a.dispatchEvent(new Event('input'))}}
 })();
 </script>
 </body></html>
