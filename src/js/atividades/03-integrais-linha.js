@@ -107,7 +107,7 @@
   if (!window.atlasProjeto) return;
   window.atlasProjeto.register({ id: 'atividade-3', tab: 'curves', title: 'Atividade 3 · Integrais de linha e trabalho', mount });
 
-  const fmt = v => (!Number.isFinite(v) ? '—' : Math.abs(v) < 1e-12 ? '0' : String(Number(v.toPrecision(6))).replace('.', ','));
+  const fmt = v => (!Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-12 ? '0' : String(Number(v.toPrecision(6))).replace('.', ','));
 
   function mount(root) {
     const doc = root.ownerDocument;
@@ -226,7 +226,7 @@
 
     function drawStage() {
       const { g, w, h } = sizeCanvas(canvas, Math.min(Math.max(200, stage.clientWidth || 300), 440));
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
       const { curve, c, F, f } = data;
       const pts = Array.from({ length: 401 }, (_, k) => curve.at(k / 400));
       const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
@@ -241,7 +241,7 @@
         g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
         g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - 7 * ux + 4 * uy, y1 - 7 * uy - 4 * ux); g.lineTo(x1 - 7 * ux - 4 * uy, y1 - 7 * uy + 4 * ux); g.fill();
       };
-      g.strokeStyle = '#263c50'; g.lineWidth = 1;
+      g.strokeStyle = '#dadde0'; g.lineWidth = 1;
       const O = X([0, 0]); g.beginPath(); g.moveTo(0, O[1]); g.lineTo(w, O[1]); g.moveTo(O[0], 0); g.lineTo(O[0], h); g.stroke();
       if (F) {   // campo ao fundo
         const n = 13, cell = 2 * half / n;
@@ -249,29 +249,29 @@
           const p = [cx - half + (i + 0.5) * cell, cy - half + (j + 0.5) * cell], v = F(p), m = Math.hypot(...v);
           if (!(m > 1e-12) || !Number.isFinite(m)) continue;
           const [x0, y0] = X(p), L = cell * s * 0.38, ux = v[0] / m, uy = -v[1] / m;
-          g.strokeStyle = 'rgba(95,134,166,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + ux * L, y0 + uy * L); g.stroke();
+          g.strokeStyle = 'rgba(112,151,184,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + ux * L, y0 + uy * L); g.stroke();
         }
       }
       // curva colorida pela contribuição local (verde positiva, vermelha negativa)
       let lmax = 1e-12; const ls = pts.map((_, k) => { const v = data.local(k / 400); lmax = Math.max(lmax, Math.abs(v)); return v; });
       for (let k = 0; k < 400; k++) {
         const v = ls[k] / lmax, a = X(pts[k]), b = X(pts[k + 1]);
-        g.strokeStyle = v > 1e-9 ? `rgba(88,216,160,${0.35 + 0.65 * v})` : v < -1e-9 ? `rgba(255,123,123,${0.35 - 0.65 * v})` : '#8fb3c4';
+        g.strokeStyle = v > 1e-9 ? `rgba(88,216,160,${0.35 + 0.65 * v})` : v < -1e-9 ? `rgba(255,123,123,${0.35 - 0.65 * v})` : '#4c6e7e';
         g.lineWidth = 4; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke();
       }
       // orientação
       const mid = curve.at(0.62), dm = N.velocity(curve, 0.62);
-      arrow(mid, dm.map(x => x / Math.hypot(...dm)), '#c4e5ed', 0.18 * half);
+      arrow(mid, dm.map(x => x / Math.hypot(...dm)), '#343838', 0.18 * half);
       // partícula, tangente e projeção
       const p = curve.at(t), d = N.velocity(curve, t), sp = Math.hypot(...d);
-      if (sp > 1e-12) arrow(p, d.map(x => x / sp), '#ffb365', 0.35 * half);
+      if (sp > 1e-12) arrow(p, d.map(x => x / sp), '#995a00', 0.35 * half);
       if (F) {
         const v = F(p);
-        arrow(p, v, '#b5a4ff', 0.35 * half);
-        if (sp > 1e-12) { const T = d.map(x => x / sp), pr = v[0] * T[0] + v[1] * T[1]; arrow(p, T.map(x => x * pr), '#58d8cb', 0.35 * half); }
+        arrow(p, v, '#7562b7', 0.35 * half);
+        if (sp > 1e-12) { const T = d.map(x => x / sp), pr = v[0] * T[0] + v[1] * T[1]; arrow(p, T.map(x => x * pr), '#007d74', 0.35 * half); }
       }
-      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(...X(p), 5, 0, TAU); g.fill();
-      g.fillStyle = '#8fb3c4'; g.font = '11px system-ui';
+      g.fillStyle = '#171717'; g.beginPath(); g.arc(...X(p), 5, 0, TAU); g.fill();
+      g.fillStyle = '#4c6e7e'; g.font = '11px system-ui';
       g.fillText(reversed ? 'orientação invertida' : 'orientação original', 8, h - 8);
       g.textAlign = 'right';
       g.fillText(f ? 'cor: sinal de f(γ)‖γ′‖' : 'cor: sinal de F·γ′', w - 8, h - 8);
@@ -286,15 +286,15 @@
       const pad = 0.08 * (hi - lo); lo -= pad; hi += pad;
       const L = 40, Rm = 8, T = 8, B = 18;
       const X = x => L + (w - L - Rm) * x, Y = v => T + (h - T - B) * (hi - v) / (hi - lo);
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#263c50'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(w - Rm, Y(0)); g.moveTo(L, T); g.lineTo(L, h - B); g.stroke();
-      g.fillStyle = '#8fb3c4'; g.font = '10px system-ui'; g.fillText(fmt(hi), 2, T + 8); g.fillText(fmt(lo), 2, h - B); g.fillText('t', w - 14, h - 5);
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#dadde0'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(w - Rm, Y(0)); g.moveTo(L, T); g.lineTo(L, h - B); g.stroke();
+      g.fillStyle = '#4c6e7e'; g.font = '10px system-ui'; g.fillText(fmt(hi), 2, T + 8); g.fillText(fmt(lo), 2, h - B); g.fillText('t', w - 14, h - 5);
       for (const s of series.concat(extra || [])) {
         g.strokeStyle = s.color; g.lineWidth = 2; g.setLineDash(s.dash ? [5, 4] : []);
         g.beginPath(); s.x.forEach((x, k) => { const y = Y(s.y[k]); k ? g.lineTo(X(x), y) : g.moveTo(X(x), y); }); g.stroke();
       }
       g.setLineDash([]);
-      g.strokeStyle = '#ffffff'; g.beginPath(); g.moveTo(X(marker), T); g.lineTo(X(marker), h - B); g.stroke();
+      g.strokeStyle = '#171717'; g.beginPath(); g.moveTo(X(marker), T); g.lineTo(X(marker), h - B); g.stroke();
     }
 
     function setRead(rows) {
@@ -323,14 +323,14 @@
       else rows.push(['F(γ)·γ′', fmt(local(t))]);
       rows.push(['acumulada até t', fmt(acc)], ['integral total', fmt(res.value)]);
       if (c.mode === 'vetorial') rows.push(['partes + / −', `${fmt(pr.pos)} / ${fmt(pr.neg)}`]);
-      if (data.other) rows.push([`mesma integral em ${data.otherKind === 'g1' ? 'γ₁' : 'γ₂'}`, data.other.status === 'ok' ? fmt(data.other.value) : '—']);
+      if (data.other) rows.push([`mesma integral em ${data.otherKind === 'g1' ? 'γ₁' : 'γ₂'}`, data.other.status === 'ok' ? fmt(data.other.value) : 'n/d']);
       setRead(rows);
       drawStage();
-      const local1 = { x: S.t, y: S.local, color: '#58d8cb' };
-      const extra = data.f ? [{ x: S.t, y: S.t.map(s => data.f(curve.at(s))), color: '#ffb365', dash: true }] : [];
+      const local1 = { x: S.t, y: S.local, color: '#007d74' };
+      const extra = data.f ? [{ x: S.t, y: S.t.map(s => data.f(curve.at(s))), color: '#995a00', dash: true }] : [];
       tLocal.textContent = data.f ? 'Contribuição local: f(γ)‖γ′‖ (cheia) e f(γ) (tracejada)' : 'Contribuição local: F(γ(t))·γ′(t)';
       drawPlot(plotLocal, [local1], extra, t);
-      drawPlot(plotAcc, [{ x: S.t, y: S.acc, color: '#b5a4ff' }], null, t);
+      drawPlot(plotAcc, [{ x: S.t, y: S.acc, color: '#7562b7' }], null, t);
     }
 
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => draw()) : null;

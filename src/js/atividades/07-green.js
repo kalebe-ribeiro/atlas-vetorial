@@ -141,8 +141,8 @@
   if (!window.atlasProjeto) return;
   window.atlasProjeto.register({ id: 'atividade-7', tab: 'green', title: 'Atividade 7 · Green: circulação e fluxo', mount });
 
-  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? '—' : Math.abs(v) < 1e-10 ? '0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
-  const val = r => (!r ? '—' : r.status === 'ok' ? fmt(r.value) : r.status);
+  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-10 ? '0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
+  const val = r => (!r ? 'n/d' : r.status === 'ok' ? fmt(r.value) : r.status);
 
   function mount(root) {
     const doc = root.ownerDocument;
@@ -205,8 +205,8 @@
       cv.style.height = h + 'px';
       const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
       const half = 2.4, s = Math.min(w, h) / (2 * half), X = x => w / 2 + x * s, Y = y => h / 2 - y * s;
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#1c3044'; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.moveTo(X(0), 0); g.lineTo(X(0), h); g.stroke();
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#dee1e4'; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.moveTo(X(0), 0); g.lineTo(X(0), h); g.stroke();
       // células
       if (cl.status === 'ok') {
         const big = Math.max(1e-12, ...cl.cells.map(c => Math.abs(c.circ)));
@@ -216,11 +216,11 @@
           g.beginPath(); g.arc(X(reg.c[0]), Y(reg.c[1]), c.r1 * s, -c.t0, -c.t1, true);
           if (c.r0 > 0) g.arc(X(reg.c[0]), Y(reg.c[1]), c.r0 * s, -c.t1, -c.t0, false); else g.lineTo(X(reg.c[0]), Y(reg.c[1]));
           g.closePath(); g.fill();
-          g.setLineDash([3, 3]); g.strokeStyle = 'rgba(200,215,230,.35)'; g.lineWidth = 1; g.stroke(); g.setLineDash([]);
+          g.setLineDash([3, 3]); g.strokeStyle = 'rgba(59,61,63,.35)'; g.lineWidth = 1; g.stroke(); g.setLineDash([]);
         }
       }
       // campo
-      g.strokeStyle = 'rgba(95,134,166,.5)'; g.lineWidth = 1;
+      g.strokeStyle = 'rgba(112,151,184,.5)'; g.lineWidth = 1;
       const n = 17;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const p = [-half + (i + 0.5) * 2 * half / n, -half + (j + 0.5) * 2 * half / n], v = F(p), m = Math.hypot(...v);
@@ -230,16 +230,16 @@
       }
       // fronteira orientada
       const orient = (rho, ccw) => {
-        g.strokeStyle = '#e8f1f7'; g.lineWidth = 2; g.beginPath(); g.arc(X(reg.c[0]), Y(reg.c[1]), rho * s, 0, 2 * PI); g.stroke();
+        g.strokeStyle = '#222426'; g.lineWidth = 2; g.beginPath(); g.arc(X(reg.c[0]), Y(reg.c[1]), rho * s, 0, 2 * PI); g.stroke();
         for (let k = 0; k < 6; k++) {
           const th = 2 * PI * k / 6 + 0.3, p = [reg.c[0] + rho * Math.cos(th), reg.c[1] + rho * Math.sin(th)], tg = ccw ? [-Math.sin(th), Math.cos(th)] : [Math.sin(th), -Math.cos(th)];
           const bx = X(p[0]), by = Y(p[1]), ux = tg[0], uy = -tg[1];
-          g.fillStyle = '#e8f1f7'; g.beginPath(); g.moveTo(bx + 7 * ux, by + 7 * uy); g.lineTo(bx - 5 * ux + 4 * uy, by - 5 * uy - 4 * ux); g.lineTo(bx - 5 * ux - 4 * uy, by - 5 * uy + 4 * ux); g.fill();
+          g.fillStyle = '#222426'; g.beginPath(); g.moveTo(bx + 7 * ux, by + 7 * uy); g.lineTo(bx - 5 * ux + 4 * uy, by - 5 * uy - 4 * ux); g.lineTo(bx - 5 * ux - 4 * uy, by - 5 * uy + 4 * ux); g.fill();
         }
       };
       orient(reg.R, true);
       if (reg.r > 0) orient(reg.r, false);
-      if (!isF) { g.fillStyle = '#ff6e6e'; g.beginPath(); g.arc(X(0), Y(0), 4, 0, 2 * PI); g.fill(); }
+      if (!isF) { g.fillStyle = '#ce4046'; g.beginPath(); g.arc(X(0), Y(0), 4, 0, 2 * PI); g.fill(); }
 
       const rows = [
         ['∮ F·T ds (fronteira)', val(bd.circ)], ['∬ rot F dA (interior)', val(it.curl)],

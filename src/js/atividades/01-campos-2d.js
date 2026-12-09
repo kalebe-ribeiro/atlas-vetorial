@@ -247,8 +247,8 @@
       const { g, w, h } = sizeCanvas(canvas, Math.min(w0, 460));
       const s = Math.min(w, h) / (2 * view);
       const X = p => [w / 2 + p[0] * s, h / 2 - p[1] * s];
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#263c50'; g.lineWidth = 1;
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#dadde0'; g.lineWidth = 1;
       g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke();
       // campo
       const n = 17, F = fieldAt(prm), cell = 2 * view / n;
@@ -257,7 +257,7 @@
         const p = [-view + (i + 0.5) * cell, -view + (j + 0.5) * cell], v = F(p), m = Math.hypot(...v);
         fmax = Math.max(fmax, m); vecs.push([p, v, m]);
       }
-      g.strokeStyle = '#5f86a6'; g.fillStyle = '#5f86a6';
+      g.strokeStyle = '#7097b8'; g.fillStyle = '#7097b8';
       for (const [p, v, m] of vecs) {
         if (m < 1e-12) continue;
         const L = cell * s * 0.42 * (0.35 + 0.65 * m / fmax), u = [v[0] / m, -v[1] / m];
@@ -266,17 +266,17 @@
         g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - 4 * u[0] + 2.5 * u[1], y1 - 4 * u[1] - 2.5 * u[0]); g.lineTo(x1 - 4 * u[0] - 2.5 * u[1], y1 - 4 * u[1] + 2.5 * u[0]); g.fill();
       }
       // partículas
-      g.fillStyle = '#d9d0ff';
+      g.fillStyle = '#4c436a';
       for (const q of particles) { const [x, y] = X(q.p); g.fillRect(x - 1.3, y - 1.3, 2.6, 2.6); }
       // disco inicial
       const poly = (pts, close) => { g.beginPath(); pts.forEach((p, k) => { const [x, y] = X(p); k ? g.lineTo(x, y) : g.moveTo(x, y); }); if (close) g.closePath(); };
-      g.setLineDash([6, 5]); g.strokeStyle = '#9fb7c7'; g.lineWidth = 1.5; poly(states[0], true); g.stroke(); g.setLineDash([]);
+      g.setLineDash([6, 5]); g.strokeStyle = '#5d6062'; g.lineWidth = 1.5; poly(states[0], true); g.stroke(); g.setLineDash([]);
       // região atual
-      poly(cur, true); g.fillStyle = 'rgba(88,216,203,.22)'; g.fill(); g.strokeStyle = '#58d8cb'; g.lineWidth = 2; g.stroke();
+      poly(cur, true); g.fillStyle = 'rgba(0,125,116,.22)'; g.fill(); g.strokeStyle = '#007d74'; g.lineWidth = 2; g.stroke();
       // raio marcado (mostra o giro)
-      g.strokeStyle = '#ffb365'; g.lineWidth = 2; poly([center[0], center[1]], false); g.stroke();
-      g.strokeStyle = 'rgba(255,179,101,.45)'; g.lineWidth = 1; g.setLineDash([3, 4]); poly([centerStates[0][0], centerStates[0][1]], false); g.stroke(); g.setLineDash([]);
-      g.fillStyle = '#8fb3c4'; g.font = '11px system-ui';
+      g.strokeStyle = '#995a00'; g.lineWidth = 2; poly([center[0], center[1]], false); g.stroke();
+      g.strokeStyle = 'rgba(153,90,0,.45)'; g.lineWidth = 1; g.setLineDash([3, 4]); poly([centerStates[0][0], centerStates[0][1]], false); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#4c6e7e'; g.font = '11px system-ui';
       g.fillText(`janela ±${fmt(view)}`, 8, h - 8);
     }
 
@@ -288,16 +288,16 @@
       const pad = 0.08 * (hi - lo); lo -= pad; hi += pad;
       const L = 34, R = 8, T = 8, B = 20;
       const X = tt => L + (w - L - R) * tt / T_MAX, Y = v => T + (h - T - B) * (hi - v) / (hi - lo);
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#263c50'; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(w - R, Y(0)); g.moveTo(L, T); g.lineTo(L, h - B); g.stroke();
-      g.fillStyle = '#8fb3c4'; g.font = '10px system-ui';
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#dadde0'; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(w - R, Y(0)); g.moveTo(L, T); g.lineTo(L, h - B); g.stroke();
+      g.fillStyle = '#4c6e7e'; g.font = '10px system-ui';
       g.fillText(fmt(hi), 2, T + 8); g.fillText(fmt(lo), 2, h - B); g.fillText('0', 2, Y(0) + 3);
       g.fillText('t', w - R - 6, h - 6); g.fillText(String(T_MAX), w - R - 18, h - 6);
-      g.strokeStyle = '#ffb365'; g.lineWidth = 2;
+      g.strokeStyle = '#995a00'; g.lineWidth = 2;
       g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(T_MAX), Y(2 * prm.a * T_MAX)); g.stroke();
-      g.fillStyle = '#58d8cb';
+      g.fillStyle = '#007d74';
       series.forEach(([tt, A], k) => { if (k % 3 === 0) { g.beginPath(); g.arc(X(tt), Y(Math.log(A / A0)), 2.2, 0, 2 * PI); g.fill(); } });
-      g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(t), T); g.lineTo(X(t), h - B); g.stroke();
+      g.strokeStyle = '#171717'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(t), T); g.lineTo(X(t), h - B); g.stroke();
     }
 
     function setRead(rows) {

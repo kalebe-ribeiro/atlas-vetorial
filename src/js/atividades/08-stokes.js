@@ -110,7 +110,7 @@
   if (!window.atlasProjeto) return;
   window.atlasProjeto.register({ id: 'atividade-8', tab: 'stokes', title: 'Atividade 8 · Stokes: rotacional espacial e orientação', mount });
 
-  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? '—' : Math.abs(v) < 1e-9 ? '≈ 0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
+  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-9 ? '≈ 0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
   const fv = v => `(${v.map(x => (Math.abs(x) < 1e-9 ? '0' : fmt(x))).join('; ')})`;
 
   function mount(root) {
@@ -142,9 +142,9 @@
           if (m > 2) { const ux = dx / m, uy = dy / m; g.fillStyle = color; g.beginPath(); g.moveTo(...Bp); g.lineTo(Bp[0] - 9 * ux + 4 * uy, Bp[1] - 9 * uy - 4 * ux); g.lineTo(Bp[0] - 9 * ux - 4 * uy, Bp[1] - 9 * uy + 4 * ux); g.fill(); }
           if (label) { g.fillStyle = color; g.font = '600 12px system-ui'; g.fillText(label, Bp[0] + 4, Bp[1] - 4); }
         };
-        g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
+        g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
         const L = box * 0.95;
-        [[[L, 0, 0], 'x'], [[0, L, 0], 'y'], [[0, 0, L], 'z']].forEach(([e, n]) => { line([0, 0, 0], e, '#35526b'); g.fillStyle = '#8fb3c4'; g.font = '12px system-ui'; g.fillText(n, ...pr(e)); });
+        [[[L, 0, 0], 'x'], [[0, L, 0], 'y'], [[0, 0, L], 'z']].forEach(([e, n]) => { line([0, 0, 0], e, '#d2d5d8'); g.fillStyle = '#4c6e7e'; g.font = '12px system-ui'; g.fillText(n, ...pr(e)); });
         return { g, pr, line, arrow };
       };
       cam.destroy = () => { canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); };
@@ -222,14 +222,14 @@
       const box = Math.max(1.6, Math.hypot(...cfg.p) + cfg.R + 0.6);
       const V3 = cam1.begin(st1, box), g = V3.g;
       const ring = Array.from({ length: 73 }, (_, k) => r.edge.at(2 * PI * k / 72));
-      g.fillStyle = dk.sigma > 0 ? 'rgba(88,216,203,.2)' : 'rgba(255,120,140,.18)';
+      g.fillStyle = dk.sigma > 0 ? 'rgba(0,125,116,.2)' : 'rgba(196,67,91,.18)';
       g.beginPath(); ring.forEach((p, i) => (i ? g.lineTo : g.moveTo).apply(g, V3.pr(p))); g.closePath(); g.fill();
-      g.strokeStyle = '#58d8cb'; g.lineWidth = 1.6; g.stroke();
-      for (let k = 0; k < 6; k++) { const s = 2 * PI * k / 6 + 0.3, X = r.edge.at(s), d = r.edge.d(s); V3.arrow(X, mul(d, 0.3 / Math.max(1e-9, Math.hypot(...d))), '#58d8cb', null, 1.4); }
+      g.strokeStyle = '#007d74'; g.lineWidth = 1.6; g.stroke();
+      for (let k = 0; k < 6; k++) { const s = 2 * PI * k / 6 + 0.3, X = r.edge.at(s), d = r.edge.d(s); V3.arrow(X, mul(d, 0.3 / Math.max(1e-9, Math.hypot(...d))), '#007d74', null, 1.4); }
       const sc = 0.9 / Math.max(1, Math.hypot(...rot));
-      V3.arrow(cfg.p, mul(rot, sc), '#ff6e6e', 'rot');
-      V3.arrow(cfg.p, mul(n, 0.9), '#ffb365', dk.sigma > 0 ? 'n' : '−n');
-      V3.line(cfg.p, add(cfg.p, mul(n, dot(rot, n) * sc)), '#ff6e6e', 1.2, [4, 3]);
+      V3.arrow(cfg.p, mul(rot, sc), '#ce4046', 'rot');
+      V3.arrow(cfg.p, mul(n, 0.9), '#995a00', dk.sigma > 0 ? 'n' : '−n');
+      V3.line(cfg.p, add(cfg.p, mul(n, dot(rot, n) * sc)), '#ce4046', 1.2, [4, 3]);
       const cq = r.circ.value / r.area, fq = r.flux.value / r.area, loc = dot(rot, n);
       rowsTo(read1, [
         ['n (orientada)', fv(n)], ['rot F(p)', fv(rot)], ['rot F(p)·n (local)', fmt(loc)],
@@ -250,12 +250,12 @@
         const fr = N.frame(s, u0 + (u1 - u0) * 0.55, v0 + (v1 - v0) * 0.3);
         V3.arrow(s.at(u0 + (u1 - u0) * 0.55, v0 + (v1 - v0) * 0.3), mul(fr.n, 0.4), color, null, 1.8);
       };
-      wire(S.disco, 'rgba(88,216,203,.55)', 4, 12);
-      wire(S.hemisferio, 'rgba(196,168,255,.55)', 4, 12);
-      wire(S.paraboloide, 'rgba(255,179,101,.6)', 4, 12);
+      wire(S.disco, 'rgba(0,125,116,.55)', 4, 12);
+      wire(S.hemisferio, 'rgba(122,94,174,.55)', 4, 12);
+      wire(S.paraboloide, 'rgba(153,90,0,.6)', 4, 12);
       const ring = Array.from({ length: 73 }, (_, k) => rim(sf.R).at(2 * PI * k / 72));
-      for (let k = 0; k < 72; k++) V3.line(ring[k], ring[k + 1], '#e8f1f7', 2);
-      for (let k = 0; k < 4; k++) { const s = PI * k / 2 + 0.4; V3.arrow(rim(sf.R).at(s), mul(rim(sf.R).d(s), 0.3 / sf.R), '#e8f1f7', null, 1.5); }
+      for (let k = 0; k < 72; k++) V3.line(ring[k], ring[k + 1], '#222426', 2);
+      for (let k = 0; k < 4; k++) { const s = PI * k / 2 + 0.4; V3.arrow(rim(sf.R).at(s), mul(rim(sf.R).d(s), 0.3 / sf.R), '#222426', null, 1.5); }
       const cells = cellSum(name, prm, S.hemisferio, 3, 6);
       rowsTo(read2, [['∮ F·dr (borda)', fmt(t.borda.value)], ['∬ rot·n disco', fmt(t.disco.value)], ['∬ rot·n hemisfério', fmt(t.hemisferio.value)], ['∬ rot·n paraboloide', fmt(t.paraboloide.value)], ['Σ 18 células do hemisfério', fmt(cells)]]);
       const vals = [t.borda, t.disco, t.hemisferio, t.paraboloide].map(x => x.value), spread = Math.max(...vals) - Math.min(...vals);

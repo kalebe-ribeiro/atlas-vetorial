@@ -88,8 +88,8 @@
   if (!window.atlasProjeto) return;
   window.atlasProjeto.register({ id: 'atividade-4', tab: 'conservative', title: 'Atividade 4 · Potenciais, caminhos e singularidades', mount });
 
-  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? '—' : Math.abs(v) < 1e-10 ? '0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
-  const PATHS = [['direto', 'Direto A → B', '#58d8cb'], ['poli1', 'Poligonal A → (2, 0) → B', '#ffb365'], ['poli2', 'Poligonal A → (0, 1) → B', '#c4a8ff'], ['livre', 'Livre (x(t), y(t))', '#7ee08a']];
+  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-10 ? '0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
+  const PATHS = [['direto', 'Direto A → B', '#007d74'], ['poli1', 'Poligonal A → (2, 0) → B', '#995a00'], ['poli2', 'Poligonal A → (0, 1) → B', '#7a5eae'], ['livre', 'Livre (x(t), y(t))', '#128130']];
 
   function mount(root) {
     const doc = root.ownerDocument;
@@ -103,12 +103,12 @@
       const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
       const [x0, x1, y0, y1] = box, s = Math.min(w / (x1 - x0), h / (y1 - y0)), ox = (w - s * (x1 - x0)) / 2, oy = (h - s * (y1 - y0)) / 2;
       const X = x => ox + (x - x0) * s, Y = y => h - oy - (y - y0) * s;
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#1c3044'; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.moveTo(X(0), 0); g.lineTo(X(0), h); g.stroke();
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#dee1e4'; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.moveTo(X(0), 0); g.lineTo(X(0), h); g.stroke();
       return { g, w, h, X, Y, s, inv: (px, py) => [x0 + (px - ox) / s, y0 + (h - oy - py) / s] };
     }
     function arrows(V2, F, box, n = 16) {
-      const [x0, x1, y0, y1] = box, g = V2.g; g.strokeStyle = 'rgba(95,134,166,.45)'; g.lineWidth = 1;
+      const [x0, x1, y0, y1] = box, g = V2.g; g.strokeStyle = 'rgba(112,151,184,.45)'; g.lineWidth = 1;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const p = [x0 + (i + 0.5) * (x1 - x0) / n, y0 + (j + 0.5) * (y1 - y0) / n], v = F(p), m = Math.hypot(...v);
         if (!(m > 1e-12) || !Number.isFinite(m)) continue;
@@ -180,7 +180,7 @@
       const lam = st.lambda, F = fieldF(lam), box = [-0.6, 2.6, -0.6, 1.6], V2 = plane(cv1, st1, box), g = V2.g;
       expr.textContent = `F_λ = (2xy ${lam < 0 ? '+' : '−'} ${fmt(Math.abs(lam))}y, x² ${lam < 0 ? '−' : '+'} ${fmt(Math.abs(lam))}x)  ·  rot F_λ = 2λ = ${fmt(2 * lam)}`;
       if (Math.abs(lam) < 1e-12) {
-        g.strokeStyle = 'rgba(255,210,122,.25)'; g.lineWidth = 1;
+        g.strokeStyle = 'rgba(127,92,0,.25)'; g.lineWidth = 1;
         for (const lvl of [-1, -0.25, 0.25, 1, 2, 4, 6]) { g.beginPath(); let first = true; for (let k = 0; k <= 200; k++) { const x = box[0] + (box[1] - box[0]) * k / 200; if (Math.abs(x) < 0.05) { first = true; continue; } const y = lvl / (x * x); if (y < box[2] || y > box[3]) { first = true; continue; } if (first) g.moveTo(V2.X(x), V2.Y(y)); else g.lineTo(V2.X(x), V2.Y(y)); first = false; } g.stroke(); }
       }
       arrows(V2, F, box);
@@ -191,7 +191,7 @@
         try { const c = pathOf(k, [fx.value, fy.value]); drawCurve(V2, c, col); const w = N.lineWork(F, c); results[k] = w; rows.push([`W ${l}`, w.status === 'ok' ? fmt(w.value) : w.status]); }
         catch (e) { if (k === 'livre') freeErr = e.message; else throw e; }
       }
-      for (const [p, n] of [[A_PT, 'A'], [B_PT, 'B']]) { g.fillStyle = '#e8f1f7'; g.beginPath(); g.arc(V2.X(p[0]), V2.Y(p[1]), 4, 0, 2 * PI); g.fill(); g.font = '600 12px system-ui'; g.fillText(n, V2.X(p[0]) + 6, V2.Y(p[1]) - 6); }
+      for (const [p, n] of [[A_PT, 'A'], [B_PT, 'B']]) { g.fillStyle = '#222426'; g.beginPath(); g.arc(V2.X(p[0]), V2.Y(p[1]), 4, 0, 2 * PI); g.fill(); g.font = '600 12px system-ui'; g.fillText(n, V2.X(p[0]) + 6, V2.Y(p[1]) - 6); }
       if (Math.abs(lam) < 1e-12) rows.push(['potencial φ = x²y', 'φ(B) − φ(A) = ' + fmt(phi(B_PT) - phi(A_PT))]);
       else rows.push(['potencial', 'não existe (rot = 2λ ≠ 0)']);
       if (results.poli1 && results.poli2) rows.push(['W(2,0) − W(0,1) = ∬ 2λ dA', fmt(results.poli1.value - results.poli2.value)]);
@@ -207,21 +207,21 @@
       const box = [-2.5, 2.5, -2.5, 2.5], V2 = plane(cv2, st2, box), g = V2.g; V2g = V2;
       arrows(V2, fieldG, box, 18);
       const k = sign * lp.voltas, c = [lp.cx, lp.cy], L = loop(c, lp.r, k), res = circulationG(c, lp.r, k);
-      drawCurve(V2, loop(c, lp.r, 1), '#58d8cb');
+      drawCurve(V2, loop(c, lp.r, 1), '#007d74');
       for (let j = 0; j < 6; j++) {
         const t = 2 * PI * j / 6 + 0.4, p = L.at(t), d = L.d(t), m = Math.hypot(...d), ux = d[0] / m, uy = -d[1] / m, bx = V2.X(p[0]), by = V2.Y(p[1]);
-        g.fillStyle = '#58d8cb'; g.beginPath(); g.moveTo(bx + 7 * ux, by + 7 * uy); g.lineTo(bx - 5 * ux + 4 * uy, by - 5 * uy - 4 * ux); g.lineTo(bx - 5 * ux - 4 * uy, by - 5 * uy + 4 * ux); g.fill();
+        g.fillStyle = '#007d74'; g.beginPath(); g.moveTo(bx + 7 * ux, by + 7 * uy); g.lineTo(bx - 5 * ux + 4 * uy, by - 5 * uy - 4 * ux); g.lineTo(bx - 5 * ux - 4 * uy, by - 5 * uy + 4 * ux); g.fill();
       }
-      g.fillStyle = '#ff6e6e'; g.beginPath(); g.arc(V2.X(0), V2.Y(0), 4.5, 0, 2 * PI); g.fill();
+      g.fillStyle = '#ce4046'; g.beginPath(); g.arc(V2.X(0), V2.Y(0), 4.5, 0, 2 * PI); g.fill();
       const dO = Math.hypot(...c);
       rowsTo(read2, [
         ['centro, raio', `(${fmt(c[0])}; ${fmt(c[1])}), ${fmt(lp.r)}`], ['voltas (com sinal)', String(k)],
         ['distância da origem ao laço', fmt(Math.abs(dO - lp.r))],
-        ['∮ G·dr', res.status === 'ok' ? fmt(res.value) : res.status], ['número de voltas em torno de 0', res.winding === null ? '—' : String(res.winding)],
-        ['2π × voltas', res.winding === null ? '—' : fmt(2 * PI * res.winding)], ['rot G num ponto do laço', fmt(N.curl2(fieldG, L.at(0.3)))]
+        ['∮ G·dr', res.status === 'ok' ? fmt(res.value) : res.status], ['número de voltas em torno de 0', res.winding === null ? 'n/d' : String(res.winding)],
+        ['2π × voltas', res.winding === null ? 'n/d' : fmt(2 * PI * res.winding)], ['rot G num ponto do laço', fmt(N.curl2(fieldG, L.at(0.3)))]
       ]);
       msg2.textContent = res.status !== 'ok' ? 'O laço passa pela origem, onde G não existe: a integral não está definida (singular).'
-        : res.winding === 0 ? 'O laço não envolve a origem: cabe numa região simplesmente conexa sem 0, onde θ é potencial — circulação 0.'
+        : res.winding === 0 ? 'O laço não envolve a origem: cabe numa região simplesmente conexa sem 0, onde θ é potencial, então a circulação é 0.'
           : `O laço dá ${Math.abs(res.winding)} volta(s) ${res.winding > 0 ? 'anti-horária(s)' : 'horária(s)'} em torno da origem: circulação ${fmt(res.value)}, mesmo com rot G = 0. Não há potencial global no plano perfurado.`;
       msg2.className = 'atv-class' + (res.status !== 'ok' ? ' atv-bad' : '');
     }

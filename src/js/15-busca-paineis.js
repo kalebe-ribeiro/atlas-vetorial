@@ -73,7 +73,7 @@ for(const [tab,name] of Object.entries(P.modules)){
   entries.push({kind:'Módulo',badge:'M',title:navText[tab]||name,sub:secs.slice(0,3).join(' · '),
     hay:norm([name,navText[tab],...secs].join(' ')),head:norm(name+' '+(navText[tab]||'')),go:()=>P.go(tab)});
 }
-entries.push({kind:'Módulo',badge:'P',title:'Roteiro do projeto e diário',sub:'Critérios, casos de validação, tolerância, exportar e importar o diário',
+entries.push({kind:'Módulo',badge:'P',title:'Início: sumário e diário da equipe',sub:'Critérios, casos de validação, tolerância, exportar e importar o diário',
   hay:norm('roteiro projeto diário registro critérios aceitação casos validação tolerância analítico computacional evidência exportar importar json csv responsáveis progresso atividades testadas'),
   head:norm('roteiro projeto diário'),go:()=>$('projectHomeBtn').click()});
 for(const s of sections){
@@ -127,7 +127,7 @@ function render(){
     for(const r of by[kind]){const idx=i++;const b=document.createElement('button');b.type='button';b.className='gs-item';b.id='gs-'+idx;b.setAttribute('role','option');
       const badge=document.createElement('span');badge.className='gs-badge gs-'+kind.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();badge.textContent=r.en.badge;
       const t=document.createElement('span');t.className='gs-text';const bt=document.createElement('b');bt.textContent=r.en.title;const sm=document.createElement('small');
-      sm.textContent=r.hit&&r.hit.t!==r.en.title&&norm(r.hit.t)!==r.en.head?r.hit.t+' — '+r.en.sub:r.en.sub;t.append(bt,sm);b.append(badge,t);
+      sm.textContent=r.hit&&r.hit.t!==r.en.title&&norm(r.hit.t)!==r.en.head?r.hit.t+' · '+r.en.sub:r.en.sub;t.append(bt,sm);b.append(badge,t);
       b.addEventListener('mousemove',()=>{sel=idx;mark()});b.addEventListener('click',()=>choose(idx));list.append(b)}
   }
   list.hidden=false;mark();

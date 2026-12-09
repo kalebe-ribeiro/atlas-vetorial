@@ -124,8 +124,8 @@
   /* ---------- Interface ---------- */
 
   if (!window.atlasProjeto) return;
-  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? '—' : Math.abs(v) < 1e-9 ? '≈ 0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
-  const val = r => (!r ? '—' : r.status === 'ok' ? fmt(r.value) : r.status);
+  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-9 ? '≈ 0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
+  const val = r => (!r ? 'n/d' : r.status === 'ok' ? fmt(r.value) : r.status);
   const kit = root => {
     const doc = root.ownerDocument;
     const mk = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -134,7 +134,7 @@
       const w = Math.max(220, stage.clientWidth || 300), h = Math.min(w, 420), d = Math.min(2, window.devicePixelRatio || 1);
       if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
       cv.style.height = h + 'px';
-      const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
+      const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
       return { g, w, h };
     };
     const shell = (title, theoryLines, validId) => {
@@ -167,7 +167,7 @@
     const table = V.table(S.validBox, 'E1', { onApply: p => { gA.setAll({ U: p.U, R: p.R, G: p.G }); Object.assign(prm, gA.values()); if (p.r) { gB.setAll({ cx: p.cx, cy: p.cy, r: p.r }); Object.assign(lp, gB.values()); } schedule(); } });
     function draw() {
       const { g, w, h } = K.size(cv, S.stage), half = 3.2, s = Math.min(w, h) / (2 * half), X = x => w / 2 + x * s, Y = y => h / 2 - y * s, F = magnus(prm);
-      g.strokeStyle = 'rgba(111,183,255,.55)'; g.lineWidth = 1.1;
+      g.strokeStyle = 'rgba(46,119,187,.55)'; g.lineWidth = 1.1;
       for (let k = 0; k <= 24; k++) {
         let p = [-half * w / h * 0.98, -half + 2 * half * k / 24];
         g.beginPath(); g.moveTo(X(p[0]), Y(p[1]));
@@ -180,10 +180,10 @@
         }
         g.stroke();
       }
-      g.fillStyle = '#3a4c5e'; g.beginPath(); g.arc(X(0), Y(0), prm.R * s, 0, 2 * PI); g.fill();
+      g.fillStyle = '#d4d7da'; g.beginPath(); g.arc(X(0), Y(0), prm.R * s, 0, 2 * PI); g.fill();
       const st = stagnation(prm);
-      g.fillStyle = '#ffd27a'; for (const t of st) { g.beginPath(); g.arc(X(prm.R * Math.cos(t)), Y(prm.R * Math.sin(t)), 4.5, 0, 2 * PI); g.fill(); }
-      g.strokeStyle = '#58d8cb'; g.lineWidth = 2; g.beginPath(); g.arc(X(lp.cx), Y(lp.cy), lp.r * s, 0, 2 * PI); g.stroke();
+      g.fillStyle = '#7f5c00'; for (const t of st) { g.beginPath(); g.arc(X(prm.R * Math.cos(t)), Y(prm.R * Math.sin(t)), 4.5, 0, 2 * PI); g.fill(); }
+      g.strokeStyle = '#007d74'; g.lineWidth = 2; g.beginPath(); g.arc(X(lp.cx), Y(lp.cy), lp.r * s, 0, 2 * PI); g.stroke();
       const L = loopMagnus(prm, [lp.cx, lp.cy], lp.r), f = force(prm), d0 = Math.hypot(lp.cx, lp.cy);
       const kq = prm.G / (4 * PI * prm.U * prm.R);
       K.rowsTo(S.read, [
@@ -224,21 +224,21 @@
       const { g, w, h } = K.size(cv, S.stage), B = window.atlasCamera.basis(cam.yaw, cam.pitch), s = Math.min(w, h) / 6.2, F = tornado(prm);
       const pr = p => [w / 2 + s * dot(p, B.right), h / 2 - s * dot(p, B.up)];
       const line = (a, b, c, wd = 1) => { g.strokeStyle = c; g.lineWidth = wd; g.beginPath(); g.moveTo(...pr(a)); g.lineTo(...pr(b)); g.stroke(); };
-      line([0, 0, -2], [0, 0, 2.2], '#35526b');
+      line([0, 0, -2], [0, 0, 2.2], '#d2d5d8');
       for (const r0 of [0.3, 0.7, 1.2, 1.8]) for (const th of [0, PI]) {
         let p = [r0 * Math.cos(th), r0 * Math.sin(th), -1.8];
         for (let i = 0; i < 400; i++) {
           const v = F(p), m = Math.hypot(...v); if (!(m > 1e-9)) break;
           const dt = 0.02 / Math.max(1, m), mid = p.map((x, j) => x + dt / 2 * v[j]), v2 = F(mid), q = p.map((x, j) => x + dt * v2[j]);
           if (Math.abs(q[2]) > 2 || Math.hypot(q[0], q[1]) > 2.6) break;
-          line(p, q, 'rgba(111,183,255,.6)'); p = q;
+          line(p, q, 'rgba(46,119,187,.6)'); p = q;
         }
       }
       const R3 = ring3(ring.r, ring.z);
-      for (let k = 0; k < 72; k++) line(R3.at(2 * PI * k / 72), R3.at(2 * PI * (k + 1) / 72), '#58d8cb', 2);
-      for (let k = 0; k < 4; k++) { const t = PI * k / 2 + 0.3, p = R3.at(t), d = R3.d(t), q = p.map((x, j) => x + d[j] * 0.25 / ring.r); line(p, q, '#58d8cb', 3); }
+      for (let k = 0; k < 72; k++) line(R3.at(2 * PI * k / 72), R3.at(2 * PI * (k + 1) / 72), '#007d74', 2);
+      for (let k = 0; k < 4; k++) { const t = PI * k / 2 + 0.3, p = R3.at(t), d = R3.d(t), q = p.map((x, j) => x + d[j] * 0.25 / ring.r); line(p, q, '#007d74', 3); }
       const c0 = N.curl3(F, [0, 0, ring.z]), sc = 0.8 / Math.max(1, Math.hypot(...c0));
-      line([0, 0, ring.z], c0.map((x, j) => [0, 0, ring.z][j] + x * sc), '#ffb365', 3);
+      line([0, 0, ring.z], c0.map((x, j) => [0, 0, ring.z][j] + x * sc), '#995a00', 3);
       const st = stokesTornado(prm, ring.r, ring.z), cyl = closedCylinder(prm, ring.r, -1, 1);
       K.rowsTo(S.read, [
         ['∮ T·dr (círculo)', val(st.borda)], ['∬ rot T·n (disco)', val(st.disco)], ['∬ rot T·n (hemisfério)', val(st.hemisferio)], ['Γ(1 − e^(−r²/a²))', fmt(prm.G * (1 - Math.exp(-(ring.r ** 2) / prm.a ** 2)))],
