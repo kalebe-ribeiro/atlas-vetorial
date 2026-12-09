@@ -160,8 +160,8 @@
     ]);
     const prm = { U: 1, R: 0.8, G: 3 }, lp = { cx: 0.2, cy: 0, r: 1.6 };
     let raf = 0; const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
-    const gA = P.group(S.ctl, [{ name: 'U', label: 'U (velocidade ao longe)', min: 0.1, max: 2, value: prm.U }, { name: 'R', label: 'R (raio do cilindro)', min: 0.2, max: 1.5, value: prm.R }, { name: 'G', label: 'Γ (circulação)', min: -15, max: 15, value: prm.G }], v => { Object.assign(prm, v); schedule(); });
-    const gB = P.group(S.ctl, [{ name: 'cx', label: 'laço: centro x', min: -3, max: 3, value: lp.cx }, { name: 'cy', label: 'laço: centro y', min: -2, max: 2, value: lp.cy }, { name: 'r', label: 'laço: raio', min: 0.1, max: 2.5, value: lp.r }], v => { Object.assign(lp, v); schedule(); });
+    const gA = P.group(S.ctl, [{ name: 'U', label: 'U (velocidade ao longe)', min: 0.1, max: 2, value: prm.U }, { name: 'R', label: 'R (raio do cilindro)', min: 0.2, max: 1.5, value: prm.R, gt: 0 }, { name: 'G', label: 'Γ (circulação)', min: -15, max: 15, value: prm.G }], v => { Object.assign(prm, v); schedule(); });
+    const gB = P.group(S.ctl, [{ name: 'cx', label: 'laço: centro x', min: -3, max: 3, value: lp.cx }, { name: 'cy', label: 'laço: centro y', min: -2, max: 2, value: lp.cy }, { name: 'r', label: 'laço: raio', min: 0.1, max: 2.5, value: lp.r, gt: 0 }], v => { Object.assign(lp, v); schedule(); });
     const cv = S.mk('canvas', 'atv-canvas'); cv.setAttribute('aria-label', 'Linhas de corrente em torno do cilindro e laço móvel');
     S.stage.append(cv, S.mk('p', 'atv-legend', 'linhas de corrente (RK4) · cinza: cilindro · amarelo: estagnação · teal: laço'));
     const table = V.table(S.validBox, 'E1', { onApply: p => { gA.setAll({ U: p.U, R: p.R, G: p.G }); Object.assign(prm, gA.values()); if (p.r) { gB.setAll({ cx: p.cx, cy: p.cy, r: p.r }); Object.assign(lp, gB.values()); } schedule(); } });
@@ -182,7 +182,7 @@
       }
       g.fillStyle = '#d4d7da'; g.beginPath(); g.arc(X(0), Y(0), prm.R * s, 0, 2 * PI); g.fill();
       const st = stagnation(prm);
-      g.fillStyle = '#7f5c00'; for (const t of st) { g.beginPath(); g.arc(X(prm.R * Math.cos(t)), Y(prm.R * Math.sin(t)), 4.5, 0, 2 * PI); g.fill(); }
+      g.fillStyle = '#e0a400'; g.strokeStyle = 'rgba(23,25,29,.7)'; g.lineWidth = 1.2; for (const t of st) { g.beginPath(); g.arc(X(prm.R * Math.cos(t)), Y(prm.R * Math.sin(t)), 4.5, 0, 2 * PI); g.fill(); g.stroke(); }
       g.strokeStyle = '#007d74'; g.lineWidth = 2; g.beginPath(); g.arc(X(lp.cx), Y(lp.cy), lp.r * s, 0, 2 * PI); g.stroke();
       const L = loopMagnus(prm, [lp.cx, lp.cy], lp.r), f = force(prm), d0 = Math.hypot(lp.cx, lp.cy);
       const kq = prm.G / (4 * PI * prm.U * prm.R);
@@ -210,8 +210,8 @@
     ]);
     const prm = { G: 6, a: 0.6, W: 1.5 }, ring = { r: 0.8, z: 0.8 }, cam = { yaw: -0.6, pitch: 0.35 };
     let raf = 0; const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
-    const gA = P.group(S.ctl, [{ name: 'G', label: 'Γ', min: -10, max: 10, value: prm.G }, { name: 'a', label: 'a (raio do núcleo)', min: 0.1, max: 1.5, value: prm.a }, { name: 'W', label: 'W (subida no eixo)', min: -3, max: 3, value: prm.W }], v => { Object.assign(prm, v); schedule(); });
-    const gB = P.group(S.ctl, [{ name: 'r', label: 'círculo: raio r', min: 0.05, max: 2.5, value: ring.r }, { name: 'z', label: 'círculo: altura z', min: -1.5, max: 1.5, value: ring.z }], v => { Object.assign(ring, v); schedule(); });
+    const gA = P.group(S.ctl, [{ name: 'G', label: 'Γ', min: -10, max: 10, value: prm.G }, { name: 'a', label: 'a (raio do núcleo)', min: 0.1, max: 1.5, value: prm.a, gt: 0 }, { name: 'W', label: 'W (subida no eixo)', min: -3, max: 3, value: prm.W }], v => { Object.assign(prm, v); schedule(); });
+    const gB = P.group(S.ctl, [{ name: 'r', label: 'círculo: raio r', min: 0.05, max: 2.5, value: ring.r, gt: 0 }, { name: 'z', label: 'círculo: altura z', min: -1.5, max: 1.5, value: ring.z }], v => { Object.assign(ring, v); schedule(); });
     const cv = S.mk('canvas', 'atv-canvas'); cv.setAttribute('aria-label', 'Trajetórias helicoidais, círculo de Stokes e rotacional no eixo'); cv.style.touchAction = 'none';
     S.stage.append(cv, S.mk('p', 'atv-legend', 'Arraste para girar · azul: trajetórias (RK4) · teal: círculo com sentido positivo · laranja: rot T no eixo'));
     let drag = null;

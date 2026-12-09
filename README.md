@@ -18,6 +18,7 @@ Além das atividades, a interface foi reorganizada para quem abre o laboratório
 - o diário da equipe (`entrega/`) já vem carregado na página **Início**;
 - a página inicial oferece três caminhos (atividade 1, aula guiada, exploração livre); o registro da equipe, o diário e as tabelas de validação ficam recolhidos, com o resumo à vista;
 - cada painel de controles mostra só as três primeiras seções, e o resto fica em "Mais controles";
+- nos campos numéricos das atividades, valores fora do domínio (raio ≤ 0, número de células ou de cunhas não inteiro) são recusados, com o motivo ao lado do campo; valores dentro do domínio e fora da faixa do slider continuam aceitos;
 - uma aula guiada em andamento fica numa faixa fixa abaixo do módulo, com anterior, próxima e "Encerrar aula";
 - a roda do mouse rola a página; o zoom do gráfico é com Ctrl + roda, pinça ou os botões + e −;
 - acessibilidade: atalho "Pular para o conteúdo", gráfico operável pelo teclado (setas, + e −, 0), um título principal por tela, rótulos em todos os campos, textos com no mínimo 12 px e alvos de clique com no mínimo 24 px; no celular, o gráfico vem antes dos controles;

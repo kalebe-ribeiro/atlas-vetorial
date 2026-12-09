@@ -27,7 +27,7 @@ const PROJECT_ACTIVITIES=[
     "formula": "Fₐ,ᵦ,𝑐=(ax−by,bx+ay,cz); Gω(r)=ω×r, ω=(α,β,γ)",
     "math": "Determine divergente e rotacional; explique direção do eixo, velocidade angular, expansão e conservação de volume. Relacione o rotacional escalar planar à componente z do vetor espacial.",
     "build": "Use uma cena 3D rotacionável com controles a,b,c e α,β,γ; partículas, eixo, vetor rotacional e esfera material transportada. Exiba volume inicial e atual. Reutilize os controles de tempo.",
-    "cases": "Compare (x,y,z), (−x,−y,−z), (x,y,−2z), rotações em torno dos três eixos e de (1,1,1); inclua ω=0. Use (−y,x,1) como exemplo helicoidal.",
+    "cases": "Compare (x,y,z), (−x,−y,−z), (x,y,−2z), rotações em torno dos três eixos e de (1, 1, 1); inclua ω=0. Use (−y,x,1) como exemplo helicoidal.",
     "criteria": [
       "Eixo arbitrário, inclusive nulo, tratado sem normalização inválida.",
       "Comparação entre área planar e volume espacial.",
@@ -142,7 +142,7 @@ const PROJECT_ACTIVITIES=[
     "formula": "Gω(r)=ω×r; H=(−y³,x³,0); disco de centro p, raio R e normal n",
     "math": "Investigue a circulação por unidade de área e sua relação com (∇×F)(p)·n no limite R→0. Distinga rotacional de normal; compare superfícies de mesma fronteira e orientação compatível.",
     "build": "Reutilize o disco da atividade 6 e o campo da 2. Permita mudar ω,p,R,n e câmera; mostre rotacional, normal, projeção, fronteira orientada, circulação e quociente por área. Compare disco, hemisfério superior e paraboloide z=h(1−(x²+y²)/R²), h>0, com fronteira comum; melhore o cancelamento de arestas.",
-    "cases": "Use ω=(0,0,1), ângulos 0°,45°,90°,135°,180°; depois ω arbitrário e H com raios decrescentes. Compare as três superfícies usando F=(−y,x,0).",
+    "cases": "Use ω=(0, 0, 1), ângulos 0°,45°,90°,135°,180°; depois ω arbitrário e H com raios decrescentes. Compare as três superfícies usando F=(−y,x,0).",
     "criteria": [
       "Normal pode assumir qualquer direção e inversão troca também a fronteira.",
       "Circulação e fluxo do rotacional calculados separadamente; caso não linear distingue média e valor local.",

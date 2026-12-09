@@ -205,8 +205,8 @@
     let raf = 0;
     const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
     const gF = P.group(boxF, [{ name: 'a', label: 'a', min: -2, max: 2, value: prm.a }, { name: 'b', label: 'b', min: -2, max: 2, value: prm.b }, { name: 'c', label: 'c', min: -2, max: 2, value: prm.c }], v => { Object.assign(prm, v); schedule(); });
-    const gR = P.group(boxR, [{ name: 'r1', label: 'r₁ (cavidade)', min: 0.05, max: 1.9, value: reg.r1 }, { name: 'r2', label: 'r₂ (externo)', min: 0.1, max: 2, value: reg.r2 }], v => { Object.assign(reg, v); schedule(); });
-    const gW = P.group(wedgeBox, [{ name: 'k', label: 'número de cunhas', min: 1, max: 8, step: 1, value: wd.k }], v => { Object.assign(wd, v); schedule(); });
+    const gR = P.group(boxR, [{ name: 'r1', label: 'r₁ (cavidade)', min: 0.05, max: 1.9, value: reg.r1, gt: 0 }, { name: 'r2', label: 'r₂ (externo)', min: 0.1, max: 2, value: reg.r2, gt: 0 }], v => { Object.assign(reg, v); schedule(); });
+    const gW = P.group(wedgeBox, [{ name: 'k', label: 'número de cunhas', min: 1, max: 8, step: 1, value: wd.k, integer: true, ge: 1 }], v => { Object.assign(wd, v); schedule(); });
     [kind, region].forEach(e => e.addEventListener('change', schedule));
     [cut, nrm].forEach(e => e.addEventListener('change', schedule));
     let drag = null;
@@ -227,8 +227,8 @@
     function draw() {
       const name = kind.value, isShell = region.value === 'casca';
       boxF.style.display = name === 'G' ? 'none' : '';
-      const R = { r1: isShell ? Math.min(reg.r1, reg.r2 - 0.02) : 0, r2: reg.r2 };
-      expr.textContent = (name === 'F' ? `F = (${fmt(prm.a)}x, ${fmt(prm.b)}y, ${fmt(prm.c)}z), div = ${fmt(prm.a + prm.b + prm.c)}`
+      const R = { r1: isShell ? Math.max(0, Math.min(reg.r1, reg.r2 - 0.02)) : 0, r2: reg.r2 };
+      expr.textContent = (name === 'F' ? `F = (${fmt(prm.a)}x; ${fmt(prm.b)}y; ${fmt(prm.c)}z), div = ${fmt(prm.a + prm.b + prm.c)}`
         : name === 'const' ? `F = (${fmt(prm.a)}; ${fmt(prm.b)}; ${fmt(prm.c)}) constante, div = 0` : 'G = r/‖r‖³, div = 0 fora da origem')
         + (isShell ? `  ·  casca ${fmt(R.r1)} ≤ ‖r‖ ≤ ${fmt(R.r2)}` : `  ·  bola de raio ${fmt(R.r2)}`);
       const F = fieldOf(name, prm), sf = surfaceSide(name, prm, R, 30), vl = volumeSide(name, prm, R, 15), wg = wedges(name, prm, R, wd.k, 25);
