@@ -225,9 +225,12 @@ window.atlasValid = (() => {
       if (text !== undefined) e.textContent = text;
       return e;
     };
-    const wrap = mk('section', 'av-valid');
+    // Recolhida por padrão: o resumo ("7 de 7 casos passam") fica à vista e a tabela abre num clique.
+    const wrap = mk('details', 'av-valid');
+    const head = mk('summary', 'av-valid-head');
     const title = mk('h3', 'av-valid-title', `Validação · ${entry.title}`);
     const summary = mk('p', 'av-valid-summary');
+    const scroll = mk('div', 'av-valid-scroll');
     const tbl = mk('table', 'av-valid-table');
     const thead = mk('thead');
     const hr = mk('tr');
@@ -235,7 +238,9 @@ window.atlasValid = (() => {
     thead.appendChild(hr);
     const tbody = mk('tbody');
     tbl.append(thead, tbody);
-    wrap.append(title, summary, tbl);
+    head.append(title, summary);
+    scroll.appendChild(tbl);
+    wrap.append(head, scroll);
     root.appendChild(wrap);
 
     const listeners = [];

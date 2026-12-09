@@ -2,6 +2,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),P=window.atlasProjeto;if(!P)return;
 const PANEL_TAB={panelFields:'fields',panelCurves:'curves',panelSurfaces:'surfaces',panelIntegrals:'integrals',panelScalarCurtain:'scalarCurtain',panelSurfaceIntegrals:'surfaceIntegrals',panelGreen:'green',panelStokes:'stokes',panelGauss:'gauss',panelAnalysisCommon:'divergence',panelDivergence:'divergence',panelCurl:'curl',panelConservative:'conservative',panelElectric:'electric',panelMaterial:'material'};
+const VISIVEIS=3;// seções sempre à vista em cada painel
 const SECT='.group,.v10-lab,.v9-editor,.explore-strip,.v13-lab';
 const TITLE='.group-title,.v9-title,strong,h3,h4,[class*=title],[class*=head]';
 const text=e=>(e?.textContent||'').replace(/\s+/g,' ').trim();
@@ -23,15 +24,28 @@ for(const panel of document.querySelectorAll('#controls > div[id^=panel]')){
     const toggle=()=>{const open=el.classList.contains('cg-collapsed');set(open);saved[key]=open;save()};
     first.addEventListener('click',e=>{if(e.target.closest('input,select,button,a,textarea'))return;toggle()});
     first.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
-    sections.push({panel,el,title:text(first).replace(/^[^\p{L}\p{N}]+/u,''),key,set});
+    sections.push({panel,el,title:text(first).replace(/^[^\p{L}\p{N}]+/u,''),key,set,extra:idx>=VISIVEIS});
   }
+}
+/* ---------- Mais controles ----------
+   Cada painel mostra só as primeiras seções; o resto fica atrás de "Mais controles (N)",
+   para quem chega não encarar 30 controles de uma vez. A escolha fica salva por painel. */
+const MKEY='atlas-v3-mais';let more={};try{more=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
+const panelMore=new Map();
+for(const panel of new Set(sections.map(x=>x.panel))){
+  const mine=sections.filter(x=>x.panel===panel),extras=mine.filter(x=>x.extra);if(!extras.length)continue;
+  const b=document.createElement('button');b.type='button';b.className='cg-more';
+  const show=on=>{for(const x of extras)x.el.classList.toggle('cg-hidden',!on);b.setAttribute('aria-expanded',String(on));
+    b.textContent=on?'Menos controles':'Mais controles ('+extras.length+')';b.title=on?'Esconder as seções extras deste painel':'Mostrar: '+extras.map(x=>x.title).join(', ')};
+  b.addEventListener('click',()=>{const on=b.getAttribute('aria-expanded')!=='true';show(on);more[panel.id]=on;try{localStorage.setItem(MKEY,JSON.stringify(more))}catch(e){}if(on)extras[0].el.querySelector('.cg-title')?.focus()});
+  mine[VISIVEIS-1].el.after(b);show(more[panel.id]===true);panelMore.set(panel,show);
 }
 // "Abrir tudo / Fechar tudo" para os painéis visíveis.
 const desc=$('controlsDesc');
 if(desc&&sections.length){
   const bar=document.createElement('div');bar.className='cg-bar';
   const mk=(label,open)=>{const b=document.createElement('button');b.type='button';b.className='cg-all';b.textContent=label;
-    b.addEventListener('click',()=>{for(const s of sections)if(!s.panel.classList.contains('hide')){s.set(open);saved[s.key]=open}save()});return b};
+    b.addEventListener('click',()=>{for(const s of sections)if(!s.panel.classList.contains('hide')){if(open&&s.extra)panelMore.get(s.panel)?.(true);s.set(open);saved[s.key]=open}save()});return b};
   bar.append(mk('Abrir tudo',true),mk('Fechar tudo',false));desc.after(bar);
 }
 
@@ -88,6 +102,7 @@ function reveal(en,hit){
   // O painel de análise é comum a divergente, rotacional e conservativos: não trocar de módulo se já estiver num deles.
   const shared=en.section.panel.id==='panelAnalysisCommon'&&['divergence','curl','conservative'].includes(P.currentModule);
   if((P.currentModule!==en.tab&&!shared)||document.body.classList.contains('project-home'))P.go(shared?P.currentModule:en.tab);
+  if(en.section.extra)panelMore.get(en.section.panel)?.(true);
   en.section.set(true);saved[en.section.key]=true;save();
   setTimeout(()=>{let target=hit?.e||en.section.el;if(target.tagName==='OPTION')target=target.closest('select')||en.section.el;
     target.scrollIntoView({block:'center'});const f=target.closest('label,.component,select')||target;
