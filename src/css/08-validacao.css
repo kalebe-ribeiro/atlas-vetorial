@@ -1,18 +1,18 @@
 /* Tabela de validação de 13-validacao.js. */
-.av-valid{border:1px solid #2c475b;border-radius:12px;background:#0f1a2a;padding:12px 14px;overflow-x:auto}
-.av-valid-title{margin:0 0 4px;font-size:15px;color:#c4e5ed}
-.av-valid-summary{margin:0 0 10px;color:#a6c9d8;font-size:12px}
-.av-valid-table{width:100%;border-collapse:collapse;font-size:12.5px;color:#e3f0f9}
-.av-valid-table th{text-align:left;color:#8fb3c4;font-weight:650;padding:6px 8px;border-bottom:1px solid #2c475b;white-space:nowrap}
-.av-valid-table td{padding:6px 8px;border-bottom:1px solid #1d3244;vertical-align:top}
+.av-valid{border:1px solid #d6dadc;border-radius:var(--r);background:#e7eaed;padding:12px 14px;overflow-x:auto}
+.av-valid-title{margin:0 0 4px;font-size:15px;color:#343838}
+.av-valid-summary{margin:0 0 10px;color:#505355;font-size:12px}
+.av-valid-table{width:100%;border-collapse:collapse;font-size:12.5px;color:#232628}
+.av-valid-table th{text-align:left;color:#4c6e7e;font-weight:650;padding:6px 8px;border-bottom:1px solid #d6dadc;white-space:nowrap}
+.av-valid-table td{padding:6px 8px;border-bottom:1px solid #dee1e4;vertical-align:top}
 .av-num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.av-params{color:#a6c9d8}
-.av-tag{margin-left:6px;padding:1px 6px;border-radius:6px;background:#2a2550;color:#c9bfff;font-size:10.5px}
+.av-params{color:#505355}
+.av-tag{margin-left:6px;padding:1px 6px;border-radius:var(--r);background:#e1e2e5;color:#5f548d;font-size:10.5px}
 .av-status{font-weight:700;white-space:nowrap}
-.av-passa .av-status{color:#58d8cb}
-.av-falha .av-status{color:#ff7b7b}
-.av-erro .av-status{color:#ffb365}
-.av-current td{background:#13283a}
-.av-note-row td{border-bottom:1px solid #1d3244;padding-top:0;color:#8fb3c4;font-size:11.5px}
-.av-apply{background:#172b40;color:#e3f0f9;border:1px solid #39576d;border-radius:7px;padding:3px 9px;font-size:12px}
-.av-apply:hover{background:#185052;border-color:#58d8cb}
+.av-passa .av-status{color:#007d74}
+.av-falha .av-status{color:#c4464a}
+.av-erro .av-status{color:#995a00}
+.av-current td{background:#e2e5e8}
+.av-note-row td{border-bottom:1px solid #dee1e4;padding-top:0;color:#4c6e7e;font-size:11.5px}
+.av-apply{background:#e0e3e6;color:#232628;border:1px solid #d0d4d6;border-radius:var(--r);padding:3px 9px;font-size:12px}
+.av-apply:hover{background:#d4d9d9;border-color:#007d74}

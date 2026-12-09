@@ -115,7 +115,7 @@
   if (!window.atlasProjeto) return;
   window.atlasProjeto.register({ id: 'atividade-6', tab: 'surfaces', title: 'Atividade 6 · Superfícies, referenciais e fluxo', mount });
 
-  const fmt = v => (!Number.isFinite(v) ? '—' : Math.abs(v) < 1e-10 ? '0' : String(Number(v.toPrecision(5))).replace('.', ',').replace('-', '−'));
+  const fmt = v => (!Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-10 ? '0' : String(Number(v.toPrecision(5))).replace('.', ',').replace('-', '−'));
   const fv = v => `(${v.map(fmt).join('; ')})`;
 
   function mount(root) {
@@ -147,9 +147,9 @@
           if (label) { g.fillStyle = color; g.font = '600 12px system-ui'; g.fillText(label, Bp[0] + 4, Bp[1] - 4); }
         };
         const poly = (pts, fill, stroke, dash) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo : g.moveTo).apply(g, pr(p))); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1.2; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); } };
-        g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
+        g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
         const L = scaleBox * 0.95;
-        [[[L, 0, 0], 'x'], [[0, L, 0], 'y'], [[0, 0, L], 'z']].forEach(([e, n]) => { line([0, 0, 0], e, '#35526b'); g.fillStyle = '#8fb3c4'; g.font = '12px system-ui'; g.fillText(n, ...pr(e)); });
+        [[[L, 0, 0], 'x'], [[0, L, 0], 'y'], [[0, 0, L], 'z']].forEach(([e, n]) => { line([0, 0, 0], e, '#d2d5d8'); g.fillStyle = '#4c6e7e'; g.font = '12px system-ui'; g.fillText(n, ...pr(e)); });
         return { g, w, h, pr, line, arrow, poly };
       };
       cam.destroy = () => { canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); };
@@ -192,7 +192,7 @@
     [
       'Xu = (1, 0, 2au), Xv = (0, 1, 2bv), Xu × Xv = (−2au, −2bv, 1). Elemento de área dA = √(1 + 4a²u² + 4b²v²) du dv; normal unitária n = (−2au, −2bv, 1)/√(…).',
       'Áreas de referência: plano 4; a = 1, b = 0 dá 2√5 + asinh 2 ≈ 5,9157; a = 0, b = −1/2 dá 2√2 + 2 asinh 1 ≈ 4,5911. Um retalho pequeno tem área ≈ ‖Xu × Xv‖ΔuΔv, com erro relativo O(Δu + Δv).',
-      'Fluxo de F constante pelo retalho: ∬ F·(Xu × Xv) du dv = 4F₃ — os termos em u e v se anulam no quadrado simétrico; só a projeção em xy importa.',
+      'Fluxo de F constante pelo retalho: ∬ F·(Xu × Xv) du dv = 4F₃, porque os termos em u e v se anulam no quadrado simétrico; só a projeção em xy importa.',
       'Disco: com e₁ ⟂ n e e₂ = n × e₁, X(r, s) = p + r(cos s e₁ + sen s e₂) e Xr × Xs = r n. Fluxo = (F·n)πR²: máximo com n paralela a F, zero perpendicular, negativo oposta.',
       'Na borda, n é normal à superfície, ν é a conormal exterior (tangente ao disco, apontando para fora) e T = n × ν é a tangente da fronteira. Inverter a orientação troca n e T, mantém ν e troca o sinal do fluxo.'
     ].forEach(t => theory.append(mk('p', '', t)));
@@ -244,13 +244,13 @@
       dom.style.height = w + 'px';
       const g = dom.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
       const X = u => (u + 1) / 2 * w, Y = v => (1 - v) / 2 * w;
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, w);
-      g.strokeStyle = '#23384b'; g.lineWidth = 1;
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, w);
+      g.strokeStyle = '#dbdee1'; g.lineWidth = 1;
       for (let k = -1; k <= 1.001; k += 0.25) { g.beginPath(); g.moveTo(X(k), 0); g.lineTo(X(k), w); g.moveTo(0, Y(k)); g.lineTo(w, Y(k)); g.stroke(); }
-      g.fillStyle = 'rgba(88,216,203,.35)'; g.strokeStyle = '#58d8cb'; g.lineWidth = 1.5;
+      g.fillStyle = 'rgba(0,125,116,.35)'; g.strokeStyle = '#007d74'; g.lineWidth = 1.5;
       const x0 = X(pp.u0), y0 = Y(pp.v0 + pp.dv), ww = Math.max(2, X(pp.u0 + pp.du) - x0), hh = Math.max(2, Y(pp.v0) - y0);
       g.fillRect(x0, y0, ww, hh); g.strokeRect(x0, y0, ww, hh);
-      g.fillStyle = '#8fb3c4'; g.font = '11px system-ui'; g.fillText('u', w - 12, w / 2 - 4); g.fillText('v', w / 2 + 4, 12);
+      g.fillStyle = '#4c6e7e'; g.font = '11px system-ui'; g.fillText('u', w - 12, w / 2 - 4); g.fillText('v', w / 2 + 4, 12);
     }
 
     function drawPatch() {
@@ -262,7 +262,7 @@
         const t = -1 + 2 * i / n;
         for (let k = 0; k < n; k++) {
           const s0 = -1 + 2 * k / n, s1 = -1 + 2 * (k + 1) / n;
-          V3.line(S.at(t, s0), S.at(t, s1), 'rgba(95,134,166,.45)'); V3.line(S.at(s0, t), S.at(s1, t), 'rgba(95,134,166,.45)');
+          V3.line(S.at(t, s0), S.at(t, s1), 'rgba(112,151,184,.45)'); V3.line(S.at(s0, t), S.at(s1, t), 'rgba(112,151,184,.45)');
         }
       }
       const { u0, v0, du, dv } = pp, edge = [];
@@ -271,10 +271,10 @@
       for (let k = 0; k <= m; k++) edge.push(S.at(u0 + du, v0 + dv * k / m));
       for (let k = 0; k <= m; k++) edge.push(S.at(u0 + du * (1 - k / m), v0 + dv));
       for (let k = 0; k <= m; k++) edge.push(S.at(u0, v0 + dv * (1 - k / m)));
-      V3.poly(edge, 'rgba(88,216,203,.35)', '#58d8cb');
+      V3.poly(edge, 'rgba(0,125,116,.35)', '#007d74');
       const o = S.at(u0, v0), f = r.frame, A = mul(f.Xu, du), B = mul(f.Xv, dv);
-      V3.poly([o, add(o, A), add(add(o, A), B), add(o, B)], null, '#ffd27a', [4, 3]);
-      V3.arrow(o, mul(f.n, 0.6), '#ffb365', 'n');
+      V3.poly([o, add(o, A), add(add(o, A), B), add(o, B)], null, '#7f5c00', [4, 3]);
+      V3.arrow(o, mul(f.n, 0.6), '#995a00', 'n');
       rowsTo(read1, [
         ['(u₀, v₀)', fv([u0, v0])], ['Xu', fv(f.Xu)], ['Xv', fv(f.Xv)], ['Xu × Xv', fv(f.N)], ['n', fv(f.n)],
         ['área do retalho (numérica)', fmt(r.exact)], ['paralelogramo ‖Xu × Xv‖ΔuΔv', fmt(r.tangent)],
@@ -290,16 +290,16 @@
       const reach = Math.max(1.6, Math.hypot(...cfg.p) + cfg.R + 0.4);
       const V3 = cam2.begin(Math.min(Math.max(220, st2.clientWidth || 300), 400), reach);
       const circ = Array.from({ length: 72 }, (_, k) => D.boundary(2 * PI * k / 72).X);
-      V3.poly(circ.map(p => [p[0], p[1], 0]), null, 'rgba(159,183,199,.6)', [4, 4]);
-      V3.poly(circ, dp.sigma > 0 ? 'rgba(88,216,203,.28)' : 'rgba(255,120,140,.22)', '#58d8cb');
-      for (let k = 0; k < 6; k++) { const b = D.boundary(2 * PI * k / 6 + 0.2); V3.arrow(b.X, mul(b.T, 0.25), 'rgba(196,168,255,.8)', null, 1.4); }
+      V3.poly(circ.map(p => [p[0], p[1], 0]), null, 'rgba(93,96,98,.6)', [4, 4]);
+      V3.poly(circ, dp.sigma > 0 ? 'rgba(0,125,116,.28)' : 'rgba(196,67,91,.22)', '#007d74');
+      for (let k = 0; k < 6; k++) { const b = D.boundary(2 * PI * k / 6 + 0.2); V3.arrow(b.X, mul(b.T, 0.25), 'rgba(122,94,174,.8)', null, 1.4); }
       const scaleF = 0.9 / Math.max(1, Math.hypot(...F));
-      V3.arrow(cfg.p, mul(D.n, 0.9), '#ffb365', dp.sigma > 0 ? 'n' : '−n');
-      V3.arrow(cfg.p, mul(F, scaleF), '#6fb7ff', 'F');
-      V3.line(cfg.p, add(cfg.p, mul(D.n, dot(F, D.n) * scaleF)), '#6fb7ff', 1, [3, 3]);
-      V3.arrow(sb.X, mul(sb.nu, 0.6), '#7ee08a', 'ν');
-      V3.arrow(sb.X, mul(sb.T, 0.6), '#c4a8ff', 'T');
-      V3.arrow(sb.X, mul(D.n, 0.6), '#ffb365');
+      V3.arrow(cfg.p, mul(D.n, 0.9), '#995a00', dp.sigma > 0 ? 'n' : '−n');
+      V3.arrow(cfg.p, mul(F, scaleF), '#2e77bb', 'F');
+      V3.line(cfg.p, add(cfg.p, mul(D.n, dot(F, D.n) * scaleF)), '#2e77bb', 1, [3, 3]);
+      V3.arrow(sb.X, mul(sb.nu, 0.6), '#128130', 'ν');
+      V3.arrow(sb.X, mul(sb.T, 0.6), '#7a5eae', 'T');
+      V3.arrow(sb.X, mul(D.n, 0.6), '#995a00');
       const Fn = dot(F, D.n);
       rowsTo(read2, [
         ['n (orientada)', fv(D.n)], ['ν(s) conormal', fv(sb.nu)], ['T(s)', fv(sb.T)], ['|T − n × ν|', fmt(check)], ['n · ν', fmt(dot(D.n, sb.nu))],

@@ -116,7 +116,7 @@
     ]
   });
 
-  const fmt = v => (!Number.isFinite(v) ? '—' : Math.abs(v) < 1e-10 ? '0' : String(Number(v.toPrecision(5))).replace('.', ',').replace('-', '−'));
+  const fmt = v => (!Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-10 ? '0' : String(Number(v.toPrecision(5))).replace('.', ',').replace('-', '−'));
   const fv = v => `(${v.map(fmt).join('; ')})`;
 
   /** Soma de termos coef·var sem "+ −", "1x" nem "0y". */
@@ -271,30 +271,30 @@
       const pr = p => [w / 2 + s * (p[0] * B.right[0] + p[1] * B.right[1] + p[2] * B.right[2]), h / 2 - s * (p[0] * B.up[0] + p[1] * B.up[1] + p[2] * B.up[2])];
       const line = (a, b, color, wd = 1, dash) => { g.strokeStyle = color; g.lineWidth = wd; g.setLineDash(dash || []); g.beginPath(); g.moveTo(...pr(a)); g.lineTo(...pr(b)); g.stroke(); g.setLineDash([]); };
       const arrowhead = (a, b, color) => { const A = pr(a), Bp = pr(b), dx = Bp[0] - A[0], dy = Bp[1] - A[1], m = Math.hypot(dx, dy); if (m < 1) return; const ux = dx / m, uy = dy / m; g.fillStyle = color; g.beginPath(); g.moveTo(...Bp); g.lineTo(Bp[0] - 8 * ux + 4 * uy, Bp[1] - 8 * uy - 4 * ux); g.lineTo(Bp[0] - 8 * ux - 4 * uy, Bp[1] - 8 * uy + 4 * ux); g.fill(); };
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
       const L = view * 0.9;
-      [[[L, 0, 0], 'x'], [[0, L, 0], 'y'], [[0, 0, L], 'z']].forEach(([e, n]) => { line([0, 0, 0], e, '#35526b'); g.fillStyle = '#8fb3c4'; g.font = '12px system-ui'; g.fillText(n, ...pr(e)); });
+      [[[L, 0, 0], 'x'], [[0, L, 0], 'y'], [[0, 0, L], 'z']].forEach(([e, n]) => { line([0, 0, 0], e, '#d2d5d8'); g.fillStyle = '#4c6e7e'; g.font = '12px system-ui'; g.fillText(n, ...pr(e)); });
       // campo
       const n = 5, cell = 2 * view * 0.8 / (n - 1);
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
         const p = [-view * 0.8 + i * cell, -view * 0.8 + j * cell, -view * 0.8 + k * cell], v = Ffn(p), m = Math.hypot(...v);
         if (!(m > 1e-12) || !Number.isFinite(m)) continue;
         const q = p.map((x, l) => x + v[l] / m * cell * 0.35);
-        line(p, q, 'rgba(95,134,166,.5)');
+        line(p, q, 'rgba(112,151,184,.5)');
       }
       // eixo de rotação
-      if (ax) { const e = ax.dir.map(x => x * view * 0.95); line(e.map(x => -x), e, 'rgba(255,179,101,.35)', 1, [6, 5]); line([0, 0, 0], rot.map(x => x / Math.hypot(...rot) * Math.min(view * 0.7, 0.5 + Math.hypot(...rot) * 0.4)), '#ffb365', 3); arrowhead([0, 0, 0], rot.map(x => x / Math.hypot(...rot) * Math.min(view * 0.7, 0.5 + Math.hypot(...rot) * 0.4)), '#ffb365'); }
+      if (ax) { const e = ax.dir.map(x => x * view * 0.95); line(e.map(x => -x), e, 'rgba(153,90,0,.35)', 1, [6, 5]); line([0, 0, 0], rot.map(x => x / Math.hypot(...rot) * Math.min(view * 0.7, 0.5 + Math.hypot(...rot) * 0.4)), '#995a00', 3); arrowhead([0, 0, 0], rot.map(x => x / Math.hypot(...rot) * Math.min(view * 0.7, 0.5 + Math.hypot(...rot) * 0.4)), '#995a00'); }
       // esfera inicial e atual (paralelos e meridianos)
       const wire = (vs, color, wd, dash) => {
         const { nLon, nLat } = mesh, ring = i => 1 + (i - 1) * nLon;
         for (let i = 1; i < nLat; i += 2) for (let j = 0; j < nLon; j++) line(vs[ring(i) + j], vs[ring(i) + (j + 1) % nLon], color, wd, dash);
         for (let j = 0; j < nLon; j += 4) { let prev = vs[0]; for (let i = 1; i < nLat; i++) { line(prev, vs[ring(i) + j], color, wd, dash); prev = vs[ring(i) + j]; } line(prev, vs[vs.length - 1], color, wd, dash); }
       };
-      wire(states[0], 'rgba(159,183,199,.45)', 1, [3, 4]);
-      wire(cur, '#58d8cb', 1.4);
-      g.fillStyle = '#d9d0ff';
+      wire(states[0], 'rgba(93,96,98,.45)', 1, [3, 4]);
+      wire(cur, '#007d74', 1.4);
+      g.fillStyle = '#4c436a';
       for (const q of particles) { const [x, y] = pr(q.p); g.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
-      g.fillStyle = '#8fb3c4'; g.font = '11px system-ui'; g.fillText(`janela ±${fmt(view)}`, 8, h - 8);
+      g.fillStyle = '#4c6e7e'; g.font = '11px system-ui'; g.fillText(`janela ±${fmt(view)}`, 8, h - 8);
     }
 
     let drag = null;

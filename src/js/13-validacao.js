@@ -50,11 +50,11 @@ window.atlasValid = (() => {
   const DEFAULT_TOL = { abs: 1e-6, rel: 1e-6 };
   const registry = new Map();   // atividade → { title, cases }
 
-  const fmt = v => (v === null || v === undefined || Number.isNaN(v)) ? '—'
+  const fmt = v => (v === null || v === undefined || Number.isNaN(v)) ? 'n/d'
     : typeof v !== 'number' ? String(v)
     : Math.abs(v) !== 0 && (Math.abs(v) < 1e-4 || Math.abs(v) >= 1e6) ? v.toExponential(4)
       : String(Number(v.toPrecision(8)));
-  const fmtErr = v => (v === null || v === undefined) ? '—' : v === 0 ? '0' : v.toExponential(1);
+  const fmtErr = v => (v === null || v === undefined) ? 'n/d' : v === 0 ? '0' : v.toExponential(1);
   const fmtParams = p => Object.entries(p || {}).map(([k, v]) => `${k} = ${fmt(v)}`).join(', ');
 
   function normTol(tol) {

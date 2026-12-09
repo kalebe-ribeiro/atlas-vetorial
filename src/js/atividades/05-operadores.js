@@ -123,8 +123,8 @@
   if (!window.atlasProjeto) return;
   window.atlasProjeto.register({ id: 'atividade-5', tab: 'divergence', title: 'Atividade 5 · Divergente, rotacional e limite local', mount });
 
-  const fmt = v => (v === null || !Number.isFinite(v) ? '—' : Math.abs(v) < 1e-12 ? '0' : String(Number(v.toPrecision(5))).replace('.', ',').replace('-', '−'));
-  const sci = v => (v === null || !Number.isFinite(v) ? '—' : v === 0 ? '0' : v.toExponential(2).replace('.', ',').replace('-', '−'));
+  const fmt = v => (v === null || !Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-12 ? '0' : String(Number(v.toPrecision(5))).replace('.', ',').replace('-', '−'));
+  const sci = v => (v === null || !Number.isFinite(v) ? 'n/d' : v === 0 ? '0' : v.toExponential(2).replace('.', ',').replace('-', '−'));
   const NAMES = { Fabs: 'F = ((a + s)x − by, bx + (a − s)y)', cis: 'Cisalhamento (y, 0)', vortice: 'Vórtice G = (−y, x)/(x² + y²)', F1: 'F₁ = (x³, 0)', F2: 'F₂ = (0, x³)' };
 
   function mount(root) {
@@ -143,8 +143,8 @@
     function plane(cv, h, half, center = [0, 0]) {
       const { g, w } = sizeCanvas(cv, h), s = Math.min(w, h) / (2 * half);
       const X = x => w / 2 + (x - center[0]) * s, Y = y => h / 2 - (y - center[1]) * s;
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#1c3044'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(center[0] - 2 * half), Y(0)); g.lineTo(X(center[0] + 2 * half), Y(0)); g.moveTo(X(0), Y(center[1] - 2 * half)); g.lineTo(X(0), Y(center[1] + 2 * half)); g.stroke();
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#dee1e4'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(center[0] - 2 * half), Y(0)); g.lineTo(X(center[0] + 2 * half), Y(0)); g.moveTo(X(0), Y(center[1] - 2 * half)); g.lineTo(X(0), Y(center[1] + 2 * half)); g.stroke();
       return { g, w, h, X, Y, s };
     }
     function arrows(V2, F, half, center, color) {
@@ -189,7 +189,7 @@
     const theory = mk('details', 'atv-theory');
     theory.append(mk('summary', '', 'Investigação matemática'));
     [
-      'J F_{a,b,s} = a·I + b·[[0, −1], [1, 0]] + s·[[1, 0], [0, −1]]: expansão, rotação e deformação. div = 2a e rot = 2b; s não aparece em nenhum dos dois — deforma a região sem mudar área e sem girar o rotor ideal.',
+      'J F_{a,b,s} = a·I + b·[[0, −1], [1, 0]] + s·[[1, 0], [0, −1]]: expansão, rotação e deformação. div = 2a e rot = 2b; s não aparece em nenhum dos dois: deforma a região sem mudar área e sem girar o rotor ideal.',
       'O rotor ideal é um cata-vento infinitesimal: gira com velocidade angular rot/2 no ponto onde está. A região material é o conjunto de partículas: com s ≠ 0 ela estica, e seu raio marcado gira com velocidade diferente do rotor.',
       '(y, 0): trajetórias horizontais, rot = −1. O rotor gira a −1/2 rad/s, mas a região é cisalhada. Vórtice G: rot = 0 fora da origem; partículas giram em torno da origem, mas o rotor longe dela não gira.',
       'Fluxo/área = (1/πr²)∮F·ν ds e circulação/área = (1/πr²)∮F·T ds tendem a div F(c) e rot F(c). Para F₁ = (x³, 0), fluxo/área = 3c₁² + 3r²/4: erro 3r²/4, ordem 2. F₂ = (0, x³) dá o mesmo na circulação.',
@@ -235,18 +235,18 @@
       if (!states) return;
       const k = Math.min(states.length - 1, Math.round(t / H)), st = states[k], F = fieldOf(name, prm);
       const half = 3, V2 = plane(cv1, Math.min(Math.max(220, st1.clientWidth || 300), 420), half), g = V2.g;
-      arrows(V2, F, half, [0, 0], 'rgba(95,134,166,.45)');
+      arrows(V2, F, half, [0, 0], 'rgba(112,151,184,.45)');
       const path = (pts, close) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, V2.X(p[0]), V2.Y(p[1]))); if (close) g.closePath(); };
-      g.setLineDash([4, 4]); g.strokeStyle = 'rgba(159,183,199,.6)'; path(states[0].pts, true); g.stroke(); g.setLineDash([]);
-      g.fillStyle = 'rgba(88,216,203,.22)'; g.strokeStyle = '#58d8cb'; g.lineWidth = 1.6; path(st.pts, true); g.fill(); g.stroke();
+      g.setLineDash([4, 4]); g.strokeStyle = 'rgba(93,96,98,.6)'; path(states[0].pts, true); g.stroke(); g.setLineDash([]);
+      g.fillStyle = 'rgba(0,125,116,.22)'; g.strokeStyle = '#007d74'; g.lineWidth = 1.6; path(st.pts, true); g.fill(); g.stroke();
       g.beginPath(); g.moveTo(V2.X(st.ctr[0]), V2.Y(st.ctr[1])); g.lineTo(V2.X(st.mark[0]), V2.Y(st.mark[1])); g.lineWidth = 2.5; g.stroke();
       // rotor ideal: cruz de raio r no centro transportado
-      g.strokeStyle = '#ffb365'; g.lineWidth = 2.5;
+      g.strokeStyle = '#995a00'; g.lineWidth = 2.5;
       for (const d of [0, PI / 2]) {
         const ang = st.angle + d, dx = reg.r * 0.8 * Math.cos(ang), dy = reg.r * 0.8 * Math.sin(ang);
         g.beginPath(); g.moveTo(V2.X(st.ctr[0] - dx), V2.Y(st.ctr[1] - dy)); g.lineTo(V2.X(st.ctr[0] + dx), V2.Y(st.ctr[1] + dy)); g.stroke();
       }
-      g.fillStyle = '#ffb365'; g.beginPath(); g.arc(V2.X(st.ctr[0] + reg.r * 0.8 * Math.cos(st.angle)), V2.Y(st.ctr[1] + reg.r * 0.8 * Math.sin(st.angle)), 4, 0, 2 * PI); g.fill();
+      g.fillStyle = '#995a00'; g.beginPath(); g.arc(V2.X(st.ctr[0] + reg.r * 0.8 * Math.cos(st.angle)), V2.Y(st.ctr[1] + reg.r * 0.8 * Math.sin(st.angle)), 4, 0, 2 * PI); g.fill();
       const A0 = areaOf(states[0].pts), A = areaOf(st.pts), op = pointwise(name, prm, st.ctr);
       let dmax = 0, dmin = Infinity;
       for (const p of st.pts) { const d = Math.hypot(p[0] - st.ctr[0], p[1] - st.ctr[1]); dmax = Math.max(dmax, d); dmin = Math.min(dmin, d); }
@@ -266,8 +266,8 @@
       const name = kind2.value, c = [loc.x0, loc.y0], r = loc.r, F = fieldOf(name, prm);
       const q = quotients(name, prm, c, r), op = pointwise(name, prm, c);
       const half = Math.max(1.2 * r, 0.05), V2 = plane(cv2, Math.min(Math.max(200, st2.clientWidth || 300), 340), half * 1.4, c), g = V2.g;
-      arrows(V2, F, half * 1.4, c, 'rgba(95,134,166,.45)');
-      g.strokeStyle = '#58d8cb'; g.lineWidth = 1.5; g.beginPath(); g.arc(V2.X(c[0]), V2.Y(c[1]), r * V2.s, 0, 2 * PI); g.stroke();
+      arrows(V2, F, half * 1.4, c, 'rgba(112,151,184,.45)');
+      g.strokeStyle = '#007d74'; g.lineWidth = 1.5; g.beginPath(); g.arc(V2.X(c[0]), V2.Y(c[1]), r * V2.s, 0, 2 * PI); g.stroke();
       const m = 24; let big = 0; const comps = [];
       for (let k = 0; k < m; k++) {
         const th = 2 * PI * k / m, nu = [Math.cos(th), Math.sin(th)], T = [-nu[1], nu[0]], p = [c[0] + r * nu[0], c[1] + r * nu[1]], v = F(p);
@@ -277,27 +277,27 @@
       const L = big > 0 ? 0.45 * r / big : 0;
       for (const { p, nu, T, fn, ft } of comps) {
         g.lineWidth = 2.5;
-        g.strokeStyle = '#7ee08a'; g.beginPath(); g.moveTo(V2.X(p[0]), V2.Y(p[1])); g.lineTo(V2.X(p[0] + nu[0] * fn * L), V2.Y(p[1] + nu[1] * fn * L)); g.stroke();
-        g.strokeStyle = '#c4a8ff'; g.beginPath(); g.moveTo(V2.X(p[0]), V2.Y(p[1])); g.lineTo(V2.X(p[0] + T[0] * ft * L), V2.Y(p[1] + T[1] * ft * L)); g.stroke();
+        g.strokeStyle = '#128130'; g.beginPath(); g.moveTo(V2.X(p[0]), V2.Y(p[1])); g.lineTo(V2.X(p[0] + nu[0] * fn * L), V2.Y(p[1] + nu[1] * fn * L)); g.stroke();
+        g.strokeStyle = '#7a5eae'; g.beginPath(); g.moveTo(V2.X(p[0]), V2.Y(p[1])); g.lineTo(V2.X(p[0] + T[0] * ft * L), V2.Y(p[1] + T[1] * ft * L)); g.stroke();
       }
-      g.fillStyle = '#8fb3c4'; g.font = '11px system-ui'; g.fillText(`r = ${fmt(r)}`, 8, 16);
+      g.fillStyle = '#4c6e7e'; g.font = '11px system-ui'; g.fillText(`r = ${fmt(r)}`, 8, 16);
 
       // gráfico de convergência
       const conv = convergence(name, prm, c, r, 7);
       const { g: e, w, h } = sizeCanvas(cvErr, 180);
-      e.fillStyle = '#0a1523'; e.fillRect(0, 0, w, h);
+      e.fillStyle = '#fdfdfc'; e.fillRect(0, 0, w, h);
       const pts = [];
-      for (const row of conv) for (const [key, col] of [['errFlux', '#7ee08a'], ['errCirc', '#c4a8ff']]) if (row[key] > 1e-13) pts.push({ x: Math.log10(row.r), y: Math.log10(row[key]), col });
+      for (const row of conv) for (const [key, col] of [['errFlux', '#128130'], ['errCirc', '#7a5eae']]) if (row[key] > 1e-13) pts.push({ x: Math.log10(row.r), y: Math.log10(row[key]), col });
       if (pts.length) {
         const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
         const x0 = Math.min(...xs) - 0.1, x1 = Math.max(...xs) + 0.1, y0 = Math.min(...ys) - 0.5, y1 = Math.max(...ys) + 0.5;
         const PX = x => 40 + (x - x0) / (x1 - x0) * (w - 50), PY = y => h - 24 - (y - y0) / (y1 - y0) * (h - 34);
-        e.strokeStyle = '#35526b'; e.beginPath(); e.moveTo(40, 10); e.lineTo(40, h - 24); e.lineTo(w - 10, h - 24); e.stroke();
-        e.fillStyle = '#8fb3c4'; e.font = '10px system-ui';
+        e.strokeStyle = '#d2d5d8'; e.beginPath(); e.moveTo(40, 10); e.lineTo(40, h - 24); e.lineTo(w - 10, h - 24); e.stroke();
+        e.fillStyle = '#4c6e7e'; e.font = '10px system-ui';
         e.fillText('log₁₀ r', w - 50, h - 8); e.fillText('log₁₀ erro', 2, 10);
-        const ref = pts[0]; e.setLineDash([4, 4]); e.strokeStyle = 'rgba(255,210,122,.6)'; e.beginPath(); e.moveTo(PX(x0), PY(ref.y + 2 * (x0 - ref.x))); e.lineTo(PX(x1), PY(ref.y + 2 * (x1 - ref.x))); e.stroke(); e.setLineDash([]);
+        const ref = pts[0]; e.setLineDash([4, 4]); e.strokeStyle = 'rgba(127,92,0,.6)'; e.beginPath(); e.moveTo(PX(x0), PY(ref.y + 2 * (x0 - ref.x))); e.lineTo(PX(x1), PY(ref.y + 2 * (x1 - ref.x))); e.stroke(); e.setLineDash([]);
         for (const p of pts) { e.fillStyle = p.col; e.beginPath(); e.arc(PX(p.x), PY(p.y), 3.5, 0, 2 * PI); e.fill(); }
-      } else { e.fillStyle = '#8fb3c4'; e.font = '12px system-ui'; e.fillText('Erro ≈ 0 em todos os raios: campo linear, quociente exato.', 12, h / 2); }
+      } else { e.fillStyle = '#4c6e7e'; e.font = '12px system-ui'; e.fillText('Erro ≈ 0 em todos os raios: campo linear, quociente exato.', 12, h / 2); }
 
       const rows = q.status === 'ok' ? [
         ['∮F·ν ds (fluxo)', fmt(q.fluxTotal)], ['fluxo/área', fmt(q.flux)], ['div F(c) pontual', fmt(op.div)], ['erro fluxo', sci(Math.abs(q.flux - op.div))],
@@ -305,7 +305,7 @@
       ] : [['status', q.status], ['', q.message]];
       if (conv[0].errFlux !== null && conv[1].errFlux !== null) {
         const of = order(conv[0].errFlux, conv[1].errFlux), oc = order(conv[0].errCirc, conv[1].errCirc);
-        rows.push(['ordem observada (fluxo)', of === null ? '— (erro ≈ 0)' : fmt(of)], ['ordem observada (circ.)', oc === null ? '— (erro ≈ 0)' : fmt(oc)]);
+        rows.push(['ordem observada (fluxo)', of === null ? 'n/d (erro ≈ 0)' : fmt(of)], ['ordem observada (circ.)', oc === null ? 'n/d (erro ≈ 0)' : fmt(oc)]);
       }
       rowsTo(read2, rows);
       msg2.textContent = q.status !== 'ok' ? 'O círculo passa pela singularidade: a integral não existe; nenhum quociente é mostrado.'

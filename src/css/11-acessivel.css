@@ -2,73 +2,53 @@
    seções extras escondidas, validação recolhida, alvos maiores e leitura confortável. */
 
 /* Atalho de teclado: aparece só quando recebe foco. */
-.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:#0e3d3f;color:#e6fffb;border:2px solid #5fe0d3;border-radius:9px;padding:10px 14px;font-weight:700;text-decoration:none}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:#dbdfdf;color:#1a1e1d;border:2px solid #007971;border-radius:var(--r);padding:10px 14px;font-weight:700;text-decoration:none}
 .skip-link:focus{top:12px}
 
-/* Página inicial: três caminhos, o primeiro em destaque. */
-.start-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;max-width:760px}
-.start-path{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:13px 15px;border-radius:12px;border:1px solid #39576d;background:#11233a;color:#e3f0f9;cursor:pointer;min-height:76px;transition:background .18s,border-color .18s,transform .12s}
-.start-path b{font-size:14.5px;font-weight:700}
-.start-path small{font-size:12.5px;color:#a9c3d3;line-height:1.4}
-.start-path:hover{background:#163450;border-color:#58d8cb}
-.start-path:active{transform:translateY(1px)}
-.start-path.start-main{background:#145150;border-color:#5fe0d3}
-.start-path.start-main small{color:#c9f3ec}
-.start-path.start-main:hover{background:#186260}
-@media(max-width:760px){.start-paths{grid-template-columns:1fr}.start-path{min-height:0}}
-
 /* Registro da equipe e diário: recolhidos, com resumo à vista. */
-.p3-record,.project-log{border:1px solid #30475e;border-radius:12px;background:#111e30;margin-top:14px}
+.p3-record,.project-log{border:1px solid #d6d9dc;border-radius:var(--r);background:#e5e8eb;margin-top:14px}
 .p3-record>summary,.project-log>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:13px 16px;cursor:pointer;list-style:none;min-height:48px}
 .p3-record>summary::-webkit-details-marker,.project-log>summary::-webkit-details-marker{display:none}
-.p3-record>summary::before,.project-log>summary::before{content:'▸';color:#7fd8cf;transition:transform .15s;display:inline-block}
+.p3-record>summary::before,.project-log>summary::before{content:'▸';color:#006f68;transition:transform .15s;display:inline-block}
 .p3-record[open]>summary::before,.project-log[open]>summary::before{transform:rotate(90deg)}
-.p3-record-title,.project-log>summary h2{font-size:15px;font-weight:700;color:#d6eeef;margin:0}
-.p3-record>summary small,.project-log>summary small{color:#a9c3d3;font-size:12.5px;margin:0}
-.p3-record>.p3-section{padding:14px 16px;border-top:1px solid #263b50;border-bottom:0}
+.p3-record-title,.project-log>summary h2{font-size:15px;font-weight:700;color:#272b2b;margin:0}
+.p3-record>summary small,.project-log>summary small{color:#525557;font-size:12.5px;margin:0}
+.p3-record>.p3-section{padding:14px 16px;border-top:1px solid #dadde0;border-bottom:0}
 .project-log{padding:0}
 .project-log>:not(summary){margin-left:16px;margin-right:16px}
 .project-log>.project-actions{margin-bottom:16px}
 
-/* Dica de primeira visita: três passos curtos. */
-.first-tip{align-items:flex-start;flex-wrap:wrap}
-.tip-steps{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none;counter-reset:passo;flex:1 1 520px}
-.tip-steps li{counter-increment:passo;display:flex;gap:8px;align-items:baseline;font-size:13.5px}
-.tip-steps li::before{content:counter(passo);flex:none;width:21px;height:21px;border-radius:50%;background:#2b5a2c;color:#e4ffd9;font-weight:700;font-size:12px;display:inline-grid;place-items:center;transform:translateY(-1px)}
-.tip-more{flex-basis:100%;order:3;margin:2px 0 0;color:#b9d6b0;font-size:12.5px}
-#firstTipClose{order:2;align-self:center}
-
 /* Título do módulo no laboratório (é o h1 da tela). */
-#projectContext h1{font-size:14px;margin:0;color:#d5fbf3;font-weight:700;letter-spacing:0}
+#projectContext h1{font-size:14px;margin:0;color:#262929;font-weight:700;letter-spacing:0}
 
 /* Aula guiada em andamento: faixa fixa abaixo do módulo. */
 .lesson-dock{max-width:1510px;margin:10px auto 0;padding:0 20px}
 .lesson-dock[hidden],body.project-home .lesson-dock{display:none!important}
-.guided-toolbar.docked{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0!important;border:1px solid #4f5f9a;background:#161d3a;border-radius:12px;padding:9px 14px}
+.guided-toolbar.docked{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0!important;border:1px solid #8b9ede;background:#e6e7eb;border-radius:var(--r);padding:9px 14px}
 .guided-toolbar.docked .guided-heading small,.guided-toolbar.docked .guided-spark{display:none}
-.guided-toolbar.docked .guided-heading strong{font-size:13px;color:#c9d2ff}
+.guided-toolbar.docked .guided-heading strong{font-size:13px;color:#42486e}
 .guided-toolbar.docked select{flex:0 1 300px;width:auto;min-height:34px}
 .guided-toolbar.docked .guided-controls{flex:none;flex-wrap:nowrap}
-.guided-toolbar.docked .guided-explanation{flex:1 1 100%;order:5;margin:0;font-size:13.5px;line-height:1.5;color:#e3e8ff}
+.guided-toolbar.docked .guided-explanation{flex:1 1 100%;order:5;margin:0;font-size:13.5px;line-height:1.5;color:#2a2a2d}
 .guided-counter{font-size:12.5px}
 .guided-toolbar.docked #lessonExample{display:none}
 .lesson-end{margin-left:auto}
 @media(max-width:800px){.lesson-dock{padding:0 10px}}
 
 /* Painel de controles: títulos à esquerda, junto da seta; alvos maiores. */
-.cg-title{justify-content:flex-start!important;align-items:center;min-height:34px;padding:4px 2px;margin-bottom:6px!important;border-radius:7px}
-.cg-title:hover{background:#ffffff0a}
+.cg-title{justify-content:flex-start!important;align-items:center;min-height:34px;padding:4px 2px;margin-bottom:6px!important;border-radius:var(--r)}
+.cg-title:hover{background:#1717170a}
 .cg-hidden{display:none!important}
-.cg-more{display:block;width:100%;margin:4px 0 12px;padding:10px 12px;border-radius:10px;border:1px dashed #3d6178;background:transparent;color:#9fe3da;font-weight:650;font-size:13px;cursor:pointer;text-align:center}
-.cg-more:hover{background:#12283a;border-style:solid}
-.cg-more[aria-expanded="true"]{color:#a9c3d3;border-color:#2d4258}
+.cg-more{display:block;width:100%;margin:4px 0 12px;padding:10px 12px;border-radius:var(--r);border:1px dashed #9ac1db;background:transparent;color:#115b54;font-weight:650;font-size:13px;cursor:pointer;text-align:center}
+.cg-more:hover{background:#e2e5e7;border-style:solid}
+.cg-more[aria-expanded="true"]{color:#525557;border-color:#d8dadd}
 .cg-all{min-height:28px;padding:4px 8px}
 
 /* Validação das atividades: resumo à vista, tabela num clique, rolagem lateral dentro do quadro. */
 .av-valid{padding:0}
 .av-valid>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:12px 14px;cursor:pointer;list-style:none}
 .av-valid>summary::-webkit-details-marker{display:none}
-.av-valid>summary::before{content:'▸';color:#7fd8cf;transition:transform .15s;display:inline-block}
+.av-valid>summary::before{content:'▸';color:#006f68;transition:transform .15s;display:inline-block}
 .av-valid[open]>summary::before{transform:rotate(90deg)}
 .av-valid>summary .av-valid-title{margin:0}
 .av-valid>summary .av-valid-summary{margin:0;font-size:12.5px}
@@ -76,11 +56,11 @@
 .av-valid-table td:first-child,.av-valid-table th:first-child{min-width:130px}
 
 /* Aviso de zoom quando a roda passa por cima do gráfico. */
-.wheel-hint{position:fixed;z-index:120;transform:translate(-50%,-50%);background:#0b1627ee;color:#e6f6ff;border:1px solid #3f6d80;border-radius:10px;padding:9px 13px;font-size:13px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:min(360px,80vw);text-align:center}
+.wheel-hint{position:fixed;z-index:120;transform:translate(-50%,-50%);background:#e9ecefee;color:#1f2223;border:1px solid #88b8cc;border-radius:var(--r);padding:9px 13px;font-size:13px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:min(360px,80vw);text-align:center}
 .wheel-hint.on{opacity:1}
 
 /* Gráfico com foco de teclado visível. */
-#mainCanvas:focus-visible{outline:3px solid #5fe0d3;outline-offset:-3px}
+#mainCanvas:focus-visible{outline:3px solid #007971;outline-offset:-3px}
 
 /* Leitura: nada abaixo de 12 px nos textos de apoio. */
 input[type=range]{min-height:24px}
@@ -95,7 +75,7 @@ input[type=range]{min-height:24px}
   .first-tip{padding:10px 12px}
   .tip-steps li{font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){.start-path,.wheel-hint,.cg-title{transition:none}}
+@media(prefers-reduced-motion:reduce){.wheel-hint,.cg-title{transition:none}}
 
 /* Leitura: textos de apoio com no mínimo 12 px (havia rótulos de 10 e 11 px). */
 body .activity-text small,body .stat span,body .nav-btn .num,body .math-card .note,body .legend span,body .legend .hint,

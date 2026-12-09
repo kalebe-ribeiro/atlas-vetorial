@@ -161,8 +161,8 @@
   if (!window.atlasProjeto) return;
   window.atlasProjeto.register({ id: 'atividade-9', tab: 'gauss', title: 'Atividade 9 · Gauss: fluxo e cavidades', mount });
 
-  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? '—' : Math.abs(v) < 1e-8 ? '≈ 0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
-  const val = r => (!r ? '—' : r.status === 'ok' ? fmt(r.value) : r.status);
+  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-8 ? '≈ 0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
+  const val = r => (!r ? 'n/d' : r.status === 'ok' ? fmt(r.value) : r.status);
 
   function mount(root) {
     const doc = root.ownerDocument;
@@ -240,7 +240,7 @@
       const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
       const B = window.atlasCamera.basis(cam.yaw, cam.pitch), s = Math.min(w, h) / (2.6 * Math.max(1, R.r2));
       const pr = p => [w / 2 + s * dot(p, B.right), h / 2 - s * dot(p, B.up)];
-      g.fillStyle = '#0a1523'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#fdfdfc'; g.fillRect(0, 0, w, h);
       const quads = [];
       const sphereQuads = (rho, sign) => {
         const S = sphere(rho), nt = 18, nf = 36;
@@ -259,21 +259,21 @@
       for (const q of quads) {
         const k = Number.isFinite(q.fn) ? q.fn / big : 0;
         g.fillStyle = k >= 0 ? `rgba(255,110,110,${0.15 + 0.6 * k})` : `rgba(110,160,255,${0.15 - 0.6 * k})`;
-        g.strokeStyle = 'rgba(10,21,35,.5)'; g.lineWidth = 0.6;
+        g.strokeStyle = 'rgba(234,236,239,.5)'; g.lineWidth = 0.6;
         g.beginPath(); q.pts.forEach((p, i) => (i ? g.lineTo : g.moveTo).apply(g, pr(p))); g.closePath(); g.fill(); g.stroke();
       }
       if (nrm.checked) {
         const arrowsOn = (rho, sign) => {
           for (const [t, f] of [[0.6, 3.5], [1.2, 2.4], [1.6, 4.2], [2.3, 3], [1.57, 3.14], [0.9, 4.9]]) {
             const p = sphere(rho).at(t, f), nv = p.map(x => sign * x / rho), q = p.map((x, i) => x + nv[i] * 0.35);
-            const A = pr(p), Bq = pr(q); g.strokeStyle = sign > 0 ? '#ffd27a' : '#7ee08a'; g.lineWidth = 2; g.beginPath(); g.moveTo(...A); g.lineTo(...Bq); g.stroke();
+            const A = pr(p), Bq = pr(q); g.strokeStyle = sign > 0 ? '#7f5c00' : '#128130'; g.lineWidth = 2; g.beginPath(); g.moveTo(...A); g.lineTo(...Bq); g.stroke();
             g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(...Bq, 2.5, 0, 2 * PI); g.fill();
           }
         };
         arrowsOn(R.r2, 1);
         if (R.r1 > 0) arrowsOn(R.r1, -1);
       }
-      g.fillStyle = name === 'G' ? '#ff6e6e' : '#e8f1f7'; g.beginPath(); g.arc(...pr([0, 0, 0]), 3.5, 0, 2 * PI); g.fill();
+      g.fillStyle = name === 'G' ? '#ce4046' : '#222426'; g.beginPath(); g.arc(...pr([0, 0, 0]), 3.5, 0, 2 * PI); g.fill();
 
       let pos = 0, tot = 0;
       for (const q of quads) if (Number.isFinite(q.fn)) { tot++; if (q.fn > 0) pos++; }

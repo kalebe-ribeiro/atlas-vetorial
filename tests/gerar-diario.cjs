@@ -1,4 +1,4 @@
-// Gera o diário do painel "Roteiro do projeto" (formato atlas-projeto-diario-v3) e o CSV de validação,
+// Gera o diário da página Início (formato atlas-projeto-diario-v3) e o CSV de validação,
 // a partir dos casos que o próprio laboratório calcula (atlasValid). Para cada atividade 1–9 registra
 // dois casos: o primeiro caso predefinido e o primeiro caso com parâmetro inédito.
 // Rodar com: node tests/gerar-diario.cjs [nome da equipe]

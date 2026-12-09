@@ -1,14 +1,14 @@
 /* Sliders e relógio de 11-parametros.js. */
 .ap-group{display:grid;gap:8px}
 .ap-slider{display:grid;grid-template-columns:minmax(70px,auto) 1fr 84px;align-items:center;gap:6px 10px}
-.ap-slider-label{color:#c4e5ed;font-size:13px;font-weight:650}
-.ap-slider-range{width:100%;accent-color:#58d8cb}
-.ap-slider-number{width:100%;background:#0c1726;color:#e3f0f9;border:1px solid #39576d;border-radius:7px;padding:4px 6px;font:inherit;font-size:13px}
-.ap-slider-number[aria-invalid=true]{border-color:#ff7b7b}
-.ap-slider-out{grid-column:2/4;color:#ffb365;font-size:11px}
+.ap-slider-label{color:#343838;font-size:13px;font-weight:650}
+.ap-slider-range{width:100%;accent-color:#007d74}
+.ap-slider-number{width:100%;background:#e9ebee;color:#232628;border:1px solid #d0d4d6;border-radius:var(--r);padding:4px 6px;font:inherit;font-size:13px}
+.ap-slider-number[aria-invalid=true]{border-color:#c4464a}
+.ap-slider-out{grid-column:2/4;color:#995a00;font-size:11px}
 .ap-slider-out[hidden]{display:none}
 .ap-clock{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ap-clock button{background:#172b40;color:#e3f0f9;border:1px solid #39576d;border-radius:9px;padding:6px 11px;font-weight:650}
-.ap-clock button[aria-pressed=true]{background:#185052;border-color:#58d8cb}
-.ap-clock-bar{flex:1;min-width:120px;accent-color:#58d8cb}
-.ap-clock-t{color:#a6c9d8;font-variant-numeric:tabular-nums;font-size:13px;min-width:64px}
+.ap-clock button{background:#e0e3e6;color:#232628;border:1px solid #d0d4d6;border-radius:var(--r);padding:6px 11px;font-weight:650}
+.ap-clock button[aria-pressed=true]{background:#d4d9d9;border-color:#007d74}
+.ap-clock-bar{flex:1;min-width:120px;accent-color:#007d74}
+.ap-clock-t{color:#505355;font-variant-numeric:tabular-nums;font-size:13px;min-width:64px}
