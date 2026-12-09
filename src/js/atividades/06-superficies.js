@@ -207,11 +207,11 @@
     const grp1 = P.group(sl1, [
       { name: 'a', label: 'a', min: -1.5, max: 1.5, value: pp.a }, { name: 'b', label: 'b', min: -1.5, max: 1.5, value: pp.b },
       { name: 'u0', label: 'u₀', min: -1, max: 1, value: pp.u0 }, { name: 'v0', label: 'v₀', min: -1, max: 1, value: pp.v0 },
-      { name: 'du', label: 'Δu', min: 0.001, max: 1, step: 0.001, value: pp.du }, { name: 'dv', label: 'Δv', min: 0.001, max: 1, step: 0.001, value: pp.dv }
+      { name: 'du', label: 'Δu', min: 0.001, max: 1, step: 0.001, value: pp.du, gt: 0 }, { name: 'dv', label: 'Δv', min: 0.001, max: 1, step: 0.001, value: pp.dv, gt: 0 }
     ], v => { Object.assign(pp, v); schedule(); });
     const grp2 = P.group(sl2, [
       { name: 'theta', label: 'θ (°)', min: 0, max: 180, step: 1, value: dp.theta }, { name: 'phi', label: 'φ (°)', min: 0, max: 360, step: 1, value: dp.phi },
-      { name: 'R', label: 'R', min: 0.1, max: 2, value: dp.R },
+      { name: 'R', label: 'R', min: 0.1, max: 2, value: dp.R, gt: 0 },
       { name: 'px', label: 'p₁', min: -1.5, max: 1.5, value: dp.px }, { name: 'py', label: 'p₂', min: -1.5, max: 1.5, value: dp.py }, { name: 'pz', label: 'p₃', min: -1.5, max: 1.5, value: dp.pz },
       { name: 'F1', label: 'F₁', min: -3, max: 3, value: dp.F1 }, { name: 'F2', label: 'F₂', min: -3, max: 3, value: dp.F2 }, { name: 'F3', label: 'F₃', min: -3, max: 3, value: dp.F3 },
       { name: 's', label: 'ponto da borda s (°)', min: 0, max: 360, step: 1, value: dp.s }

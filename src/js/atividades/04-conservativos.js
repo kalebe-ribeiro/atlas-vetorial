@@ -160,7 +160,7 @@
     const gL = P.group(box1, [{ name: 'lambda', label: 'λ', min: -2, max: 2, value: st.lambda }], v => { Object.assign(st, v); schedule(); });
     const gG = P.group(box2, [
       { name: 'cx', label: 'centro x', min: -2, max: 2, value: lp.cx }, { name: 'cy', label: 'centro y', min: -2, max: 2, value: lp.cy },
-      { name: 'r', label: 'raio', min: 0.1, max: 2, value: lp.r }, { name: 'voltas', label: 'voltas', min: 1, max: 3, step: 1, value: lp.voltas }
+      { name: 'r', label: 'raio', min: 0.1, max: 2, value: lp.r, gt: 0 }, { name: 'voltas', label: 'voltas', min: 1, max: 3, step: 1, value: lp.voltas, integer: true, ge: 1 }
     ], v => { Object.assign(lp, v); schedule(); });
     flip.addEventListener('click', () => { sign = -sign; schedule(); });
     [fx, fy].forEach(e => e.addEventListener('input', schedule));

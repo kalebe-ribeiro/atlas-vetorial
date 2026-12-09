@@ -243,3 +243,8 @@ body .skip-link{background:var(--ink);color:var(--sheet);border:0}
 /* Contraste mínimo de 4,5:1 nos rótulos que vinham de regras mais específicas. */
 body .app .eyebrow,body .app .analysis-kicker,body .app .help{color:var(--muted)}
 body .app .av-status{color:var(--accent-ink)}
+
+/* Mínimo de 12 px em todo texto e 24 px de altura nos resumos que abrem e fecham. */
+body .app :is(small,.flow-status,.v9-status,.v9-banner,.analysis-legend span,.elec-chips span,.v10-small,.v13-compare button,.explore-progress span,.explore-progress b,.minor-btn,.ap-slider-out){font-size:12px}
+body .gs-key{font-size:12px}
+body .app details>summary{min-height:24px;line-height:24px}

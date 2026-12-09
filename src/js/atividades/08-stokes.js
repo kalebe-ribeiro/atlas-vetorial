@@ -171,7 +171,7 @@
     const box2 = mk('div', 'atv-controls');
     c2.append(labeled('Campo', kind2), box2);
     const cv2 = mk('canvas', 'atv-canvas'); cv2.setAttribute('aria-label', 'Disco, hemisfério e paraboloide com a mesma borda');
-    st2.append(cv2, mk('p', 'atv-legend', 'teal: disco · lilás: hemisfério · laranja: paraboloide · branco: borda comum (anti-horária vista de cima) · setas: normais'));
+    st2.append(cv2, mk('p', 'atv-legend', 'teal: disco · lilás: hemisfério · laranja: paraboloide · preto: borda comum (anti-horária vista de cima) · setas: normais'));
     const read2 = mk('dl', 'atv-read'); side2.append(read2);
     g2.append(c2, st2, side2);
 
@@ -194,10 +194,10 @@
     const gW = P.group(boxW, [{ name: 'wx', label: 'ω₁', min: -2, max: 2, value: prm.wx }, { name: 'wy', label: 'ω₂', min: -2, max: 2, value: prm.wy }, { name: 'wz', label: 'ω₃', min: -2, max: 2, value: prm.wz }], v => { Object.assign(prm, v); schedule(); });
     const gD = P.group(boxD, [
       { name: 'theta', label: 'θ da normal (°)', min: 0, max: 180, step: 1, value: dk.theta }, { name: 'phi', label: 'φ da normal (°)', min: 0, max: 360, step: 1, value: dk.phi },
-      { name: 'R', label: 'R', min: 0.001, max: 1.5, step: 0.001, value: dk.R },
+      { name: 'R', label: 'R', min: 0.001, max: 1.5, step: 0.001, value: dk.R, gt: 0 },
       { name: 'px', label: 'p₁', min: -1.5, max: 1.5, value: dk.px }, { name: 'py', label: 'p₂', min: -1.5, max: 1.5, value: dk.py }, { name: 'pz', label: 'p₃', min: -1.5, max: 1.5, value: dk.pz }
     ], v => { Object.assign(dk, v); schedule(); });
-    const g2s = P.group(box2, [{ name: 'R', label: 'raio da borda R', min: 0.2, max: 1.5, value: sf.R }, { name: 'h', label: 'altura h do paraboloide', min: 0.05, max: 2, value: sf.h }], v => { Object.assign(sf, v); schedule(); });
+    const g2s = P.group(box2, [{ name: 'R', label: 'raio da borda R', min: 0.2, max: 1.5, value: sf.R, gt: 0 }, { name: 'h', label: 'altura h do paraboloide', min: 0.05, max: 2, value: sf.h }], v => { Object.assign(sf, v); schedule(); });
     flip.addEventListener('click', () => { dk.sigma = -dk.sigma; schedule(); });
     halve.addEventListener('click', () => { gD.setAll({ R: dk.R / 2 }); Object.assign(dk, gD.values()); schedule(); });
     [kind, kind2].forEach(e => e.addEventListener('change', schedule));

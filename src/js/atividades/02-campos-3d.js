@@ -187,7 +187,7 @@
     const gG = P.group(boxG, [
       { name: 'alpha', label: 'α', min: -2, max: 2, value: prm.alpha }, { name: 'beta', label: 'β', min: -2, max: 2, value: prm.beta }, { name: 'gamma', label: 'γ', min: -2, max: 2, value: prm.gamma }
     ], v => { Object.assign(prm, v); schedule(); });
-    const gR = P.group(boxR, [{ name: 'r', label: 'raio da esfera', min: 0.2, max: 1.5, value: prm.r }], v => { Object.assign(prm, v); schedule(); });
+    const gR = P.group(boxR, [{ name: 'r', label: 'raio da esfera', min: 0.2, max: 1.5, value: prm.r, gt: 0 }], v => { Object.assign(prm, v); schedule(); });
     let table = null;
     const clock = P.clock(clockBox, { tMax: T_MAX, speed: 0.5, onTick: tt => { t = tt; draw(); } });
     table = V.table(validBox, '2', {

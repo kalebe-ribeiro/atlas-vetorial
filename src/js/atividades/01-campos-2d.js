@@ -83,7 +83,7 @@
     return { tipo: 'Espiral (foco)', texto: `Espirais logarítmicas que ${sai}, giro ${giro}. ${area} como e^(2at).` };
   }
 
-  const fmt = v => (Math.abs(v) < 1e-12 ? '0' : String(Number(v.toPrecision(6))).replace('.', ','));
+  const fmt = v => (Math.abs(v) < 1e-12 ? '0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
   /** Texto de c₁·v₁ + c₂·v₂ sem "+ −" nem "1x". */
   function linear(c1, v1, c2, v2) {
     const term = (c, v, first) => {
@@ -177,7 +177,7 @@
     const sliders = P.group(left, [
       { name: 'a', label: 'a (expansão)', min: -1, max: 1, step: 0.01, value: prm.a },
       { name: 'b', label: 'b (rotação)', min: -2, max: 2, step: 0.01, value: prm.b },
-      { name: 'r', label: 'raio inicial', min: 0.1, max: 2, step: 0.01, value: prm.r },
+      { name: 'r', label: 'raio inicial', min: 0.1, max: 2, step: 0.01, value: prm.r, gt: 0 },
       { name: 'cx', label: 'centro x', min: -2, max: 2, step: 0.01, value: prm.cx },
       { name: 'cy', label: 'centro y', min: -2, max: 2, step: 0.01, value: prm.cy }
     ], v => { prm = v; schedule(); });

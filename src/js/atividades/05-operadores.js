@@ -206,10 +206,10 @@
       { name: 'a', label: 'a', min: -1, max: 1, value: prm.a }, { name: 'b', label: 'b', min: -2, max: 2, value: prm.b }, { name: 's', label: 's', min: -1, max: 1, value: prm.s }
     ], v => { Object.assign(prm, v); dirty = true; schedule(); });
     const grp1 = P.group(box1, [
-      { name: 'cx', label: 'centro x', min: -2, max: 2, value: reg.cx }, { name: 'cy', label: 'centro y', min: -2, max: 2, value: reg.cy }, { name: 'r', label: 'raio', min: 0.1, max: 1.5, value: reg.r }
+      { name: 'cx', label: 'centro x', min: -2, max: 2, value: reg.cx }, { name: 'cy', label: 'centro y', min: -2, max: 2, value: reg.cy }, { name: 'r', label: 'raio', min: 0.1, max: 1.5, value: reg.r, gt: 0 }
     ], v => { Object.assign(reg, v); dirty = true; schedule(); });
     const grp2 = P.group(box2, [
-      { name: 'x0', label: 'centro x', min: -2, max: 2, value: loc.x0 }, { name: 'y0', label: 'centro y', min: -2, max: 2, value: loc.y0 }, { name: 'r', label: 'raio r', min: 0.001, max: 1.5, step: 0.001, value: loc.r }
+      { name: 'x0', label: 'centro x', min: -2, max: 2, value: loc.x0 }, { name: 'y0', label: 'centro y', min: -2, max: 2, value: loc.y0 }, { name: 'r', label: 'raio r', min: 0.001, max: 1.5, step: 0.001, value: loc.r, gt: 0 }
     ], v => { Object.assign(loc, v); schedule(); });
     halve.addEventListener('click', () => { grp2.setAll({ r: loc.r / 2 }); Object.assign(loc, grp2.values()); schedule(); });
     kind1.addEventListener('change', () => { dirty = true; schedule(); });

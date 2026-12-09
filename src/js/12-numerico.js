@@ -53,8 +53,8 @@ window.atlasNum = (() => {
 
   const LIMIT = 1e8;
   const dist = (p, q) => Math.hypot(...p.map((v, i) => v - q[i]));
-  const fmt = v => Number(v.toPrecision(4)).toString();
-  const fmtPt = p => `(${p.map(fmt).join(', ')})`;
+  const fmt = v => Number(v.toPrecision(4)).toString().replace('.', ',').replace('-', '−');
+  const fmtPt = p => `(${p.map(fmt).join('; ')})`;
 
   /* ---------- Básico · frente B ---------- */
 

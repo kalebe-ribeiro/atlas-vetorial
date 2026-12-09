@@ -306,6 +306,8 @@ window.atlasParam = (() => {
    * Cria um slider com campo numérico ao lado, ligado ao mesmo valor.
    * Digitar no campo aceita valores fora de [min, max] (parâmetros não
    * predefinidos são exigência do roteiro); o slider só fica no limite.
+   * Valores fora do domínio (gt, ge, integer) não são aplicados: o campo
+   * fica marcado como inválido, com o motivo ao lado, até sair do campo.
    *
    * @param {HTMLElement} root
    * @param {object} spec
@@ -315,11 +317,14 @@ window.atlasParam = (() => {
    * @param {number} spec.max
    * @param {number} [spec.step=0.01]
    * @param {number} spec.value
+   * @param {number} [spec.gt]       domínio: o valor digitado precisa ser > gt (ex.: raio > 0)
+   * @param {number} [spec.ge]       domínio: o valor digitado precisa ser ≥ ge
+   * @param {boolean} [spec.integer] domínio: o valor digitado precisa ser inteiro (ex.: número de células)
    * @param {(v: number) => void} [spec.onChange]  chamada a cada mudança, inclusive por set()
    * @returns {{ get(): number, set(v: number): void, el: HTMLElement, destroy(): void }}
    */
   function slider(root, spec) {
-    const { name, label = name, min, max, step = 0.01, onChange } = spec;
+    const { name, label = name, min, max, step = 0.01, onChange, gt, ge, integer = false } = spec;
     if (!(min < max)) throw new Error(`slider ${name}: min precisa ser menor que max.`);
     const doc = root.ownerDocument;
     let value = Number(spec.value);
@@ -331,7 +336,16 @@ window.atlasParam = (() => {
     const box = el(doc, 'input', 'ap-slider-number', { type: 'number', step, 'aria-label': `${label} (valor exato)` });
     const flag = el(doc, 'span', 'ap-slider-out');
     flag.textContent = 'fora do intervalo do slider';
-    wrap.append(text, range, box, flag);
+    const bad = el(doc, 'span', 'ap-slider-bad');
+    bad.hidden = true;
+    wrap.append(text, range, box, flag, bad);
+    /** Motivo de recusa, ou '' se o valor está no domínio. */
+    const reason = v => {
+      if (integer && !Number.isInteger(v)) return ge !== undefined ? `precisa ser inteiro, ≥ ${fmt(ge)}` : 'precisa ser inteiro';
+      if (gt !== undefined && !(v > gt)) return `precisa ser maior que ${fmt(gt)}`;
+      if (ge !== undefined && !(v >= ge)) return `precisa ser ≥ ${fmt(ge)}`;
+      return '';
+    };
     root.appendChild(wrap);
 
     const paint = fromBox => {
@@ -347,10 +361,12 @@ window.atlasParam = (() => {
     const onRange = () => commit(Number(range.value), false);
     const onBox = () => {
       const v = Number(box.value);
-      if (box.value.trim() !== '' && Number.isFinite(v)) { box.removeAttribute('aria-invalid'); commit(v, true); }
+      const why = box.value.trim() !== '' && Number.isFinite(v) ? reason(v) : 'número inválido';
+      bad.textContent = why; bad.hidden = !why;
+      if (!why) { box.removeAttribute('aria-invalid'); commit(v, true); }
       else box.setAttribute('aria-invalid', 'true');
     };
-    const onBlur = () => { box.removeAttribute('aria-invalid'); paint(false); };
+    const onBlur = () => { box.removeAttribute('aria-invalid'); bad.hidden = true; paint(false); };
     range.addEventListener('input', onRange);
     box.addEventListener('input', onBox);
     box.addEventListener('change', onBlur);

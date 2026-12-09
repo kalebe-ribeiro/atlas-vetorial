@@ -107,7 +107,7 @@
   if (!window.atlasProjeto) return;
   window.atlasProjeto.register({ id: 'atividade-3', tab: 'curves', title: 'Atividade 3 · Integrais de linha e trabalho', mount });
 
-  const fmt = v => (!Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-12 ? '0' : String(Number(v.toPrecision(6))).replace('.', ','));
+  const fmt = v => (!Number.isFinite(v) ? 'n/d' : Math.abs(v) < 1e-12 ? '0' : String(Number(v.toPrecision(6))).replace('.', ',').replace('-', '−'));
 
   function mount(root) {
     const doc = root.ownerDocument;
@@ -164,7 +164,7 @@
 
     /* estado */
     let R = 1, reversed = false, t = 0, data = null, raf = 0;
-    const radius = P.slider(rBox, { name: 'R', label: 'raio R', min: 0.2, max: 2.5, step: 0.01, value: R, onChange: v => { R = v; schedule(); } });
+    const radius = P.slider(rBox, { name: 'R', label: 'raio R', min: 0.2, max: 2.5, step: 0.01, value: R, gt: 0, onChange: v => { R = v; schedule(); } });
     const clock = P.clock(clockBox, { tMax: 1, speed: 0.25, onTick: tt => { t = tt; draw(); } });
     const table = V.table(validBox, '3', {
       onApply: p => { if (p.R !== undefined) radius.set(p.R); }

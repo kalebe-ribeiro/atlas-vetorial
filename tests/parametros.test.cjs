@@ -109,6 +109,27 @@ const tests = [
     s.destroy();
     assert.equal(doc.body.children.length, 0);
   }],
+  ['slider: domínio recusa raio ≤ 0 e contagem não inteira', () => {
+    const doc = makeDoc();
+    const seen = [];
+    const s = P.slider(doc.body, { name: 'R', min: 0.1, max: 2, value: 1, gt: 0, onChange: v => seen.push(v) });
+    const box = s.el.find('ap-slider-number'), bad = s.el.find('ap-slider-bad');
+    box.value = '-5'; box.fire('input');
+    close(s.get(), 1); assert.equal(box.getAttribute('aria-invalid'), 'true');
+    assert.equal(bad.hidden, false); assert.match(bad.textContent, /maior que 0/);
+    box.value = '0'; box.fire('input'); close(s.get(), 1);
+    box.value = '5'; box.fire('input');
+    close(s.get(), 5); assert.equal(bad.hidden, true);
+    box.value = '-1'; box.fire('input'); box.fire('change');
+    assert.equal(box.value, '5'); assert.equal(bad.hidden, true); assert.equal(box.getAttribute('aria-invalid'), null);
+    assert.deepEqual(seen, [5]);
+    const n = P.slider(doc.body, { name: 'n', min: 1, max: 6, step: 1, value: 3, integer: true, ge: 1 });
+    const nb = n.el.find('ap-slider-number');
+    nb.value = '2.5'; nb.fire('input'); close(n.get(), 3);
+    nb.value = '0'; nb.fire('input'); close(n.get(), 3);
+    nb.value = '9'; nb.fire('input'); close(n.get(), 9);
+    s.destroy(); n.destroy();
+  }],
   ['group: objeto compartilhado e setAll avisa uma vez', () => {
     const doc = makeDoc();
     const calls = [];

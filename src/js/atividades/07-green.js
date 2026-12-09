@@ -159,7 +159,7 @@
     const boxF = mk('div', 'atv-controls'), boxD = mk('div', 'atv-controls'), boxA = mk('div', 'atv-controls'), boxC = mk('div', 'atv-controls');
     ctl.append(labeled('Campo e região', kind), boxF, boxD, boxA, boxC);
     const cv = mk('canvas', 'atv-canvas'); cv.setAttribute('aria-label', 'Região, fronteira orientada e células com circulação');
-    stage.append(cv, mk('p', 'atv-legend', 'Setas brancas: sentido positivo da fronteira · células: vermelho = circulação > 0, azul = < 0 · arestas internas tracejadas se cancelam'));
+    stage.append(cv, mk('p', 'atv-legend', 'Setas pretas: sentido positivo da fronteira · células: vermelho = circulação > 0, azul = < 0 · arestas internas tracejadas se cancelam'));
     const read = mk('dl', 'atv-read'); side.append(read);
     grid.append(ctl, stage, side);
     const theory = mk('details', 'atv-theory');
@@ -179,9 +179,9 @@
     let raf = 0;
     const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
     const gF = P.group(boxF, [{ name: 'a', label: 'a', min: -1.5, max: 1.5, value: prm.a }, { name: 'b', label: 'b', min: -1.5, max: 1.5, value: prm.b }], v => { Object.assign(prm, v); schedule(); });
-    const gD = P.group(boxD, [{ name: 'cx', label: 'centro x', min: -1.5, max: 1.5, value: disk.cx }, { name: 'cy', label: 'centro y', min: -1.5, max: 1.5, value: disk.cy }, { name: 'R', label: 'R', min: 0.1, max: 2, value: disk.R }], v => { Object.assign(disk, v); schedule(); });
-    const gA = P.group(boxA, [{ name: 'r', label: 'r (interno)', min: 0, max: 1.9, value: ann.r }, { name: 'R', label: 'R (externo)', min: 0.2, max: 2, value: ann.R }], v => { Object.assign(ann, v); schedule(); });
-    const gC = P.group(boxC, [{ name: 'nr', label: 'células radiais', min: 1, max: 6, step: 1, value: sub.nr }, { name: 'nt', label: 'células angulares', min: 1, max: 16, step: 1, value: sub.nt }], v => { Object.assign(sub, v); schedule(); });
+    const gD = P.group(boxD, [{ name: 'cx', label: 'centro x', min: -1.5, max: 1.5, value: disk.cx }, { name: 'cy', label: 'centro y', min: -1.5, max: 1.5, value: disk.cy }, { name: 'R', label: 'R', min: 0.1, max: 2, value: disk.R, gt: 0 }], v => { Object.assign(disk, v); schedule(); });
+    const gA = P.group(boxA, [{ name: 'r', label: 'r (interno)', min: 0, max: 1.9, value: ann.r, ge: 0 }, { name: 'R', label: 'R (externo)', min: 0.2, max: 2, value: ann.R, gt: 0 }], v => { Object.assign(ann, v); schedule(); });
+    const gC = P.group(boxC, [{ name: 'nr', label: 'células radiais', min: 1, max: 6, step: 1, value: sub.nr, integer: true, ge: 1 }, { name: 'nt', label: 'células angulares', min: 1, max: 16, step: 1, value: sub.nt, integer: true, ge: 1 }], v => { Object.assign(sub, v); schedule(); });
     kind.addEventListener('change', schedule);
     const table = V.table(validBox, '7', {
       onApply: p => {
@@ -195,8 +195,8 @@
     function draw() {
       const name = kind.value, isF = name === 'Fab';
       boxF.style.display = boxD.style.display = isF ? '' : 'none'; boxA.style.display = isF ? 'none' : '';
-      const reg = isF ? { c: [disk.cx, disk.cy], r: 0, R: disk.R } : { c: [0, 0], r: Math.min(ann.r, ann.R - 0.01), R: ann.R };
-      expr.textContent = isF ? `F = (${fmt(prm.a)}x − ${fmt(prm.b)}y, ${fmt(prm.b)}x + ${fmt(prm.a)}y) no disco de raio ${fmt(reg.R)}`.replace(/− −/g, '+ ').replace(/\+ −/g, '− ')
+      const reg = isF ? { c: [disk.cx, disk.cy], r: 0, R: disk.R } : { c: [0, 0], r: Math.max(0, Math.min(ann.r, ann.R - 0.01)), R: ann.R };
+      expr.textContent = isF ? `F = (${fmt(prm.a)}x − ${fmt(prm.b)}y; ${fmt(prm.b)}x + ${fmt(prm.a)}y) no disco de raio ${fmt(reg.R)}`.replace(/− −/g, '+ ').replace(/\+ −/g, '− ')
         : `G = (−y, x)/(x² + y²) + (0, 2x) no ${reg.r > 0 ? `anel ${fmt(reg.r)} < ρ < ${fmt(reg.R)}` : `disco de raio ${fmt(reg.R)} (contém a origem)`}`;
       const F = fieldOf(name, prm), bd = boundary(name, prm, reg), it = interior(name, prm, reg, 16), cl = cells(name, prm, reg, sub.nr, sub.nt);
 
